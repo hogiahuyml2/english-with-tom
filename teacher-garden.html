@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=28">
+<link rel="stylesheet" href="css/style.css?v=29">
 <style>
 .pp-wrap { max-width: 1100px; margin: 0 auto; padding: 14px 16px 70px; }
 .pp-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; } .pp-top h1 { font-size: 24px; margin: 0; flex: 1; min-width: 220px; }
@@ -34,7 +34,7 @@
 .pp-modal { position: fixed; inset: 0; background: rgba(17,24,39,.55); z-index: 300; display: none; align-items: flex-start; justify-content: center; padding: 20px 12px; overflow: auto; } .pp-modal.on { display: flex; }
 .pp-sheet { background: #fff; border-radius: 16px; width: 100%; max-width: 660px; padding: 14px; } .pp-sheet h3 { margin: 0 0 8px; }
 .pp-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; z-index: 400; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 90vw; } .pp-toast.on { opacity: 1; }
-@media (max-width: 760px) { .pp-row { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 760px) { .pp-row { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pp-row > * { min-width: 0; max-width: 100%; } }
 </style>
 <style>
 .gg-m { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; } .gg-m:last-child { border-bottom: 0; } .gg-m input { width: 20px; height: 20px; }
@@ -121,7 +121,7 @@
 </main>
 <div class="pp-toast" id="toast"></div>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=55"></script>
+<script src="js/main.js?v=56"></script>
 <script src="js/tabs.js?v=2"></script>
 <script src="js/garden-data.js?v=24"></script>
 <script src="js/city-data.js?v=6"></script>

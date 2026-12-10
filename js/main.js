@@ -86,7 +86,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   var header = '' +
     '<header class="site-header"><div class="container nav">' +
       '<a class="brand" href="index.html">' +
-        '<img class="brand-logo" src="images/logo-icon.png" alt="EWT" onerror="this.outerHTML=\'<span class=&quot;brand-logo&quot;>T</span>\'">' +
+        '<img class="brand-logo" src="images/logo-mark.png" alt="EWT" onerror="this.outerHTML=\'<span class=&quot;brand-logo&quot;>T</span>\'">' +
         '<span>English With Tom<small>Học tiếng Anh cùng Tom</small></span>' +
       '</a>' +
       '<nav class="nav-links" id="navLinks">' + links + '<div class="nav-m-tools" id="navMTools"></div></nav>' +
@@ -103,7 +103,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     '<footer class="site-footer"><div class="container">' +
       '<div class="footer-grid">' +
         '<div>' +
-          '<img class="footer-seal" src="images/logo-seal.png" alt="English With Tom" onerror="this.outerHTML=\'<div class=&quot;brand&quot; style=&quot;margin-bottom:12px;&quot;><span class=&quot;brand-logo&quot;>T</span><span>English With Tom</span></div>\'">' +
+          '<img class="footer-seal" src="images/logo-seal-t.png" alt="English With Tom" onerror="this.outerHTML=\'<div class=&quot;brand&quot; style=&quot;margin-bottom:12px;&quot;><span class=&quot;brand-logo&quot;>T</span><span>English With Tom</span></div>\'">' +
           '<p>Nền tảng luyện thi KET, PET, FCE, APTIS và IELTS với hệ thống chấm điểm tự động.</p>' +
         '</div>' +
         '<div><h4>Chương trình</h4>' +
@@ -146,13 +146,19 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   // Thanh tab "Luyện từ" dưới header (chỉ ở các trang thuộc nhóm này)
   if (inVocab) {
     var st = document.createElement('style');
-    st.textContent = '.vt-bar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:74px;z-index:90}.vt-in{display:flex;gap:6px;overflow-x:auto;padding:8px 20px;scrollbar-width:none}.vt-in::-webkit-scrollbar{display:none}.vt-tab{flex-shrink:0;padding:8px 15px;border-radius:99px;font-size:13.5px;font-weight:700;color:var(--text-muted);border:1.5px solid transparent;white-space:nowrap}.vt-tab:hover{background:var(--primary-soft);color:var(--text)}.vt-tab.on{background:var(--gradient);color:#fff}@media(max-width:640px){.vt-bar{top:60px}.vt-in{padding:8px 14px}.vt-tab{padding:10px 14px}}';
+    st.textContent = '.vt-bar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:78px;z-index:90}.vt-in{display:flex;gap:6px;overflow-x:auto;padding:8px 20px;scrollbar-width:none}.vt-in::-webkit-scrollbar{display:none}.vt-tab{flex-shrink:0;padding:8px 15px;border-radius:99px;font-size:13.5px;font-weight:700;color:var(--text-muted);border:1.5px solid transparent;white-space:nowrap}.vt-tab:hover{background:var(--primary-soft);color:var(--text)}.vt-tab.on{background:var(--gradient);color:#fff}@media(min-width:861px){.vt-bar .vt-in{max-width:1260px;gap:2px;padding:8px 10px;flex-wrap:wrap;justify-content:center;row-gap:4px;overflow:visible}.vt-bar .vt-tab{padding:6px 9px;font-size:12.5px}}@media(max-width:860px){.vt-in.more-r{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.vt-in.more-l{-webkit-mask-image:linear-gradient(270deg,#000 82%,transparent);mask-image:linear-gradient(270deg,#000 82%,transparent)}.vt-in.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}}@media(max-width:640px){.vt-bar{top:70px}.vt-in{padding:8px 14px}.vt-tab{padding:10px 14px}}';
     document.head.appendChild(st);
     var bar = document.createElement('div');
     bar.className = 'vt-bar';
     bar.innerHTML = '<div class="container vt-in">' + VOCAB_TABS.map(function (t) { return '<a class="vt-tab' + (t.pages.indexOf(page) >= 0 ? ' on' : '') + '" href="' + t.href + '">' + t.label + '</a>'; }).join('') + '</div>';
     var hd = document.querySelector('.site-header');
     if (hd && hd.parentNode) hd.parentNode.insertBefore(bar, hd.nextSibling);
+    var sc = bar.querySelector('.vt-in'), on = bar.querySelector('.vt-tab.on');
+    // thanh tab dính ngay dưới menu, kể cả khi menu cao hai hàng
+    if (window.ResizeObserver && hd) new ResizeObserver(function () { var cs = getComputedStyle(hd); bar.style.top = (cs.position === 'sticky' ? hd.offsetHeight : 0) + 'px'; }).observe(hd);
+    function fade() { sc.classList.toggle('more-l', sc.scrollLeft > 4); sc.classList.toggle('more-r', sc.scrollLeft < sc.scrollWidth - sc.clientWidth - 4); }
+    if (on) sc.scrollLeft = Math.max(0, on.offsetLeft - (sc.clientWidth - on.offsetWidth) / 2);
+    sc.addEventListener('scroll', fade, { passive: true }); window.addEventListener('resize', fade); fade();
     // Chấm đỏ số bộ từ mới được giao mà bạn chưa gửi kết quả
     fetch('/api/lesson-vocab/mine', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || !d.sets) return;
