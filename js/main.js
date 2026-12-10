@@ -29,6 +29,52 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   if (pal && /^[a-z]+$/.test(pal)) document.documentElement.setAttribute('data-palette', pal);
 })();
 
+/* ===== BỘ BIỂU TƯỢNG CHUNG (nét 2px, theo màu chữ) — mọi máy hiện giống nhau, thay cho emoji ở thanh điều hướng & nút bấm.
+   Dùng: ewtIcon('book') hoặc <span data-ic="book"></span>. ===== */
+(function () {
+  var P = {
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
+    tasks: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M9 13l2.2 2.2L15.5 11"/>',
+    book: '<path d="M12 6.5C10 5 7 4.6 3 5v13c4-.4 7 0 9 1.5 2-1.5 5-1.900 9-1.5V5c-4-.4-7 0-9 1.5z"/><path d="M12 6.5v13"/>',
+    game: '<path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L15 16H9l-1.8 2.2A2.5 2.5 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7z"/><path d="M8 10v4M6 12h4M15.500 11h.01M17.500 13.500h.01"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/>',
+    users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.8 3.2-5.5 6.500-5.500s5.900 1.700 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.600M18 15c2 .7 3.200 2.300 3.500 5"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3.500A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.400 0 2-.9 2-1.800 0-1.300-1-1.600-1-2.700 0-.9.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4c0-4.500-4-8-9-8z"/><path d="M7.500 11h.01M10 7.500h.01M14.500 7.500h.01"/>',
+    moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    notebook: '<rect x="5" y="3" width="15" height="18" rx="2.500"/><path d="M9 3v18M3 7h4M3 12h4M3 17h4"/>',
+    medal: '<circle cx="12" cy="15" r="6"/><path d="M9 9.800L6 3h4l2 5 2-5h4l-3 6.800"/><path d="M12 12.500v5"/>',
+    smile: '<circle cx="12" cy="12" r="9"/><path d="M8.500 14.500c1 1.300 2.200 2 3.500 2s2.500-.7 3.500-2M9 9.500h.01M15 9.500h.01"/>',
+    sticker: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7l-7 7H6a2 2 0 0 1-2-2z"/><path d="M20 13h-5a2 2 0 0 0-2 2v5"/>',
+    flower: '<circle cx="12" cy="9" r="2"/><path d="M12 7c-1-5 5-4 2 .800 4-2.700 6 3 1 2.700 4 2.500-1 6-2.600 1.500.6 5-5 5-4.800 0C6 16.500 3 12.500 9 10.500c-5 .3-3-5.500 1.300-2.700"/><path d="M12 14v8M12 19c-2 0-3.500-1-4-2.500"/>',
+    city: '<path d="M3 21h18M5 21V8l6-3v16M11 21V11h8v10"/><path d="M8 10h.01M8 14h.01M15 14.500h.01M15 17.500h.01"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    reading: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.500l1.200 2.700 2.900-.8.600 3 2.900.9-1.400 2.700 2 2.300-2.500 1.700.5 3-3 .2-1.200 2.800-2.500-1.700-2.500 1.700L7.800 18l-3-.2.5-3L2.800 13l2-2.300L3.400 8l2.900-.9.6-3 2.900.8z"/>',
+    logout: '<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>',
+    cards: '<rect x="3" y="7" width="13" height="14" rx="2.500"/><path d="M8 3h10a3 3 0 0 1 3 3v11"/>',
+    pencil: '<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 3L8 18.500z"/><path d="M13.500 7l3 3"/>',
+    headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+    box: '<path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    chart: '<path d="M4 4v16h16"/><path d="M8 16v-4M12.500 16V8M17 16v-6"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    flame: '<path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-2.500 1.300-4 2.500-5 .2 1.700 1 2.700 2 3C10 8.500 10.500 5.500 12 3z"/>',
+    check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+    chevron: '<path d="M9 5l7 7-7 7"/>',
+    play: '<path d="M7 4.500l12 7.500-12 7.500z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/>',
+    file: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'
+  };
+  window.ewtIcon = function (n, size) { return '<svg class="ic" width="' + (size || 18) + '" height="' + (size || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.target) + '</svg>'; };
+  window.ewtFillIcons = function (root) { Array.prototype.forEach.call((root || document).querySelectorAll('[data-ic]'), function (e) { if (!e.firstChild) e.innerHTML = window.ewtIcon(e.getAttribute('data-ic'), +e.getAttribute('data-size') || 18); }); };
+  window.ewtFillIcons();
+})();
+
 (function () {
   var page = document.body.getAttribute('data-page') || '';
 
@@ -47,24 +93,24 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     { href: 'ielts.html', label: 'IELTS', key: 'ielts' },
     { href: 'aptis.html', label: 'APTIS', key: 'aptis' },
     { href: 'school.html', label: 'Tiếng Anh phổ thông', key: 'school' },
-    { href: 'speaking.html', label: '🎤 Luyện Speaking', key: 'speaking' },
-    { href: 'reading.html', label: '📖 Đọc hiểu A1–C1', key: 'reading-x' },
+    { href: 'speaking.html', label: window.ewtIcon('mic', 15) + ' Luyện Speaking', key: 'speaking' },
+    { href: 'reading.html', label: window.ewtIcon('reading', 15) + ' Đọc hiểu A1–C1', key: 'reading-x' },
   ];
   var navItemsAfter = [
     { href: 'word-hub.html', label: 'Luyện từ', key: 'vocab' },
   ];
   // "Luyện từ" gom tất cả: học & ôn từ, flashcard, trò chơi, luyện câu, bộ từ được giao — dùng chung 1 mục menu + 1 thanh tab
   var VOCAB_TABS = [
-    { href: 'word-hub.html', label: '📚 Học & ôn từ', pages: ['word-hub'] },
-    { href: 'vocabulary.html', label: '🃏 Flashcard chủ đề', pages: ['vocabulary'] },
-    { href: 'flashcards.html', label: '🎴 Flashcard của lớp', pages: ['flashcards'] },
-    { href: 'arcade.html', label: '🎮 Trò chơi', pages: ['arcade'] },
-    { href: 'practice.html', label: '✍️ Luyện câu', pages: ['practice'] },
-    { href: 'dictation.html', label: '🎧 Chép chính tả', pages: ['dictation'] },
-    { href: 'reading.html', label: '📖 Đọc hiểu', pages: ['reading', 'reading-text'] },
-    { href: 'lesson-vocab.html', label: '📘 Bộ từ được giao', pages: ['lesson-vocab'] },
-    { href: 'garden.html', label: '🌷 EWT Garden', pages: ['garden'] },
-    { href: 'city.html', label: '🏙️ EWT City', pages: ['city'] }
+    { href: 'word-hub.html', label: window.ewtIcon('book', 16) + 'Học & ôn từ', pages: ['word-hub'] },
+    { href: 'vocabulary.html', label: window.ewtIcon('cards', 16) + 'Flashcard chủ đề', pages: ['vocabulary'] },
+    { href: 'flashcards.html', label: window.ewtIcon('users', 16) + 'Flashcard của lớp', pages: ['flashcards'] },
+    { href: 'arcade.html', label: window.ewtIcon('game', 16) + 'Trò chơi', pages: ['arcade'] },
+    { href: 'practice.html', label: window.ewtIcon('pencil', 16) + 'Luyện câu', pages: ['practice'] },
+    { href: 'dictation.html', label: window.ewtIcon('headphones', 16) + 'Chép chính tả', pages: ['dictation'] },
+    { href: 'reading.html', label: window.ewtIcon('reading', 16) + 'Đọc hiểu', pages: ['reading', 'reading-text'] },
+    { href: 'lesson-vocab.html', label: window.ewtIcon('box', 16) + 'Bộ từ được giao', pages: ['lesson-vocab'] },
+    { href: 'garden.html', label: window.ewtIcon('flower', 16) + 'EWT Garden', pages: ['garden'] },
+    { href: 'city.html', label: window.ewtIcon('city', 16) + 'EWT City', pages: ['city'] }
   ];
   var inVocab = VOCAB_TABS.some(function (t) { return t.pages.indexOf(page) >= 0; });
 
@@ -91,11 +137,11 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
       '</a>' +
       '<nav class="nav-links" id="navLinks">' + links + '<div class="nav-m-tools" id="navMTools"></div></nav>' +
       '<div class="nav-actions" id="navActions">' +
-        '<button class="dark-toggle" id="paletteToggle" title="Đổi màu & hiệu ứng giao diện" aria-label="Đổi màu giao diện">🎨</button>' +
+        '<button class="dark-toggle" id="paletteToggle" title="Đổi màu & hiệu ứng giao diện" aria-label="Đổi màu giao diện">' + window.ewtIcon('palette') + '</button>' +
         '<button class="dark-toggle" id="darkToggle" title="Chuyển chế độ sáng/tối" aria-label="Toggle dark mode"></button>' +
         '<a class="btn btn-sm" href="login.html">Đăng nhập</a>' +
         '<a class="btn btn-primary btn-sm" href="login.html#register">Đăng ký</a>' +
-        '<button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>' +
+        '<button class="menu-toggle" id="menuToggle" aria-label="Menu">' + window.ewtIcon('menu', 22) + '</button>' +
       '</div>' +
     '</div></header>';
 
@@ -192,9 +238,9 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   function updateDarkBtn() {
     var b1 = document.getElementById('darkToggle');
     var b2 = document.getElementById('darkToggle2');
-    var icon = isDark() ? '☀️' : '🌙';
-    if (b1) b1.textContent = icon;
-    if (b2) b2.textContent = icon;
+    var icon = window.ewtIcon(isDark() ? 'sun' : 'moon');
+    if (b1) b1.innerHTML = icon;
+    if (b2) b2.innerHTML = icon;
   }
   function applyTheme(dark) {
     // Thêm class transition CHỈ trong lúc chuyển theme, xoá sau 300ms
@@ -216,7 +262,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   /* ===== Lời mời vào EWT Garden: hiện mỗi lần đăng nhập / mở web (một lần mỗi phiên) ===== */
   function gardenHello() {
     var pg = location.pathname.split('/').pop().replace('.html', '');
-    if (['login', 'garden', 'placement', 'mcq', 'aptis-writing-test', 'forgot-password', 'reset-password', 'verify', 'offline'].indexOf(pg) >= 0 || document.getElementById('gdHello')) return;
+    if (['login', 'garden', 'placement', 'mcq', 'aptis-writing-test', 'forgot-password', 'reset-password', 'verify', 'offline'].indexOf(pg) >= 0 || document.getElementById('gdHello') || document.getElementById('stuHome')) return;   // trang chủ học sinh đã có ô EWT Garden
     try { if (sessionStorage.getItem('ewtGardenHi')) return; sessionStorage.setItem('ewtGardenHi', '1'); } catch (e) {}
     var st = document.createElement('style');
     st.textContent = '@keyframes gdHiIn{0%{opacity:0;transform:translateY(40px) scale(.92)}60%{opacity:1;transform:translateY(-6px) scale(1.02)}100%{opacity:1;transform:none}}@keyframes gdHiSway{50%{transform:rotate(8deg)}}' +
@@ -235,9 +281,15 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   var roleLabel = { student: 'Học sinh', teacher: 'Giáo viên', admin: 'Quản trị' };
   fetch('/api/me', { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : { user: null }; })
-    .then(function (d) { applyAuth(d.user); if (d.user && d.class_nudge) classNudge(); if (d.user && d.user.role === 'student') gardenHello(); if (d.user && d.avatar) showHeaderAvatar(d.avatar); if (d.user && d.user.role === 'student') achCheck(); })
+    .then(function (d) { applyAuth(d.user); loadShell(d.user); if (d.user && d.class_nudge) classNudge(); if (d.user && d.user.role === 'student') gardenHello(); if (d.user && d.avatar) showHeaderAvatar(d.avatar); if (d.user && d.user.role === 'student') achCheck(); })
     .catch(function () { applyAuth(null); }); // chạy trên GitHub Pages (không có API) -> coi như chưa đăng nhập
 
+
+  function loadShell(user) {
+    try { if (user && user.role === 'student') localStorage.setItem('ewt-role', 'student'); else localStorage.removeItem('ewt-role'); } catch (e) {}
+    if (!user) { document.documentElement.classList.remove('stu-home'); return; }
+    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=1'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
+  }
 
   /* ===== Lời nhắc chọn lớp (học sinh chưa chọn lớp / chưa xác nhận là người dùng tự do) ===== */
   function classNudge() {
@@ -314,13 +366,13 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   /* Thanh công cụ trong menu ☰ trên điện thoại: các nút phụ (giao diện, chế độ tối, khu vực giáo viên, đăng xuất) dồn vào đây cho thanh trên cùng gọn, không tràn màn hình */
   function fillTools(user) {
     var box = document.getElementById('navMTools'); if (!box) return;
-    var h = '<button type="button" class="js-palette">🎨 Màu &amp; hiệu ứng</button><button type="button" id="mtDark">' + (isDark() ? '☀️ Chế độ sáng' : '🌙 Chế độ tối') + '</button>';
-    if (user && (user.role === 'teacher' || user.role === 'admin')) h += '<a href="teacher.html">👨‍🏫 Khu vực giáo viên</a>';
-    if (user && user.role === 'admin') h += '<a href="admin.html">⚙️ Quản trị</a>';
-    if (user) h += '<a href="garden.html">🌷 EWT Garden</a><a href="city.html">🏙️ EWT City</a><a href="reading.html">📖 Đọc hiểu</a><a href="speaking.html">🎤 Luyện Speaking</a><a href="chat.html">💬 Tin nhắn</a><a href="notebook.html">📒 Sổ lỗi sai</a><a href="achievements.html">🏅 Thành tích</a><a href="avatar.html">🎭 Nhân vật của tôi</a><a href="stickers.html">🎟️ Bộ sticker</a><a href="account.html">👤 Tài khoản</a><button type="button" id="mtLogout">🚪 Đăng xuất</button>';
+    var h = '<button type="button" class="js-palette">' + window.ewtIcon('palette') + 'Màu &amp; hiệu ứng</button><button type="button" id="mtDark">' + (isDark() ? window.ewtIcon('sun') + 'Chế độ sáng' : window.ewtIcon('moon') + 'Chế độ tối') + '</button>';
+    if (user && (user.role === 'teacher' || user.role === 'admin')) h += '<a href="teacher.html">' + window.ewtIcon('users') + 'Khu vực giáo viên</a>';
+    if (user && user.role === 'admin') h += '<a href="admin.html">' + window.ewtIcon('gear') + 'Quản trị</a>';
+    if (user) h += '<a href="garden.html">' + window.ewtIcon('flower') + 'EWT Garden</a><a href="city.html">' + window.ewtIcon('city') + 'EWT City</a><a href="reading.html">' + window.ewtIcon('reading') + 'Đọc hiểu</a><a href="speaking.html">' + window.ewtIcon('mic') + 'Luyện Speaking</a><a href="chat.html">' + window.ewtIcon('chat') + 'Tin nhắn</a><a href="notebook.html">' + window.ewtIcon('notebook') + 'Sổ lỗi sai</a><a href="achievements.html">' + window.ewtIcon('medal') + 'Thành tích</a><a href="avatar.html">' + window.ewtIcon('smile') + 'Nhân vật của tôi</a><a href="stickers.html">' + window.ewtIcon('sticker') + 'Bộ sticker</a><a href="account.html">' + window.ewtIcon('user') + 'Tài khoản</a><button type="button" id="mtLogout">' + window.ewtIcon('logout') + 'Đăng xuất</button>';
     else h += '<a href="login.html">Đăng nhập</a><a href="login.html#register" style="background:var(--gradient);color:#fff;border-color:transparent">Đăng ký</a>';
     box.innerHTML = h;
-    var d = document.getElementById('mtDark'); if (d) d.onclick = function () { applyTheme(!isDark()); d.innerHTML = isDark() ? '☀️ Chế độ sáng' : '🌙 Chế độ tối'; };
+    var d = document.getElementById('mtDark'); if (d) d.onclick = function () { applyTheme(!isDark()); d.innerHTML = isDark() ? window.ewtIcon('sun') + 'Chế độ sáng' : window.ewtIcon('moon') + 'Chế độ tối'; };
     var lo = document.getElementById('mtLogout'); if (lo) lo.onclick = function () { fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).then(function () { location.href = 'index.html'; }); };
   }
   fillTools(null);
@@ -403,18 +455,18 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
         var adminLink = (user.role === 'admin')
           ? '<a class="btn btn-sm nav-staff" href="admin.html">Quản trị</a>' : '';
         // Chuông thông báo — hiện cho MỌI vai trò đã đăng nhập (học sinh, giáo viên, admin)
-        var bellBtn = '<button type="button" id="navBellBtn" title="Thông báo" style="position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary-soft,#ECE9FE);color:var(--primary,#7B6EF6);border:none;cursor:pointer;font-size:17px;flex-shrink:0;transition:background .15s;" onmouseenter="this.style.background=\'var(--primary,#7B6EF6)\';this.style.color=\'#fff\'" onmouseleave="this.style.background=\'var(--primary-soft,#ECE9FE)\';this.style.color=\'var(--primary,#7B6EF6)\'">🔔</button>';
+        var bellBtn = '<button type="button" id="navBellBtn" title="Thông báo" style="position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary-soft,#ECE9FE);color:var(--primary,#7B6EF6);border:none;cursor:pointer;font-size:17px;flex-shrink:0;transition:background .15s;" onmouseenter="this.style.background=\'var(--primary,#7B6EF6)\';this.style.color=\'#fff\'" onmouseleave="this.style.background=\'var(--primary-soft,#ECE9FE)\';this.style.color=\'var(--primary,#7B6EF6)\'">' + window.ewtIcon('bell') + '</button>';
         actions.innerHTML =
           adminLink + teacherLink + bellBtn +
-          '<a href="chat.html" id="navChatBtn" title="Tin nhắn" style="position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary-soft,#ECE9FE);color:var(--primary,#7B6EF6);text-decoration:none;font-size:17px;flex-shrink:0;transition:background .15s;" onmouseenter="this.style.background=\'var(--primary,#7B6EF6)\';this.style.color=\'#fff\'" onmouseleave="this.style.background=\'var(--primary-soft,#ECE9FE)\';this.style.color=\'var(--primary,#7B6EF6)\'">💬</a>' +
+          '<a href="chat.html" id="navChatBtn" title="Tin nhắn" style="position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary-soft,#ECE9FE);color:var(--primary,#7B6EF6);text-decoration:none;font-size:17px;flex-shrink:0;transition:background .15s;" onmouseenter="this.style.background=\'var(--primary,#7B6EF6)\';this.style.color=\'#fff\'" onmouseleave="this.style.background=\'var(--primary-soft,#ECE9FE)\';this.style.color=\'var(--primary,#7B6EF6)\'">' + window.ewtIcon('chat') + '</a>' +
           '<a href="account.html" title="Tài khoản" class="nav-account" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);text-decoration:none;cursor:pointer;">' +
             '<span style="width:30px;height:30px;border-radius:50%;background:var(--gradient);color:#fff;display:inline-grid;place-items:center;font-weight:600;flex-shrink:0;">' + initials + '</span>' +
             '<span class="nav-account-text">' + escNameT(user.name) + '<br><small style="color:var(--text-faint);">' + (roleLabel[user.role] || user.role) + '</small></span>' +
           '</a>' +
-          '<button class="dark-toggle" id="paletteToggle" title="Đổi màu & hiệu ứng giao diện" aria-label="Đổi màu giao diện">🎨</button>' +
-          '<button class="dark-toggle" id="darkToggle2" title="Chuyển chế độ sáng/tối" aria-label="Toggle dark mode">' + (isDark() ? '☀️' : '🌙') + '</button>' +
+          '<button class="dark-toggle" id="paletteToggle" title="Đổi màu & hiệu ứng giao diện" aria-label="Đổi màu giao diện">' + window.ewtIcon('palette') + '</button>' +
+          '<button class="dark-toggle" id="darkToggle2" title="Chuyển chế độ sáng/tối" aria-label="Toggle dark mode">' + window.ewtIcon(isDark() ? 'sun' : 'moon') + '</button>' +
           '<button class="btn btn-sm" id="logoutBtn">Đăng xuất</button>' +
-          '<button class="menu-toggle" id="menuToggle2" aria-label="Menu">☰</button>';
+          '<button class="menu-toggle" id="menuToggle2" aria-label="Menu">' + window.ewtIcon('menu', 22) + '</button>';
         var lo = document.getElementById('logoutBtn');
         if (lo) lo.onclick = function () {
           fetch('/api/logout', { method: 'POST', credentials: 'same-origin' })
