@@ -15,25 +15,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
 
-<section class="hero">
+<section class="hx">
   <div class="container">
-    <span class="hero-badge">🌟 Practice makes perfect</span>
-    <h1>Tự tin chinh phục các kỳ thi quốc tế <br><span class="grad">qua việc luyện tập thường xuyên</span></h1>
-    <p>Làm bài thực chiến, nhận chấm điểm & nhận xét chi tiết từ hệ thống tự động và giáo viên — dành riêng cho IELTS, KET, PET, FCE và APTIS.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" id="heroCta" href="login.html#register">Bắt đầu miễn phí</a>
-      <a class="btn" href="exercises.html">Ngân hàng đề</a>
-      <a class="btn" href="dashboard.html">Xem tiến trình học</a>
+    <h1>Tự tin chinh phục các kỳ thi quốc tế qua việc luyện tập thường xuyên</h1>
+    <p class="hx-lead">Làm bài thực chiến, nhận chấm điểm &amp; nhận xét chi tiết từ hệ thống tự động và giáo viên — dành riêng cho IELTS, KET, PET, FCE và APTIS.</p>
+    <div class="hx-actions">
+      <a class="hx-main" id="heroCta" href="login.html#register">Bắt đầu miễn phí</a>
+      <a class="hx-ghost" href="exercises.html">Ngân hàng đề</a>
+      <a class="hx-ghost" href="dashboard.html">Xem tiến trình học</a>
     </div>
+  </div>
+  <div class="hx-stage">
+    <div class="hx-word" aria-hidden="true">ENGLISH</div>
+    <div class="hx-phone"><div class="hx-screen"><img src="images/hero-phone.jpg" alt="Giao diện English With Tom trên điện thoại" width="750" height="1624"></div></div>
+  </div>
+  <div class="hx-exams">
+    <p>Luyện thi theo chuẩn các kỳ thi</p>
+    <div><a href="ket.html">KET</a><a href="pet.html">PET</a><a href="fce.html">FCE</a><a href="aptis.html">APTIS</a><a href="ielts.html">IELTS</a><a href="school.html">Lớp 6–12</a></div>
   </div>
 </section>
 
-<section class="section">
+<section class="section hx-dark">
   <div class="container">
     <div class="section-head">
       <h2>Chọn chương trình luyện thi</h2>
@@ -145,7 +152,7 @@
 
 <div id="site-footer"></div>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=54"></script>
+<script src="js/main.js?v=55"></script>
 <script>
 // Người đã đăng nhập: bỏ lời mời đăng ký, đưa nút chính tới trang học
 fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

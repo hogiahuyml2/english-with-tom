@@ -9,7 +9,8 @@
   var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
   var PALETTES = [
-    { k: '', n: 'Tím pastel', c: ['#6F58EE', '#4F8BF0'], scene: 'stars' },
+    { k: '', n: 'Tím mới', c: ['#6D28D9', '#B97CF5'], scene: 'stars' },
+    { k: 'pastel', n: 'Tím pastel (cũ)', c: ['#6F58EE', '#4F8BF0'], scene: 'stars' },
     { k: 'galaxy', n: 'Thiên hà', c: ['#5B3FE0', '#E04BC8'], scene: 'stars' },
     { k: 'aurora', n: 'Cực quang', c: ['#0E9F7E', '#4C86EE'], scene: 'aurora' },
     { k: 'nebula', n: 'Tinh vân', c: ['#D93A78', '#F7A23B'], scene: 'embers' },

@@ -1196,3 +1196,87 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 
 .re-sel { height: 28px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); font: 600 12px inherit; font-family: inherit; padding: 0 4px; cursor: pointer; max-width: 92px; }
 .re-body font[size="2"] { font-size: 13px; } .re-body font[size="4"] { font-size: 18px; } .re-body font[size="5"] { font-size: 22px; } .re-body font[size="6"] { font-size: 28px; } .re-body font[size="7"] { font-size: 36px; }
+
+
+/* ======================================================================
+   GIAO DIỆN "TÍM MỚI" (v28) — mặc định khi người dùng chưa chọn bảng màu khác.
+   Bảng "Tím pastel" cũ = data-palette="pastel" (dùng nguyên giá trị gốc ở :root).
+   ====================================================================== */
+:root:not([data-palette]) {
+  --primary: #7c3aed; --primary-2: #a855f7; --primary-soft: #f1e8ff;
+  --gradient: linear-gradient(135deg, #6d28d9 0%, #9d4edd 60%, #b97cf5 100%);
+  --gradient-soft: linear-gradient(180deg, #e9dcff 0%, #cfb2ff 100%);
+  --shadow: 0 4px 20px rgba(88, 40, 180, .10); --shadow-hover: 0 10px 30px rgba(88, 40, 180, .20);
+}
+:root:not([data-palette]):not([data-theme="dark"]) {
+  --bg: #f7f3ff; --bg-soft: #f8f4ff; --border: #e9defc; --text: #1d1636; --text-muted: #625b7d;
+  --body-bg: linear-gradient(180deg, #f4eeff 0%, #fdfcff 45%, #f1e9ff 100%);
+}
+:root:not([data-palette])[data-theme="dark"] {
+  --primary: #b794ff; --primary-2: #d8a8ff; --primary-soft: #2c1d55; --surface: #181331; --bg-soft: #1f1940; --border: #33295f;
+  --gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); --gradient-soft: linear-gradient(180deg, #2a1c55 0%, #1c1440 100%);
+  --body-bg: linear-gradient(180deg, #140f28 0%, #0e0b1c 60%, #161030 100%);
+}
+/* thanh menu trắng bo góc, nổi trên nền */
+:root:not([data-palette]) .site-header { background: transparent; border-bottom: 0; backdrop-filter: none; padding: 10px 12px 0; }
+:root:not([data-palette]) .site-header .nav { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 8px 28px rgba(60, 25, 130, .12); height: 68px; }
+:root:not([data-palette]) .nav-actions a.btn-primary { background: #0f0b1a; color: #fff; box-shadow: none; border-radius: 9px; }
+:root:not([data-palette])[data-theme="dark"] .nav-actions a.btn-primary { background: #fff; color: #14102e; }
+:root:not([data-palette]) .btn { border-radius: 10px; font-weight: 600; }
+:root:not([data-palette]) .section-head h2 { font-size: 32px; letter-spacing: -.6px; }
+:root:not([data-palette]) .site-footer { background: #0e0a1d; border-top: 0; --text: #f4f0ff; --text-muted: #b6aed4; --text-faint: #8d86ab; --border: #2a2250; color: var(--text-muted); }
+:root:not([data-palette]) .site-footer img.footer-seal { filter: invert(1) brightness(.92); }
+:root:not([data-palette]) .site-footer h4 { color: #fff; }
+:root:not([data-palette]) .site-footer a:not(.fc-link) { color: var(--text-muted); }
+
+/* ===== Trang chủ: khối mở đầu ===== */
+.hx { --hx-a: #9a5cf0; --hx-b: #6a3cc9; --hx-c: #2b217c; --hx-d: #120e2a; position: relative; overflow: hidden; text-align: center; color: #fff; margin-top: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0, var(--hx-a) 130px, var(--hx-a) 34%, var(--hx-b) 56%, var(--hx-c) 76%, var(--hx-d) 100%); }
+:root[data-palette] .hx { --hx-a: var(--primary); --hx-b: color-mix(in srgb, var(--primary) 70%, #14102e); --hx-c: color-mix(in srgb, var(--primary) 35%, #14102e); margin-top: 0; }
+:root[data-theme="dark"] .hx { --hx-a: #4b2a8f; --hx-b: #35207a; --hx-c: #221a5e; }
+.hx h1 { font-size: clamp(30px, 5.2vw, 62px); line-height: 1.14; letter-spacing: -1.2px; font-weight: 700; max-width: 940px; margin: 0 auto; padding-top: 84px; color: #fff; text-shadow: 0 3px 24px rgba(50, 15, 110, .35); text-wrap: balance; }
+.hx-lead { font-size: 16.5px; max-width: 640px; margin: 20px auto 28px; color: #fff; text-shadow: 0 1px 8px rgba(40, 10, 100, .55); }
+.hx-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; position: relative; z-index: 3; }
+.hx .hx-main { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #14102e; border: 0; border-radius: 10px; padding: 13px 26px; font-weight: 700; font-size: 15px; box-shadow: 0 10px 28px rgba(40, 10, 100, .3); }
+.hx .hx-main:hover { transform: translateY(-2px); color: #14102e; }
+.hx .hx-ghost { display: inline-flex; align-items: center; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 10px; padding: 11px 18px; font-weight: 600; font-size: 14px; }
+.hx .hx-ghost:hover { background: rgba(255,255,255,.26); color: #fff; }
+.hx-stage { position: relative; display: flex; justify-content: center; margin-top: 46px; height: 600px; }
+.hx-word { position: absolute; left: 50%; top: 112px; transform: translateX(-50%); font-size: min(23vw, 330px); font-weight: 700; line-height: 1; letter-spacing: -.045em; color: #fff; user-select: none; white-space: nowrap; }
+.hx-phone { position: relative; z-index: 2; width: 300px; height: 622px; background: #0a0812; border-radius: 50px; padding: 11px; box-shadow: 0 0 0 2px #8f86a8, 0 0 0 5px #1c1828, 0 40px 80px rgba(10, 4, 35, .55); }
+.hx-phone::before { content: ''; position: absolute; z-index: 2; top: 20px; left: 50%; transform: translateX(-50%); width: 92px; height: 27px; border-radius: 20px; background: #05040a; }
+.hx-screen { width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #120e2a; padding-top: 38px; }
+.hx-screen img { width: 100%; height: auto; margin-top: -8px; display: block; }
+.hx-exams { position: relative; z-index: 3; background: linear-gradient(180deg, transparent, var(--hx-d) 40%); padding: 44px 16px 30px; }
+.hx-exams p { font-size: 15px; margin-bottom: 14px; color: #ddd6ff; }
+.hx-exams div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 38px; }
+.hx-exams a { color: #fff; font-weight: 700; font-size: 21px; letter-spacing: -.3px; opacity: .92; }
+.hx-exams a:hover { opacity: 1; text-decoration: underline; }
+@media (max-width: 640px) {
+  .hx h1 { padding-top: 54px; letter-spacing: -.5px; }
+  .hx-lead { font-size: 14.5px; margin: 14px auto 22px; }
+  .hx-stage { height: 474px; margin-top: 32px; }
+  .hx-phone { width: 232px; height: 482px; border-radius: 40px; padding: 8px; }
+  .hx-screen { border-radius: 33px; padding-top: 30px; }
+  .hx-phone::before { width: 72px; height: 21px; top: 15px; }
+  .hx-word { font-size: 25vw; top: 96px; }
+  .hx-exams a { font-size: 17px; }
+  .hx-exams div { gap: 8px 24px; }
+}
+/* khối chương trình nền đen ngay dưới hero (chỉ trang chủ) */
+.hx-dark { background: #120e2a; color: #f4f0ff; --surface: #1b1636; --bg-soft: #241d47; --text: #f4f0ff; --text-muted: #b9b2d6; --text-faint: #8d86ab; --border: #322a5c;
+  --primary-soft: #2c1d55; --blue-soft: #16294d; --teal-soft: #103a33; --amber-soft: #43300d; --pink-soft: #47193a; }
+:root[data-palette] .hx-dark { background: var(--hx-d, #120e2a); --primary: #b794ff; }
+@media (max-width: 560px) { .promo-grid .promo { flex-direction: column; align-items: flex-start; } .promo-grid .promo-go { align-self: flex-start; } }
+@media (max-width: 860px) { :root:not([data-palette]) .nav-links { top: 84px; left: 12px; right: 12px; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 16px 36px rgba(40, 15, 90, .22); } }
+@media (max-width: 640px) {
+  :root:not([data-palette]) .site-header { padding: 8px 8px 0; }
+  :root:not([data-palette]) .site-header .nav { padding: 0 8px; gap: 6px; height: 62px; }
+  :root:not([data-palette]) .nav .brand { gap: 6px; font-size: 14px; min-width: 0; }
+  :root:not([data-palette]) .nav .brand > span { overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
+  :root:not([data-palette]) .nav img.brand-logo { width: 36px; height: 36px; }
+  :root:not([data-palette]) .nav-actions { gap: 4px; }
+  :root:not([data-palette]) #navBellBtn, :root:not([data-palette]) #navChatBtn { width: 36px !important; height: 36px !important; }
+  :root:not([data-palette]) .menu-toggle { min-width: 36px; }
+  :root:not([data-palette]) .nav-links { top: 76px; left: 8px; right: 8px; }
+}
