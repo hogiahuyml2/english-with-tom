@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Flashcard của lớp — English With Tom</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6F58EE">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=27">
+<style>
+.fc-wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+.fc-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.fc-bar input[type=search] { flex: 1; min-width: 180px; }
+.fc-wrap input, .fc-wrap textarea, .fc-wrap select, .fc-modal input, .fc-modal textarea, .fc-modal select { padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; background: var(--surface); color: var(--text); width: 100%; box-sizing: border-box; }
+.fc-wrap input[type=checkbox], .fc-modal input[type=checkbox], .fc-modal input[type=radio] { width: auto; }
+.fc-wrap .fc-bar input[type=search] { width: auto; }
+.fc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 11px; border: none; background: var(--gradient); color: #fff; font: 700 13.5px 'Be Vietnam Pro', sans-serif; cursor: pointer; text-decoration: none; }
+.fc-btn.line { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); }
+.fc-btn.danger { background: transparent; border: 1.5px solid #ef4444; color: #ef4444; }
+.fc-btn.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
+.fc-btn:disabled { opacity: .5; cursor: default; }
+.fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 16px; }
+.fc-deck { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .18s; }
+.fc-deck:hover { transform: translateY(-3px); }
+.fc-deck .top { padding: 16px; color: #fff; min-height: 92px; }
+.fc-deck .top h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.35; word-break: break-word; }
+.fc-deck .top small { opacity: .9; font-size: 12.5px; }
+.fc-deck .body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.fc-chips { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+.fc-chip { background: var(--bg-soft); border-radius: 99px; padding: 3px 10px; font-weight: 600; }
+.fc-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; }
+.fc-prog { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; } .fc-prog i { display: block; height: 100%; background: #22c55e; }
+.fc-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.fc-panel h2 { font-size: 16px; margin: 0 0 10px; }
+.fc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.fc-tab { padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.fc-tab.on { background: var(--gradient); color: #fff; border-color: transparent; }
+.fc-drop { border: 2px dashed var(--border); border-radius: 14px; padding: 22px 14px; text-align: center; cursor: pointer; background: var(--bg-soft); }
+.fc-drop.over, .fc-drop:hover { border-color: var(--primary); }
+.fc-row { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--bg-soft); }
+.fc-row.bad { border-color: #f59e0b; }
+.fc-row .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; font-size: 13px; color: var(--text-muted); gap: 6px; flex-wrap: wrap; }
+.fc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } @media (max-width: 640px) { .fc-two { grid-template-columns: 1fr; } }
+.fc-row textarea { resize: vertical; min-height: 42px; }
+.fc-more { display: none; margin-top: 8px; } .fc-row.open .fc-more { display: block; }
+.fc-thumb { height: 54px; border-radius: 8px; vertical-align: middle; }
+.fc-colors { display: flex; gap: 8px; flex-wrap: wrap; } .fc-colors button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; } .fc-colors button.on { border-color: var(--text); }
+.fc-sticky { position: sticky; bottom: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; z-index: 20; box-shadow: 0 -6px 20px rgba(0,0,0,.12); }
+.fc-modal-bg { position: fixed; inset: 0; background: rgba(10,8,30,.55); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.fc-modal { background: var(--surface); color: var(--text); border-radius: 18px; padding: 20px; width: min(760px, 100%); max-height: 88vh; overflow: auto; }
+.fc-list { max-height: 220px; overflow: auto; border: 1.5px solid var(--border); border-radius: 10px; padding: 4px 10px; } .fc-list label { display: flex; gap: 8px; align-items: center; padding: 5px 0; font-size: 13.5px; }
+.fc-table { width: 100%; border-collapse: collapse; font-size: 13px; } .fc-table th { text-align: left; font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; padding: 6px; } .fc-table td { padding: 7px 6px; border-top: 1px solid var(--border); }
+.fc-empty { text-align: center; padding: 40px 16px; color: var(--text-muted); }
+.fc-msg { padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-top: 10px; background: var(--primary-soft); } .fc-msg.err { background: rgba(239,68,68,.13); color: #ef4444; }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="flashcards" data-guard="auth">
+<div id="site-header"></div>
+<section class="page-hero" style="padding:24px 0 20px;">
+  <div class="container">
+    <div class="crumb"><a href="word-hub.html">Luyện từ</a> › Flashcard của lớp</div>
+    <h1 style="font-size:26px;" id="hTitle">🎴 Flashcard</h1>
+    <p style="font-size:14px;" id="hSub"></p>
+  </div>
+</section>
+<section class="section" style="padding:20px 0 60px;"><div class="fc-wrap" id="root"><div class="fc-panel">Đang tải…</div></div></section>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/main.js?v=54"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); }, root = $('root'), ME = null, DATA = null;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(method, url, body) {
+  var o = { method: method, credentials: 'same-origin', headers: {} };
+  if (body instanceof FormData) o.body = body; else if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+  return fetch(url, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Lỗi kết nối, thử lại nhé.'); return d; }); });
+}
+function toast(m) { var t = document.createElement('div'); t.textContent = m; t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2e2b45;color:#fff;padding:11px 20px;border-radius:99px;font-weight:600;font-size:14px;z-index:4000;max-width:90vw;text-align:center'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
+function ask(m) { return window.ewtConfirm ? window.ewtConfirm(m) : Promise.resolve(window.confirm(m)); }
+function modal(html) { var bg = document.createElement('div'); bg.className = 'fc-modal-bg'; bg.innerHTML = '<div class="fc-modal">' + html + '</div>'; document.body.appendChild(bg); bg.addEventListener('click', function (e) { if (e.target === bg || e.target.closest('[data-x]')) bg.remove(); }); return bg; }
+function grad(c) { return 'background:linear-gradient(135deg,' + c + ',' + c + 'bb);'; }
+function fmt(s) { if (!s) return ''; var d = new Date(String(s).length === 10 ? s + 'T23:59' : s); if (isNaN(d)) return s; var p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+var COLORS = ['#6F58EE', '#E8486B', '#F2762E', '#1F9D6B', '#1C8ED6', '#9B4BD6', '#B7791F', '#334155'];
+
+/* ═══════ HỌC SINH ═══════ */
+function viewStudent() {
+  $('hTitle').textContent = '🎴 Flashcard được giao'; $('hSub').textContent = 'Lật thẻ, ôn lặp lại, trắc nghiệm, ghép thẻ, nghe viết và luyện phát âm.';
+  api('GET', '/api/flashcards/assigned').then(function (r) {
+    if (!r.decks.length) { root.innerHTML = '<div class="fc-panel fc-empty">🃏<br>Bạn chưa được giao bộ flashcard nào.<br>Khi thầy/cô giao, bộ thẻ sẽ hiện ở đây. Bạn cũng có thể mở link thầy/cô gửi.</div>'; return; }
+    root.innerHTML = '<div class="fc-grid">' + r.decks.map(function (d) {
+      var pct = d.n ? Math.round(d.mastered * 100 / d.n) : 0;
+      return '<div class="fc-deck"><div class="top" style="' + grad(d.color) + '"><h3>' + esc(d.title) + '</h3><small>' + d.n + ' thẻ · ' + esc(d.owner || '') + '</small></div><div class="body">' + (d.description ? '<div style="font-size:13px">' + esc(d.description) + '</div>' : '') +
+        '<div class="fc-prog"><i style="width:' + pct + '%"></i></div><div class="fc-chips"><span class="fc-chip">Đã thuộc ' + d.mastered + '/' + d.n + '</span>' + (d.due ? '<span class="fc-chip" style="color:#f59e0b">🔁 ' + d.due + ' thẻ cần ôn</span>' : '') + (d.deadline ? '<span class="fc-chip">⏰ hạn ' + fmt(d.deadline) + '</span>' : '') + '</div><div class="fc-actions"><a class="fc-btn" href="flashcard.html?id=' + d.id + '">▶ Vào học</a></div></div></div>';
+    }).join('') + '</div>';
+  }).catch(function (e) { root.innerHTML = '<div class="fc-panel fc-msg err">' + esc(e.message) + '</div>'; });
+}
+
+/* ═══════ GIÁO VIÊN: DANH SÁCH ═══════ */
+function viewList() {
+  history.replaceState(null, '', 'flashcards.html'); window.onbeforeunload = null;
+  $('hTitle').textContent = '🎴 Flashcard của tôi'; $('hSub').textContent = 'Tạo bộ thẻ bằng tay, file mẫu, ảnh/PDF hoặc AI — rồi giao cho lớp hay chia sẻ bằng link.';
+  api('GET', '/api/flashcards/decks').then(function (r) {
+    DATA = r;
+    root.innerHTML = '<div class="fc-bar"><button class="fc-btn" id="bNew">➕ Tạo bộ thẻ</button>' + (r.lesson_sets.length ? '<button class="fc-btn line" id="bLesson">📘 Lấy từ Bộ từ theo bài học</button>' : '') + '<input type="search" id="q" placeholder="Tìm bộ thẻ…"></div><div id="list"></div>';
+    $('bNew').onclick = function () { editor(null); };
+    if ($('bLesson')) $('bLesson').onclick = fromLesson;
+    $('q').oninput = draw; draw();
+  }).catch(function (e) { root.innerHTML = '<div class="fc-panel fc-msg err">' + esc(e.message) + '</div>'; });
+}
+function draw() {
+  var q = ($('q').value || '').toLowerCase(), list = DATA.decks.filter(function (d) { return !q || d.title.toLowerCase().indexOf(q) >= 0; });
+  $('list').innerHTML = list.length ? '<div class="fc-grid">' + list.map(function (d) {
+    return '<div class="fc-deck"><div class="top" style="' + grad(d.color) + '"><h3>' + esc(d.title) + '</h3><small>' + d.n + ' thẻ' + (ME.role === 'admin' ? ' · ' + esc(d.owner || '') : '') + '</small></div><div class="body"><div class="fc-chips"><span class="fc-chip">👥 giao ' + d.assigned + '</span><span class="fc-chip">📖 đã học ' + d.studied + '</span>' + (d.share_mode !== 'off' ? '<span class="fc-chip" style="color:#16a34a">🔗 ' + (d.share_mode === 'guest' ? 'link mở' : 'link cần đăng nhập') + '</span>' : '') + (d.deadline ? '<span class="fc-chip">⏰ ' + fmt(d.deadline) + '</span>' : '') + '</div>' +
+      '<div class="fc-actions"><a class="fc-btn sm" href="flashcard.html?id=' + d.id + '">▶ Xem/học</a><button class="fc-btn sm line" data-a="edit" data-id="' + d.id + '">✏️ Sửa</button><button class="fc-btn sm line" data-a="assign" data-id="' + d.id + '">📤 Giao lớp</button><button class="fc-btn sm line" data-a="share" data-id="' + d.id + '">🔗 Link</button><button class="fc-btn sm line" data-a="res" data-id="' + d.id + '">📊 Kết quả</button><button class="fc-btn sm line" data-a="copy" data-id="' + d.id + '" title="Nhân bản">⧉</button><button class="fc-btn sm danger" data-a="del" data-id="' + d.id + '" title="Xoá">🗑</button></div></div></div>';
+  }).join('') + '</div>' : '<div class="fc-panel fc-empty">🃏<br>Chưa có bộ thẻ nào. Bấm <b>➕ Tạo bộ thẻ</b> để bắt đầu.</div>';
+  Array.prototype.forEach.call($('list').querySelectorAll('[data-a]'), function (b) { b.onclick = function () { act(b.getAttribute('data-a'), +b.getAttribute('data-id')); }; });
+}
+function deck(id) { return DATA.decks.filter(function (d) { return d.id === id; })[0]; }
+function act(a, id) {
+  var d = deck(id);
+  if (a === 'edit') return editor(id);
+  if (a === 'share') return shareBox(d);
+  if (a === 'assign') return assignBox(d);
+  if (a === 'res') return results(id);
+  if (a === 'copy') return api('POST', '/api/flashcards/decks/' + id + '/copy').then(function () { toast('Đã nhân bản.'); viewList(); }).catch(function (e) { toast(e.message); });
+  if (a === 'del') ask('Xoá bộ "' + d.title + '"? Mọi tiến độ và kết quả của bộ này cũng bị xoá và không khôi phục được.').then(function (ok) { if (ok) api('DELETE', '/api/flashcards/decks/' + id).then(function () { toast('Đã xoá.'); viewList(); }).catch(function (e) { toast(e.message); }); });
+}
+function fromLesson() {
+  var m = modal('<h3 style="margin-top:0">📘 Lấy từ Bộ từ theo bài học</h3>' + DATA.lesson_sets.map(function (l) { return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border)"><span>' + esc(l.title) + '</span><button class="fc-btn sm" data-l="' + l.id + '">Tạo bộ thẻ</button></div>'; }).join('') + '<div style="text-align:right;margin-top:10px"><button class="fc-btn line sm" data-x>Đóng</button></div>');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-l]'), function (b) { b.onclick = function () { b.disabled = true; api('POST', '/api/flashcards/from-lesson/' + b.getAttribute('data-l')).then(function () { m.remove(); toast('Đã tạo bộ thẻ.'); viewList(); }).catch(function (e) { toast(e.message); b.disabled = false; }); }; });
+}
+
+/* ═══════ LINK CHIA SẺ ═══════ */
+function shareBox(d) {
+  var m = modal('<h3 style="margin-top:0">🔗 Link chia sẻ — ' + esc(d.title) + '</h3><div id="sh"></div>');
+  function paint() {
+    var url = d.token ? location.origin + '/flashcard.html?k=' + d.token : '';
+    m.querySelector('#sh').innerHTML = ['off|Tắt link|Chỉ học sinh được giao mới học được.', 'guest|Ai có link đều học được|Không cần tài khoản. Khách có thể nhập tên để gửi điểm cho bạn.', 'login|Có link và phải đăng nhập|Bạn biết chính xác ai đã học.'].map(function (x) { var p = x.split('|'); return '<label style="display:flex;gap:10px;padding:9px 0;cursor:pointer"><input type="radio" name="sm" value="' + p[0] + '"' + (d.share_mode === p[0] ? ' checked' : '') + '><span><b>' + p[1] + '</b><br><small style="color:var(--text-muted)">' + p[2] + '</small></span></label>'; }).join('') +
+      (url ? '<div style="display:flex;gap:8px;margin:10px 0"><input id="url" readonly value="' + esc(url) + '"><button class="fc-btn sm" id="cp">Sao chép</button></div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (navigator.share ? '<button class="fc-btn sm line" id="ns">📲 Gửi qua ứng dụng</button>' : '') + '<a class="fc-btn sm line" href="' + esc(url) + '" target="_blank" rel="noopener">Mở thử</a><button class="fc-btn sm danger" id="rg">Đổi link mới (link cũ mất hiệu lực)</button></div>' : '') + '<div style="text-align:right;margin-top:12px"><button class="fc-btn line sm" data-x>Đóng</button></div>';
+    Array.prototype.forEach.call(m.querySelectorAll('[name=sm]'), function (r) { r.onchange = function () { save({ mode: r.value }); }; });
+    if (url) {
+      m.querySelector('#cp').onclick = function () { var i = m.querySelector('#url'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('Đã sao chép link.'); }).catch(function () { document.execCommand('copy'); toast('Đã sao chép link.'); }); };
+      if (m.querySelector('#ns')) m.querySelector('#ns').onclick = function () { navigator.share({ title: d.title, url: url }).catch(function () {}); };
+      m.querySelector('#rg').onclick = function () { ask('Đổi link mới? Người đang giữ link cũ sẽ không vào được nữa.').then(function (ok) { if (ok) save({ mode: d.share_mode, regen: true }); }); };
+    }
+  }
+  function save(body) { api('POST', '/api/flashcards/decks/' + d.id + '/share', body).then(function (r) { d.share_mode = r.mode; d.token = r.token; paint(); draw(); }).catch(function (e) { toast(e.message); }); }
+  paint();
+}
+
+/* ═══════ GIAO LỚP ═══════ */
+function assignBox(d) {
+  api('GET', '/api/flashcards/targets').then(function (t) {
+    var m = modal('<h3 style="margin-top:0">📤 Giao "' + esc(d.title) + '"</h3><b style="font-size:13px">Lớp</b><div class="fc-list">' + (t.groups.map(function (g) { return '<label><input type="checkbox" data-g="' + g.id + '">' + esc(g.name) + ' <small>(' + g.n + ' học sinh)</small></label>'; }).join('') || '<p style="font-size:13px">Chưa có lớp nào. Tạo lớp ở Khu vực giáo viên.</p>') + '</div>' +
+      '<b style="font-size:13px;display:block;margin-top:10px">Hoặc chọn từng học sinh</b><input type="search" id="sq" placeholder="Tìm tên hoặc email"><div class="fc-list" id="sl"></div><b style="font-size:13px;display:block;margin-top:10px">Hạn học (không bắt buộc)</b><input type="datetime-local" id="dl">' +
+      '<div class="fc-msg">Học sinh vào lớp sau này vẫn tự nhận bộ thẻ (nếu chưa quá hạn). Mỗi bạn nhận một thông báo.</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap">' + (d.assigned ? '<button class="fc-btn danger sm" id="un">Thu hồi bài đã giao</button>' : '<span></span>') + '<span><button class="fc-btn line sm" data-x>Huỷ</button> <button class="fc-btn sm" id="go">Giao bài</button></span></div>');
+    var picked = {};
+    function list() { var q = m.querySelector('#sq').value.toLowerCase(), arr = t.students.filter(function (s) { return picked[s.id] || (q && (s.name + ' ' + s.email).toLowerCase().indexOf(q) >= 0); }).slice(0, 60); m.querySelector('#sl').innerHTML = arr.map(function (s) { return '<label><input type="checkbox" data-s="' + s.id + '"' + (picked[s.id] ? ' checked' : '') + '>' + esc(s.name) + ' <small>' + esc(s.email) + '</small></label>'; }).join('') || '<p style="font-size:12.5px;color:var(--text-muted)">Gõ để tìm học sinh.</p>'; }
+    m.querySelector('#sq').oninput = list; m.querySelector('#sl').onchange = function (e) { var id = e.target.getAttribute('data-s'); if (id) picked[id] = e.target.checked; }; list();
+    if (m.querySelector('#un')) m.querySelector('#un').onclick = function () { ask('Thu hồi bộ thẻ khỏi mọi học sinh? Tiến độ đã học vẫn được giữ.').then(function (ok) { if (ok) api('DELETE', '/api/flashcards/decks/' + d.id + '/assign').then(function () { m.remove(); toast('Đã thu hồi.'); viewList(); }); }); };
+    m.querySelector('#go').onclick = function () {
+      var btn = this; btn.disabled = true;
+      api('POST', '/api/flashcards/decks/' + d.id + '/assign', { group_ids: Array.prototype.map.call(m.querySelectorAll('[data-g]:checked'), function (x) { return +x.getAttribute('data-g'); }), user_ids: Object.keys(picked).filter(function (k) { return picked[k]; }).map(Number), deadline: m.querySelector('#dl').value || null })
+        .then(function (r) { m.remove(); toast('Đã giao cho ' + r.added + ' học sinh' + (r.already ? ' (' + r.already + ' bạn đã có từ trước)' : '') + '.'); viewList(); }).catch(function (e) { toast(e.message); btn.disabled = false; });
+    };
+  }).catch(function (e) { toast(e.message); });
+}
+
+/* ═══════ KẾT QUẢ ═══════ */
+function results(id) {
+  api('GET', '/api/flashcards/decks/' + id + '/results').then(function (r) {
+    var sec = function (ms) { return ms ? (ms / 1000).toFixed(1) + 's' : '—'; }, MN = { quiz: 'Trắc nghiệm', type: 'Gõ đáp án', match: 'Ghép thẻ', listen: 'Nghe viết', speak: 'Phát âm' };
+    var m = modal('<h3 style="margin-top:0">📊 ' + esc(r.title) + '</h3><b>Học sinh (' + r.students.length + ')</b>' + (r.students.length ? '<div style="overflow-x:auto"><table class="fc-table"><tr><th>Học sinh</th><th>Đã xem</th><th>Đã thuộc</th><th>Điểm cao nhất</th><th>Ghép thẻ</th><th>Học gần nhất</th></tr>' + r.students.map(function (s) { return '<tr><td>' + esc(s.name) + (s.assigned ? '' : ' <small>(qua link)</small>') + '</td><td>' + s.seen + '/' + r.n + '</td><td>' + s.mastered + '/' + r.n + '</td><td>' + (s.best == null ? '—' : s.best + '%') + '</td><td>' + sec(s.match_ms) + '</td><td>' + (s.last ? fmt(s.last) : '<span style="color:#f59e0b">chưa học</span>') + '</td></tr>'; }).join('') + '</table></div>' : '<p>Chưa có học sinh nào.</p>') +
+      (r.hard.length ? '<b style="display:block;margin-top:14px">Thẻ cả lớp hay quên</b>' + r.hard.map(function (h) { return '<div style="font-size:13px;padding:4px 0">• <b>' + esc(h.front) + '</b> — ' + esc(h.back) + ' <small>(' + h.wrong + ' lần)</small></div>'; }).join('') : '') +
+      (r.guests.length ? '<b style="display:block;margin-top:14px">Khách học qua link</b><div style="overflow-x:auto"><table class="fc-table"><tr><th>Tên</th><th>Hoạt động</th><th>Kết quả</th><th>Lúc</th></tr>' + r.guests.map(function (g) { return '<tr><td>' + esc(g.name) + '</td><td>' + MN[g.mode] + '</td><td>' + (g.mode === 'match' ? sec(g.ms) : g.score + '/' + g.total) + '</td><td>' + fmt(g.at) + '</td></tr>'; }).join('') + '</table></div>' : '') +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="fc-btn line sm" id="csv">⬇️ Tải CSV</button><button class="fc-btn sm" data-x>Đóng</button></div>');
+    m.querySelector('#csv').onclick = function () { download(r.title + ' - ket qua.csv', [['Học sinh', 'Email', 'Đã xem', 'Đã thuộc', 'Tổng thẻ', 'Điểm cao nhất %', 'Ghép thẻ (giây)', 'Học gần nhất']].concat(r.students.map(function (s) { return [s.name, s.email, s.seen, s.mastered, r.n, s.best == null ? '' : s.best, s.match_ms ? (s.match_ms / 1000).toFixed(1) : '', s.last || '']; }))); };
+  }).catch(function (e) { toast(e.message); });
+}
+function download(name, rows) {
+  var csv = '﻿' + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+
+/* ═══════ TẠO / SỬA BỘ THẺ ═══════ */
+var E = null, dirty = false;
+function editor(id) {
+  (id ? api('GET', '/api/flashcards/decks/' + id + '/edit') : Promise.resolve({ deck: { title: '', description: '', color: COLORS[0], front_lang: 'en' }, cards: [], ai_ready: DATA ? DATA.ai_ready : true })).then(function (r) {
+    E = { id: id, deck: r.deck, cards: r.cards, ai: r.ai_ready, type: 'vocab', tab: r.cards.length ? 'hand' : 'file' }; dirty = false;
+    window.onbeforeunload = function () { return dirty ? 'Bạn chưa lưu bộ thẻ.' : null; };
+    $('hTitle').textContent = id ? '✏️ Sửa bộ thẻ' : '➕ Tạo bộ thẻ mới';
+    root.innerHTML = '<div class="fc-panel"><div class="fc-two"><div><b>Tên bộ thẻ</b><input id="dt" maxlength="100" placeholder="VD: Unit 3 — Travel" value="' + esc(r.deck.title) + '"></div><div><b>Mô tả (không bắt buộc)</b><input id="dd" maxlength="300" value="' + esc(r.deck.description) + '"></div></div><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px"><div class="fc-colors" id="cl">' + COLORS.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (c === r.deck.color ? 'on' : '') + '" aria-label="Chọn màu"></button>'; }).join('') + '</div><label style="font-size:13px">Mặt trước đọc bằng: <select id="dl" style="width:auto"><option value="en">Tiếng Anh</option><option value="vi">Tiếng Việt</option></select></label></div></div>' +
+      '<div class="fc-panel"><h2>Thêm thẻ</h2><div class="fc-tabs" id="tabs">' + [['file', '📷 File / ảnh'], ['paste', '📋 Dán văn bản'], ['ai', '✨ AI theo chủ đề'], ['hand', '⌨️ Gõ tay']].map(function (t) { return '<button type="button" class="fc-tab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><div id="pane"></div><div id="msg"></div></div><div id="cards"></div><div class="fc-sticky"><b id="cnt"></b><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="fc-btn line sm" id="fill">✨ AI điền phần trống</button><button class="fc-btn line sm" id="swap">⇄ Đảo 2 mặt</button><button class="fc-btn line sm" id="back">Huỷ</button><button class="fc-btn" id="save">💾 Lưu bộ thẻ</button></span></div>';
+    $('dl').value = r.deck.front_lang || 'en';
+    ['dt', 'dd', 'dl'].forEach(function (x) { $(x).oninput = function () { dirty = true; }; });
+    $('cl').onclick = function (ev) { var c = ev.target.getAttribute('data-c'); if (!c) return; E.deck.color = c; dirty = true; Array.prototype.forEach.call($('cl').children, function (b) { b.classList.toggle('on', b === ev.target); }); };
+    $('tabs').onclick = function (ev) { var t = ev.target.getAttribute('data-t'); if (t) { E.tab = t; pane(); } };
+    $('back').onclick = function () { if (!dirty) return viewList(); ask('Bỏ các thay đổi chưa lưu?').then(function (ok) { if (ok) viewList(); }); };
+    $('save').onclick = save; $('fill').onclick = fill;
+    $('swap').onclick = function () { E.cards.forEach(function (c) { var a = c.front; c.front = c.back; c.back = a; }); dirty = true; rows(); };
+    pane(); rows(); window.scrollTo(0, 0);
+  }).catch(function (e) { toast(e.message); });
+}
+function msg(t, err) { $('msg').innerHTML = t ? '<div class="fc-msg' + (err ? ' err' : '') + '">' + esc(t) + '</div>' : ''; }
+function typeSelect() { return '<label style="font-size:13px;display:block;margin-bottom:8px">Kiểu thẻ khi AI tạo: <select id="ty" style="width:auto"><option value="vocab">Từ vựng (nghĩa, phiên âm, ví dụ)</option><option value="free">Hai mặt tự do (hỏi – đáp, ngữ pháp)</option></select></label>'; }
+function bindType() { $('ty').value = E.type; $('ty').onchange = function () { E.type = this.value; }; }
+function pane() {
+  Array.prototype.forEach.call($('tabs').children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') === E.tab); });
+  var p = $('pane'); msg('');
+  if (E.tab === 'file') {
+    p.innerHTML = typeSelect() + '<div class="fc-drop" id="drop"><div style="font-size:30px">📷 📄</div><b>Thả file/ảnh vào đây, hoặc bấm để chọn</b><div style="font-size:12.5px;color:var(--text-muted);margin-top:4px">Excel, Word, CSV, TXT · Ảnh chụp trang sách/bảng · PDF (tối đa 8MB)</div><input type="file" id="f" accept="image/*,.pdf,.docx,.xlsx,.csv,.tsv,.txt" style="display:none"></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="fc-btn line sm" href="/api/flashcards/template.xlsx?type=vocab" download>⬇️ Mẫu Excel từ vựng</a><a class="fc-btn line sm" href="/api/flashcards/template.xlsx?type=free" download>⬇️ Mẫu Excel hai mặt</a></div>';
+    bindType();
+    var drop = $('drop'), f = $('f');
+    drop.onclick = function () { f.click(); }; f.onclick = function (e) { e.stopPropagation(); };
+    f.onchange = function () { if (f.files[0]) upload(f.files[0]); f.value = ''; };
+    drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = function () { drop.classList.remove('over'); };
+    drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); };
+  } else if (E.tab === 'paste') {
+    p.innerHTML = '<textarea id="tx" rows="8" placeholder="Mỗi dòng một thẻ: mặt trước | mặt sau&#10;reluctant | miễn cưỡng&#10;run out of - hết, cạn&#10;(dán thẳng 2 cột từ Excel / Google Sheets cũng được)"></textarea><button class="fc-btn sm" id="pa" style="margin-top:8px">Thêm vào bộ thẻ</button>';
+    $('pa').onclick = function () { api('POST', '/api/flashcards/parse', { text: $('tx').value }).then(function (r) { add(r.cards); $('tx').value = ''; msg('Đã thêm ' + r.cards.length + ' thẻ.'); }).catch(function (e) { msg(e.message, true); }); };
+  } else if (E.tab === 'ai') {
+    p.innerHTML = typeSelect() + '<div class="fc-two"><input id="tp" placeholder="Chủ đề — VD: từ vựng về môi trường; câu điều kiện loại 2"><div style="display:flex;gap:8px"><select id="lv"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select><input id="nn" type="number" min="4" max="40" value="15" aria-label="Số thẻ"></div></div><button class="fc-btn sm" id="gen" style="margin-top:8px">✨ Tạo thẻ</button><div style="font-size:12.5px;color:var(--text-muted);margin-top:6px">Nội dung AI tạo cần bạn đọc lại trước khi giao.</div>';
+    bindType();
+    $('gen').onclick = function () { var b = this; b.disabled = true; msg('AI đang soạn thẻ, chờ khoảng nửa phút…'); api('POST', '/api/flashcards/ai', { topic: $('tp').value, level: $('lv').value, count: +$('nn').value, type: E.type }).then(function (r) { add(r.cards); msg('Đã thêm ' + r.cards.length + ' thẻ. ' + (r.notes || '')); }).catch(function (e) { msg(e.message, true); }).then(function () { b.disabled = false; }); };
+  } else {
+    p.innerHTML = '<button class="fc-btn sm" id="one">➕ Thêm một thẻ trống</button> <small style="color:var(--text-muted)">Mẹo: ở ô mặt sau của thẻ cuối, bấm Tab để thêm thẻ mới.</small>';
+    $('one').onclick = function () { add([{ front: '', back: '' }]); var all = document.querySelectorAll('[data-f=front]'); if (all.length) all[all.length - 1].focus(); };
+    if (!E.cards.length) add([{ front: '', back: '' }]);
+  }
+}
+function upload(file) {
+  var fd = new FormData(); fd.append('file', file);
+  msg('Đang đọc "' + file.name + '"… (ảnh/PDF cần AI nên có thể mất khoảng một phút)');
+  api('POST', '/api/flashcards/import?type=' + E.type, fd).then(function (r) { add(r.cards); msg('Đã thêm ' + r.cards.length + ' thẻ' + (r.via === 'ai' ? ' bằng AI — hãy đọc lại trước khi lưu' : '') + '. ' + (r.notes || '')); }).catch(function (e) { msg(e.message, true); });
+}
+function add(cards) {
+  E.cards = E.cards.filter(function (c) { return c.front || c.back || c.image; });
+  var have = {}; E.cards.forEach(function (c) { have[c.front.toLowerCase()] = 1; });
+  var dup = 0; cards.forEach(function (c) { if (c.front && have[c.front.toLowerCase()]) { dup++; return; } have[(c.front || '').toLowerCase()] = 1; E.cards.push(Object.assign({ front: '', back: '', pron: '', kind: '', example: '', example_vi: '', image: '' }, c, { id: c.id || 0 })); });
+  if (dup) toast('Bỏ qua ' + dup + ' thẻ trùng mặt trước.');
+  if (E.cards.length > 300) { E.cards.length = 300; toast('Mỗi bộ tối đa 300 thẻ.'); }
+  dirty = true; rows();
+}
+function count() { var n = E.cards.length, miss = E.cards.filter(function (c) { return !c.front || (!c.back && !c.image); }).length; $('cnt').textContent = n + ' thẻ' + (miss ? ' · ' + miss + ' thẻ thiếu mặt' : ''); }
+function rows() {
+  var box = $('cards');
+  box.innerHTML = E.cards.map(function (c, i) {
+    return '<div class="fc-row' + (!c.front || (!c.back && !c.image) ? ' bad' : '') + (c._open ? ' open' : '') + '" data-i="' + i + '"><div class="head"><span>Thẻ ' + (i + 1) + '</span><span><button type="button" class="fc-btn line sm" data-r="more">Phiên âm · ví dụ</button> <label class="fc-btn line sm">🖼 Ảnh<input type="file" accept="image/*" data-r="img" style="display:none"></label> <button type="button" class="fc-btn line sm" data-r="up" aria-label="Chuyển lên">↑</button> <button type="button" class="fc-btn line sm" data-r="down" aria-label="Chuyển xuống">↓</button> <button type="button" class="fc-btn danger sm" data-r="del" aria-label="Xoá thẻ">✕</button></span></div>' +
+      '<div class="fc-two"><textarea data-f="front" rows="1" placeholder="Mặt trước">' + esc(c.front) + '</textarea><textarea data-f="back" rows="1" placeholder="Mặt sau">' + esc(c.back) + '</textarea></div>' +
+      (c.image ? '<div style="margin-top:8px"><img class="fc-thumb" src="' + esc(c.image) + '" alt=""> <button type="button" class="fc-btn line sm" data-r="noimg">Bỏ ảnh</button></div>' : '') +
+      '<div class="fc-more"><div class="fc-two"><input data-f="pron" placeholder="Phiên âm / cách đọc" value="' + esc(c.pron) + '"><input data-f="kind" placeholder="Từ loại (n, v, adj…)" value="' + esc(c.kind) + '"><input data-f="example" placeholder="Câu ví dụ" value="' + esc(c.example) + '"><input data-f="example_vi" placeholder="Dịch câu ví dụ" value="' + esc(c.example_vi) + '"></div></div></div>';
+  }).join('');
+  count();
+}
+$('root').addEventListener('input', function (e) { var f = e.target.getAttribute('data-f'); if (!f || !E) return; var row = e.target.closest('.fc-row'), c = E.cards[+row.getAttribute('data-i')]; c[f] = e.target.value; dirty = true; row.classList.toggle('bad', !c.front || (!c.back && !c.image)); count(); });
+$('root').addEventListener('keydown', function (e) { if (e.key !== 'Tab' || e.shiftKey || e.target.getAttribute('data-f') !== 'back') return; var row = e.target.closest('.fc-row'); if (+row.getAttribute('data-i') !== E.cards.length - 1 || !e.target.value) return; e.preventDefault(); E.cards.push({ id: 0, front: '', back: '', pron: '', kind: '', example: '', example_vi: '', image: '' }); rows(); var all = document.querySelectorAll('[data-f=front]'); all[all.length - 1].focus(); });
+$('root').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-r]'); if (!b || !E) return;
+  var i = +b.closest('.fc-row').getAttribute('data-i'), r = b.getAttribute('data-r'), a = E.cards;
+  if (r === 'more') { a[i]._open = !a[i]._open; b.closest('.fc-row').classList.toggle('open'); return; }
+  if (r === 'del') a.splice(i, 1); else if (r === 'noimg') a[i].image = ''; else if (r === 'up' && i) a.splice(i - 1, 0, a.splice(i, 1)[0]); else if (r === 'down' && i < a.length - 1) a.splice(i + 1, 0, a.splice(i, 1)[0]);
+  dirty = true; rows();
+});
+$('root').addEventListener('change', function (e) {
+  if (e.target.getAttribute('data-r') !== 'img' || !E) return;
+  var c = E.cards[+e.target.closest('.fc-row').getAttribute('data-i')], f = e.target.files[0]; if (!f) return;
+  var fd = new FormData(); fd.append('file', f); toast('Đang tải ảnh…');
+  api('POST', '/api/upload', fd).then(function (r) { c.image = r.url; dirty = true; rows(); }).catch(function (er) { toast(er.message); });
+});
+function fill() {
+  var need = E.cards.filter(function (c) { return c.front && (!c.back || (E.type === 'vocab' && (!c.pron || !c.example))); }).slice(0, 40);
+  if (!need.length) return toast('Không có thẻ nào còn trống.');
+  var b = $('fill'); b.disabled = true; msg('AI đang điền ' + need.length + ' thẻ…');
+  api('POST', '/api/flashcards/ai', { cards: need, type: E.type }).then(function (r) {
+    r.cards.forEach(function (g) { var c = E.cards.filter(function (x) { return x.front === g.front; })[0]; if (c) ['back', 'pron', 'kind', 'example', 'example_vi'].forEach(function (k) { if (!c[k] && g[k]) c[k] = g[k]; }); });
+    dirty = true; rows(); msg('Đã điền xong, hãy đọc lại trước khi lưu.');
+  }).catch(function (e) { msg(e.message, true); }).then(function () { b.disabled = false; });
+}
+function save() {
+  var cards = E.cards.filter(function (c) { return c.front || c.back || c.image; });
+  var b = $('save'); b.disabled = true;
+  api(E.id ? 'PUT' : 'POST', '/api/flashcards/decks' + (E.id ? '/' + E.id : ''), { title: $('dt').value, description: $('dd').value, color: E.deck.color, front_lang: $('dl').value, cards: cards })
+    .then(function () { dirty = false; toast('Đã lưu bộ thẻ.'); viewList(); }).catch(function (e) { toast(e.message); b.disabled = false; });
+}
+
+fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) { ME = r.user; if (!ME) return; if (ME.role === 'student') viewStudent(); else viewList(); });
+})();
+</script>
+</body>
+</html>

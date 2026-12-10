@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Học flashcard — English With Tom</title>
+<meta name="theme-color" content="#6F58EE">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=27">
+<style>
+:root { --deck: #6F58EE; }
+.fs-wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.fs-head { color: #fff; border-radius: 20px; padding: 18px 20px; margin: 18px 0 12px; background: linear-gradient(135deg, var(--deck), #2b2450); }
+.fs-head h1 { font-size: 22px; margin: 0 0 4px; line-height: 1.35; word-break: break-word; } .fs-head p { margin: 0; font-size: 13px; opacity: .9; }
+.fs-modes { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: thin; }
+.fs-mode { flex: 0 0 auto; padding: 9px 14px; border-radius: 99px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: 600 13px 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.fs-mode.on { background: var(--deck); border-color: var(--deck); color: #fff; }
+.fs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px; border-radius: 12px; border: none; background: var(--deck); color: #fff; font: 700 14px 'Be Vietnam Pro', sans-serif; cursor: pointer; text-decoration: none; }
+.fs-btn.line { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+.fs-btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+.fs-btn.on { outline: 2px solid var(--deck); outline-offset: 1px; }
+.fs-btn:disabled { opacity: .45; cursor: default; }
+.fs-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+@media (max-width: 460px) { .fs-row { gap: 7px; } .fs-row .fs-btn { padding: 10px 12px; font-size: 13px; } }
+.fs-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 6px 0 12px; } .fs-bar i { display: block; height: 100%; background: var(--deck); transition: width .3s; }
+.fs-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+.fs-flip { perspective: 1400px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.fs-in { position: relative; height: min(56vh, 400px); min-height: 300px; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,.7,.3,1); }
+.fs-flip.on .fs-in { transform: rotateY(180deg); }
+.fs-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 24px; background: var(--surface); border: 1.5px solid var(--border); border-top: 7px solid var(--deck); box-shadow: 0 14px 40px rgba(20,10,60,.18); display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 8px; padding: 22px; text-align: center; overflow-y: auto; }
+.fs-face.back { transform: rotateY(180deg); }
+.fs-big { font-size: clamp(24px, 6vw, 36px); font-weight: 700; line-height: 1.35; word-break: break-word; white-space: pre-wrap; }
+.fs-pron { color: var(--deck); font-size: 18px; font-weight: 600; } .fs-kind { font-size: 12.5px; font-style: italic; color: var(--text-muted); }
+.fs-ex { font-size: 15px; line-height: 1.6; background: var(--bg-soft); border-radius: 12px; padding: 10px 14px; width: 100%; }
+.fs-face img { max-width: 100%; max-height: 170px; border-radius: 14px; object-fit: contain; }
+.fs-star { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 26px; cursor: pointer; color: #f5b301; line-height: 1; }
+.fs-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); text-align: center; }
+.fs-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } @media (max-width: 540px) { .fs-opts { grid-template-columns: 1fr; } }
+.fs-opt { padding: 14px; border-radius: 13px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer; word-break: break-word; }
+.fs-opt.ok { border-color: #16a34a; background: rgba(34,197,94,.15); } .fs-opt.bad { border-color: #ef4444; background: rgba(239,68,68,.13); }
+.fs-input { width: 100%; box-sizing: border-box; padding: 13px 14px; font: 600 17px 'Be Vietnam Pro', sans-serif; border: 2px solid var(--border); border-radius: 13px; background: var(--surface); color: var(--text); text-align: center; margin-top: 14px; }
+.fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; } @media (max-width: 560px) { .fs-grid { grid-template-columns: repeat(2, 1fr); } }
+.fs-tile { min-height: 92px; padding: 8px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: 600 13.5px 'Be Vietnam Pro', sans-serif; cursor: pointer; word-break: break-word; overflow: hidden; }
+.fs-tile.sel { border-color: var(--deck); background: var(--bg-soft); transform: scale(.97); } .fs-tile.done { visibility: hidden; } .fs-tile.bad { border-color: #ef4444; }
+.fs-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; } .fs-table td, .fs-table th { padding: 9px 8px; border-top: 1px solid var(--border); vertical-align: top; word-break: break-word; }
+.fs-fb { margin-top: 14px; padding: 12px; border-radius: 12px; font-size: 14.5px; line-height: 1.6; } .fs-fb.ok { background: rgba(34,197,94,.15); } .fs-fb.bad { background: rgba(239,68,68,.12); }
+.fs-hint { font-size: 12.5px; color: var(--text-muted); text-align: center; }
+@media print { #site-header, #site-footer, .fs-modes, .fs-row, .vt-bar, .fs-btn { display: none !important; } .fs-head { background: none; color: #000; padding: 0; } .fs-panel { border: none; box-shadow: none; padding: 0; } body { background: #fff !important; color: #000 !important; } }
+@media (prefers-reduced-motion: reduce) { .fs-in { transition: none; } }
+</style>
+</head>
+<body data-page="flashcard">
+<div id="site-header"></div>
+<section class="section" style="padding:0 0 60px;"><div class="fs-wrap" id="root"><div class="fs-panel" style="margin-top:20px">Đang tải bộ thẻ…</div></div></section>
+<div id="site-footer"></div>
+<script src="js/main.js?v=54"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); }, root = $('root');
+var q = new URLSearchParams(location.search), TOKEN = q.get('k'), ID = q.get('id');
+var D = null, mode = 'cards', timer = null, keyFn = null;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(method, url, body) { return fetch(url, { method: method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'Lỗi kết nối'); e.status = r.status; throw e; } return d; }); }); }
+function who(o) { if (TOKEN) o.token = TOKEN; else o.deck_id = D.deck.id; return o; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+var ttsOK = 'speechSynthesis' in window;
+function speak(t, lang, rate) { if (!ttsOK || !t) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = (lang || D.deck.front_lang) === 'vi' ? 'vi-VN' : 'en-GB'; u.rate = rate || .9; speechSynthesis.speak(u); } catch (e) {} }
+function norm(s) { return String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:"“”()…]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function matches(input, answer) { var x = norm(input); return !!x && String(answer).split(/\s*[;/]\s*/).concat(answer).some(function (a) { return norm(a) === x; }); }
+function stop() { if (timer) clearInterval(timer); timer = null; keyFn = null; if (ttsOK) speechSynthesis.cancel(); }
+
+/* ───── tiến độ (đã đăng nhập: lưu trên máy chủ · khách: lưu trên máy này) ───── */
+var DAYS = [0, 1, 2, 4, 8, 16];
+function prog(c) { return D.progress[c.id] || { box: 0, seen: 0, wrong: 0, starred: false, due: null }; }
+function setProg(c, change) {
+  var p = Object.assign({}, prog(c));
+  if (change.starred !== undefined) p.starred = change.starred;
+  if (change.grade) { p.seen++; if (change.grade === 'again') { p.box = 0; p.wrong++; } else p.box = Math.min(5, p.box + (change.grade === 'easy' ? 2 : 1)); p.due = new Date(Date.now() + DAYS[p.box] * 864e5 - (p.box ? 4 * 36e5 : 0)).toISOString(); }
+  D.progress[c.id] = p;
+  if (D.me) api('POST', '/api/flashcards/progress', who(Object.assign({ card_id: c.id }, change))).catch(function () {});
+  else store('fc_' + TOKEN, D.progress);
+}
+function mastered() { return D.cards.filter(function (c) { return prog(c).box >= 4; }).length; }
+function dueCards() { var now = new Date().toISOString(); return D.cards.filter(function (c) { var p = prog(c); return !p.seen || p.due <= now; }); }
+
+/* ───── khung ───── */
+var MODES = [['cards', '🃏 Lật thẻ'], ['smart', '🧠 Ôn thông minh'], ['quiz', '✅ Trắc nghiệm'], ['type', '⌨️ Gõ đáp án'], ['match', '🧩 Ghép thẻ'], ['listen', '🎧 Nghe viết'], ['speak', '🎤 Phát âm'], ['list', '📋 Danh sách']];
+function shell() {
+  document.documentElement.style.setProperty('--deck', D.deck.color || '#6F58EE');
+  document.title = D.deck.title + ' — Flashcard';
+  root.innerHTML = '<div class="fs-head"><h1>' + esc(D.deck.title) + '</h1><p>' + D.cards.length + ' thẻ' + (D.deck.owner ? ' · ' + esc(D.deck.owner) : '') + (D.deck.description ? ' · ' + esc(D.deck.description) : '') + '</p></div><div class="fs-modes" id="modes">' + MODES.map(function (m) { return '<button type="button" class="fs-mode" data-m="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div><div id="stage"></div><div class="fs-row">' + (D.me ? '<a class="fs-btn line sm" href="flashcards.html">← Các bộ thẻ của tôi</a>' : '<span class="fs-hint">Tiến độ của bạn được lưu trên thiết bị này.</span>') + '</div>';
+  $('modes').onclick = function (e) { var m = e.target.getAttribute('data-m'); if (m) go(m); };
+  go('cards');
+}
+function go(m) { stop(); mode = m; Array.prototype.forEach.call($('modes').children, function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); }); ({ cards: viewCards, smart: viewSmart, quiz: viewQuiz, type: viewType, match: viewMatch, listen: viewListen, speak: viewSpeak, list: viewList })[m](); }
+function note(t) { $('stage').innerHTML = '<div class="fs-panel">' + t + '</div>'; }
+function textCards() { return D.cards.filter(function (c) { return c.back; }); }
+
+/* ───── mặt thẻ ───── */
+function faces(c, reverse) {
+  var word = '<div class="fs-big">' + esc(c.front) + '</div>' + (c.kind ? '<div class="fs-kind">' + esc(c.kind) + '</div>' : '') + (c.pron ? '<div class="fs-pron">' + esc(c.pron) + '</div>' : '') + (ttsOK ? '<button type="button" class="fs-btn line sm" data-say="1">🔊 Nghe</button>' : '');
+  var mean = (c.image ? '<img src="' + esc(c.image) + '" alt="">' : '') + (c.back ? '<div class="fs-big" style="font-size:clamp(20px,5vw,28px)">' + esc(c.back) + '</div>' : '');
+  var ex = c.example ? '<div class="fs-ex">' + esc(c.example) + (c.example_vi ? '<br><span style="color:var(--text-muted)">' + esc(c.example_vi) + '</span>' : '') + '</div>' : '';
+  return reverse ? [mean, word + ex] : [word, mean + ex];
+}
+
+/* ───── 1. lật thẻ ───── */
+var V = null;
+function viewCards() {
+  V = V || { order: D.cards.slice(), i: 0, reverse: false, starOnly: false };
+  var auto = false, flipped = false;
+  function list() { var a = V.starOnly ? V.order.filter(function (c) { return prog(c).starred; }) : V.order; return a; }
+  function paint() {
+    var a = list(); if (!a.length) { V.starOnly = false; a = list(); }
+    V.i = Math.max(0, Math.min(V.i, a.length - 1)); var c = a[V.i], f = faces(c, V.reverse); flipped = false;
+    $('stage').innerHTML = '<div class="fs-meta"><span>' + (V.i + 1) + ' / ' + a.length + '</span><span>Đã thuộc ' + mastered() + '/' + D.cards.length + '</span></div><div class="fs-bar"><i style="width:' + ((V.i + 1) * 100 / a.length) + '%"></i></div>' +
+      '<div class="fs-flip" id="flip"><div class="fs-in"><div class="fs-face">' + f[0] + '<div class="fs-hint">Chạm để lật</div></div><div class="fs-face back">' + f[1] + '</div></div></div>' +
+      '<div class="fs-row"><button class="fs-btn line" id="prev" aria-label="Thẻ trước">◀</button><button class="fs-btn line" id="no">😅 Chưa nhớ</button><button class="fs-btn" id="yes">😎 Nhớ rồi</button><button class="fs-btn line" id="next" aria-label="Thẻ sau">▶</button></div>' +
+      '<div class="fs-row"><button class="fs-btn line sm' + (prog(c).starred ? ' on' : '') + '" id="star">' + (prog(c).starred ? '★ Đã đánh dấu' : '☆ Đánh dấu') + '</button><button class="fs-btn line sm" id="mix">🔀 Xáo thẻ</button><button class="fs-btn line sm' + (V.reverse ? ' on' : '') + '" id="rev">⇄ Mặt nghĩa trước</button><button class="fs-btn line sm' + (V.starOnly ? ' on' : '') + '" id="only">★ Chỉ thẻ đánh dấu</button><button class="fs-btn line sm" id="play">' + (auto ? '⏸ Dừng' : '▶ Tự chạy') + '</button><button class="fs-btn line sm" id="full">⛶ Toàn màn hình</button></div><div class="fs-hint">Phím: ← → chuyển thẻ · Space lật · 1 chưa nhớ · 2 nhớ rồi. Trên điện thoại: vuốt ngang.</div>';
+    bind(c, a);
+  }
+  function flip() { flipped = !flipped; $('flip').classList.toggle('on', flipped); }
+  function move(d) { var n = list().length; V.i = (V.i + d + n) % n; paint(); }
+  function grade(g) { var c = list()[V.i]; setProg(c, { grade: g }); move(1); }
+  function bind(c) {
+    var el = $('flip'), x = null, swiped = false;
+    el.onclick = function (e) { if (e.target.getAttribute('data-say')) { speak(c.front); return; } if (swiped) { swiped = false; return; } flip(); };
+    el.ontouchstart = function (e) { x = e.touches[0].clientX; swiped = false; };
+    el.ontouchend = function (e) { if (x === null) return; var dx = e.changedTouches[0].clientX - x; x = null; if (Math.abs(dx) > 60) { swiped = true; move(dx < 0 ? 1 : -1); } };
+    $('prev').onclick = function () { move(-1); }; $('next').onclick = function () { move(1); };
+    $('no').onclick = function () { grade('again'); }; $('yes').onclick = function () { grade('good'); };
+    $('star').onclick = function () { setProg(c, { starred: !prog(c).starred }); paint(); };
+    $('mix').onclick = function () { V.order = shuffle(V.order); V.i = 0; paint(); };
+    $('rev').onclick = function () { V.reverse = !V.reverse; paint(); };
+    $('only').onclick = function () { if (!V.starOnly && !D.cards.some(function (k) { return prog(k).starred; })) { this.textContent = 'Chưa đánh dấu thẻ nào'; return; } V.starOnly = !V.starOnly; V.i = 0; paint(); };
+    $('play').onclick = function () { auto = !auto; if (timer) clearInterval(timer); timer = null; if (auto) { speak(c.front); timer = setInterval(function () { if (!flipped) flip(); else { move(1); speak(list()[V.i].front); } }, 2600); } this.textContent = auto ? '⏸ Dừng' : '▶ Tự chạy'; };
+    $('full').onclick = function () { var s = $('stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) { s.style.background = 'var(--bg,#fff)'; s.style.overflow = 'auto'; s.requestFullscreen(); } };
+  }
+  keyFn = function (e) { if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === '1') grade('again'); else if (e.key === '2') grade('good'); };
+  paint();
+}
+
+/* ───── 2. ôn thông minh ───── */
+function viewSmart() {
+  var queue = shuffle(dueCards()).slice(0, 20), done = 0, total = queue.length;
+  if (!total) { var next = D.cards.map(function (c) { return prog(c).due; }).filter(Boolean).sort()[0]; note('<div style="font-size:44px">🎉</div><b>Hôm nay không còn thẻ nào cần ôn.</b><p class="fs-hint">Đã thuộc ' + mastered() + '/' + D.cards.length + ' thẻ.' + (next ? ' Lượt ôn tiếp theo: ' + new Date(next).toLocaleDateString('vi-VN') + '.' : '') + '</p>'); return; }
+  function step() {
+    var c = queue[0];
+    if (!c) { note('<div style="font-size:44px">🏆</div><b>Xong lượt ôn ' + total + ' thẻ!</b><p class="fs-hint">Đã thuộc ' + mastered() + '/' + D.cards.length + '. Thẻ càng nhớ lâu thì càng lâu mới hỏi lại.</p><div class="fs-row"><button class="fs-btn" id="more">Ôn tiếp</button></div>'); $('more').onclick = function () { go('smart'); }; keyFn = null; return; }
+    var f = faces(c, false), shown = false;
+    $('stage').innerHTML = '<div class="fs-meta"><span>Còn ' + queue.length + ' thẻ</span><span>Đã thuộc ' + mastered() + '/' + D.cards.length + '</span></div><div class="fs-bar"><i style="width:' + (done * 100 / total) + '%"></i></div><div class="fs-flip" id="flip"><div class="fs-in"><div class="fs-face">' + f[0] + '<div class="fs-hint">Nghĩ đáp án rồi lật</div></div><div class="fs-face back">' + f[1] + '</div></div></div><div class="fs-row" id="act"><button class="fs-btn" id="show">Xem đáp án</button></div>';
+    function show() { if (shown) return; shown = true; $('flip').classList.add('on'); $('act').innerHTML = '<button class="fs-btn line" data-g="again">😅 Quên (1)</button><button class="fs-btn" data-g="good">🙂 Nhớ (2)</button><button class="fs-btn line" data-g="easy">😎 Quá dễ (3)</button>'; }
+    function rate(g) { setProg(c, { grade: g }); queue.shift(); if (g === 'again') queue.splice(Math.min(3, queue.length), 0, c); else done++; step(); }
+    $('flip').onclick = function (e) { if (e.target.getAttribute('data-say')) speak(c.front); else show(); };
+    $('act').onclick = function (e) { if (e.target.id === 'show') show(); var g = e.target.getAttribute('data-g'); if (g) rate(g); };
+    keyFn = function (e) { if (e.key === ' ') { e.preventDefault(); show(); } else if (shown && { 1: 1, 2: 1, 3: 1 }[e.key]) rate(['again', 'good', 'easy'][e.key - 1]); };
+  }
+  step();
+}
+
+/* ───── gửi kết quả ───── */
+function finish(kind, score, total, wrong, ms) {
+  var pct = total ? Math.round(score * 100 / total) : 0, name = store('fc_guest_name') || '';
+  var head = kind === 'match' ? '<div style="font-size:46px">⏱ ' + (ms / 1000).toFixed(1) + 's</div><b>Ghép xong ' + total + ' cặp!</b>' : '<div style="font-size:46px;font-weight:700">' + score + '/' + total + '</div><b>' + (pct >= 90 ? 'Xuất sắc! 🏆' : pct >= 70 ? 'Làm tốt lắm! 👏' : 'Ôn thêm một chút nhé 💪') + '</b>';
+  note(head + (wrong && wrong.length ? '<div style="text-align:left;margin-top:14px"><b>Cần xem lại:</b>' + wrong.map(function (c) { return '<div style="padding:6px 0;border-top:1px solid var(--border);font-size:14px">' + esc(c.front) + ' — ' + esc(c.back) + '</div>'; }).join('') + '</div>' : '') + '<div id="save"></div><div class="fs-row"><button class="fs-btn" id="again">Làm lại</button></div><div id="board"></div>');
+  $('again').onclick = function () { go(mode); };
+  function send(nm) { return api('POST', '/api/flashcards/result', who({ mode: kind, score: score, total: total, ms: ms, name: nm })).then(function () { if (kind === 'match') board(total); }); }
+  if (D.me) send().catch(function () {});
+  else {
+    $('save').innerHTML = '<div style="display:flex;gap:8px;margin-top:14px"><input class="fs-input" style="margin:0" id="nm" maxlength="30" placeholder="Tên của bạn (để gửi điểm cho giáo viên)" value="' + esc(name) + '"><button class="fs-btn sm" id="snd">Gửi</button></div>';
+    $('snd').onclick = function () { var v = $('nm').value.trim(); if (!v) return; store('fc_guest_name', v); this.disabled = true; send(v).then(function () { $('save').innerHTML = '<div class="fs-fb ok">Đã gửi điểm cho giáo viên.</div>'; }).catch(function (e) { $('save').innerHTML = '<div class="fs-fb bad">' + esc(e.message) + '</div>'; }); };
+    if (kind === 'match') board(total);
+  }
+}
+function board(total) { api('POST', '/api/flashcards/leaderboard', who({ total: total })).then(function (r) { if ($('board') && r.top.length) $('board').innerHTML = '<div style="margin-top:14px;text-align:left"><b>🏅 Bảng xếp hạng</b>' + r.top.map(function (t, i) { return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--border)"><span>' + (['🥇', '🥈', '🥉'][i] || (i + 1) + '.') + ' ' + esc(t.name) + '</span><b>' + (t.ms / 1000).toFixed(1) + 's</b></div>'; }).join('') + '</div>'; }).catch(function () {}); }
+
+/* ───── khung câu hỏi chung cho trắc nghiệm / gõ / nghe / phát âm ───── */
+function runQuestions(kind, items, render) {
+  var i = 0, score = 0, wrong = [];
+  function next() {
+    keyFn = null;
+    if (i >= items.length) return finish(kind, score, items.length, wrong);
+    var c = items[i];
+    $('stage').innerHTML = '<div class="fs-meta"><span>Câu ' + (i + 1) + '/' + items.length + '</span><span>Đúng ' + score + '</span></div><div class="fs-bar"><i style="width:' + (i * 100 / items.length) + '%"></i></div><div class="fs-panel" id="qbox"></div>';
+    render(c, $('qbox'), function (ok, extra) {
+      if (ok) score++; else wrong.push(c);
+      setProg(c, { grade: ok ? 'good' : 'again' });
+      var b = $('qbox'); b.insertAdjacentHTML('beforeend', '<div class="fs-fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✅ Chính xác!' : '❌ Đáp án đúng: ') + (extra || '') + '</div><div class="fs-row"><button class="fs-btn" id="nx">' + (i + 1 < items.length ? 'Câu tiếp ▶' : 'Xem kết quả') + '</button></div>');
+      $('nx').onclick = function () { i++; next(); }; $('nx').focus();
+    });
+  }
+  next();
+}
+
+/* ───── 3. trắc nghiệm ───── */
+function viewQuiz() {
+  var cs = textCards(); if (cs.length < 4) return note('Cần ít nhất 4 thẻ có chữ ở mặt sau để làm trắc nghiệm.');
+  runQuestions('quiz', shuffle(cs).slice(0, 20), function (c, box, answer) {
+    var toBack = Math.random() < .6, key = toBack ? 'back' : 'front', ask = toBack ? c.front : c.back, seen = {}; seen[norm(c[key])] = 1;
+    var others = shuffle(cs).filter(function (o) { var n = norm(o[key]); if (seen[n]) return false; seen[n] = 1; return true; }).slice(0, 3);
+    var opts = shuffle(others.concat(c));
+    box.innerHTML = '<div class="fs-kind">' + (toBack ? 'Chọn đáp án đúng' : 'Mặt trước nào khớp với nội dung này?') + '</div><div class="fs-big">' + esc(ask) + '</div>' + (toBack && ttsOK ? '<button class="fs-btn line sm" id="say">🔊</button>' : '') + '<div class="fs-opts">' + opts.map(function (o, k) { return '<button type="button" class="fs-opt" data-k="' + k + '">' + esc(o[key]) + '</button>'; }).join('') + '</div>';
+    if ($('say')) $('say').onclick = function () { speak(c.front); };
+    var locked = false;
+    function pick(k) { if (locked || !opts[k]) return; locked = true; var btns = box.querySelectorAll('.fs-opt'), ok = opts[k] === c; btns[opts.indexOf(c)].classList.add('ok'); if (!ok) btns[k].classList.add('bad'); answer(ok, ok ? '' : '<b>' + esc(c[key]) + '</b>'); }
+    Array.prototype.forEach.call(box.querySelectorAll('.fs-opt'), function (b) { b.onclick = function () { pick(+b.getAttribute('data-k')); }; });
+    keyFn = function (e) { if (e.key >= '1' && e.key <= '4') pick(e.key - 1); };
+  });
+}
+
+/* ───── 4 & 6. gõ đáp án / nghe viết ───── */
+function typing(c, box, answer, html) {
+  box.innerHTML = html + '<input class="fs-input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ câu trả lời"><div class="fs-row"><button class="fs-btn" id="ok">Kiểm tra</button><button class="fs-btn line" id="skip">Không biết</button></div>';
+  var locked = false;
+  function check(v) { if (locked) return; locked = true; var ok = matches(v, c.front); $('ans').disabled = $('ok').disabled = $('skip').disabled = true; answer(ok, ok ? '' : '<b>' + esc(c.front) + '</b>'); }
+  $('ok').onclick = function () { if ($('ans').value.trim()) check($('ans').value); }; $('skip').onclick = function () { check(''); };
+  $('ans').onkeydown = function (e) { if (e.key === 'Enter' && this.value.trim()) { e.preventDefault(); check(this.value); } };
+  $('ans').focus();
+}
+function viewType() {
+  runQuestions('type', shuffle(D.cards.filter(function (c) { return (c.back || c.image) && c.front.length <= 80; })).slice(0, 20), function (c, box, answer) {
+    typing(c, box, answer, '<div class="fs-kind">Gõ nội dung mặt trước' + (c.kind ? ' · ' + esc(c.kind) : '') + '</div>' + (c.image ? '<img src="' + esc(c.image) + '" alt="" style="max-height:150px;max-width:100%;border-radius:12px">' : '') + '<div class="fs-big">' + esc(c.back) + '</div><div class="fs-hint">' + c.front.length + ' ký tự, bắt đầu bằng "' + esc(c.front.charAt(0)) + '"</div>');
+  });
+}
+function viewListen() {
+  if (!ttsOK) return note('Trình duyệt này không hỗ trợ đọc giọng nói. Hãy dùng Chrome, Edge hoặc Safari.');
+  var cs = D.cards.filter(function (c) { return c.front.length <= 80; });
+  runQuestions('listen', shuffle(cs).slice(0, 15), function (c, box, answer) {
+    typing(c, box, function (ok, extra) { answer(ok, (extra || '') + (c.back ? ' <span class="fs-hint">(' + esc(c.back) + ')</span>' : '')); }, '<div class="fs-kind">Nghe và gõ lại</div><div class="fs-row"><button class="fs-btn line" id="p1">🔊 Nghe</button><button class="fs-btn line" id="p2">🐢 Nghe chậm</button></div>');
+    $('p1').onclick = function () { speak(c.front); }; $('p2').onclick = function () { speak(c.front, null, .55); };
+    speak(c.front);
+  });
+}
+
+/* ───── 7. phát âm ───── */
+function viewSpeak() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return note('🎤 Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy mở bằng Chrome hoặc Safari.');
+  var cs = D.cards.filter(function (c) { return c.front.length <= 100; });
+  runQuestions('speak', shuffle(cs).slice(0, 10), function (c, box, answer) {
+    box.innerHTML = '<div class="fs-kind">Bấm micro rồi đọc to</div><div class="fs-big">' + esc(c.front) + '</div>' + (c.pron ? '<div class="fs-pron">' + esc(c.pron) + '</div>' : '') + '<div class="fs-hint">' + esc(c.back) + '</div><div class="fs-row"><button class="fs-btn line" id="p">🔊 Nghe mẫu</button><button class="fs-btn" id="mic">🎤 Đọc</button><button class="fs-btn line" id="skip">Bỏ qua</button></div><div class="fs-hint" id="heard"></div>';
+    var tries = 0, locked = false, rec = null;
+    function done(ok) { if (locked) return; locked = true; $('mic').disabled = $('skip').disabled = true; answer(ok, ok ? '' : '<b>' + esc(c.front) + '</b>'); }
+    $('p').onclick = function () { speak(c.front); };
+    $('skip').onclick = function () { done(false); };
+    $('mic').onclick = function () {
+      var b = this; if (rec) return; rec = new SR(); rec.lang = D.deck.front_lang === 'vi' ? 'vi-VN' : 'en-US'; rec.maxAlternatives = 5; b.textContent = '🔴 Đang nghe…';
+      rec.onresult = function (e) { var alts = Array.prototype.map.call(e.results[0], function (a) { return a.transcript; }); tries++; $('heard').textContent = 'Máy nghe được: "' + alts[0] + '"'; if (alts.some(function (a) { return matches(a, c.front); })) done(true); else if (tries >= 3) done(false); else $('heard').textContent += ' — thử lại (' + (3 - tries) + ' lần nữa)'; };
+      rec.onerror = function (e) { $('heard').textContent = e.error === 'not-allowed' ? 'Bạn chưa cho phép dùng micro.' : 'Chưa nghe rõ, thử lại nhé.'; };
+      rec.onend = function () { rec = null; if (!locked) b.textContent = '🎤 Đọc'; };
+      try { rec.start(); } catch (err) { rec = null; }
+    };
+  });
+}
+
+/* ───── 5. ghép thẻ ───── */
+function viewMatch() {
+  var cs = textCards(); if (cs.length < 3) return note('Cần ít nhất 3 thẻ có chữ ở mặt sau để chơi ghép thẻ.');
+  note('<div style="font-size:44px">🧩</div><b>Ghép mỗi mặt trước với mặt sau của nó, càng nhanh càng tốt.</b><p class="fs-hint">Ghép sai bị cộng 3 giây.</p><div class="fs-row"><button class="fs-btn" id="start">Bắt đầu</button></div><div id="board"></div>');
+  var n = Math.min(6, cs.length); board(n);
+  $('start').onclick = function () {
+    var seen = {}, set = shuffle(cs).filter(function (c) { var k = norm(c.back); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, n);
+    var tiles = shuffle(set.map(function (c) { return { c: c, t: c.front }; }).concat(set.map(function (c) { return { c: c, t: c.back, b: 1 }; })));
+    var t0 = Date.now(), penalty = 0, left = set.length, sel = -1;
+    $('stage').innerHTML = '<div class="fs-meta"><span id="clock">0.0s</span><span id="left">Còn ' + left + ' cặp</span></div><div class="fs-grid" id="g" style="margin-top:10px">' + tiles.map(function (x, i) { return '<button type="button" class="fs-tile" data-i="' + i + '">' + esc(x.t.length > 90 ? x.t.slice(0, 88) + '…' : x.t) + '</button>'; }).join('') + '</div>';
+    timer = setInterval(function () { $('clock').textContent = ((Date.now() - t0 + penalty) / 1000).toFixed(1) + 's'; }, 100);
+    $('g').onclick = function (e) {
+      var btn = e.target.closest('.fs-tile'); if (!btn) return; var i = +btn.getAttribute('data-i'), els = $('g').children;
+      if (sel === i) { btn.classList.remove('sel'); sel = -1; return; }
+      if (sel < 0) { sel = i; btn.classList.add('sel'); return; }
+      var a = tiles[sel], b = tiles[i];
+      if (a.c === b.c && !!a.b !== !!b.b) { els[sel].classList.add('done'); els[i].classList.add('done'); left--; $('left').textContent = 'Còn ' + left + ' cặp'; }
+      else { penalty += 3000; var x = els[sel], y = els[i]; x.classList.add('bad'); y.classList.add('bad'); setTimeout(function () { x.classList.remove('bad'); y.classList.remove('bad'); }, 500); }
+      els[sel].classList.remove('sel'); sel = -1;
+      if (!left) { clearInterval(timer); timer = null; finish('match', set.length, set.length, null, Date.now() - t0 + penalty); }
+    };
+  };
+}
+
+/* ───── 8. danh sách + in ───── */
+function viewList() {
+  note('<div class="fs-row" style="justify-content:flex-end;margin-top:0"><button class="fs-btn line sm" id="print">🖨 In danh sách</button><button class="fs-btn line sm" id="csv">⬇️ Tải CSV</button></div><table class="fs-table"><tr><th>#</th><th>Mặt trước</th><th>Mặt sau</th></tr>' + D.cards.map(function (c, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.front) + '</b>' + (c.pron ? '<br><span class="fs-hint">' + esc(c.pron) + '</span>' : '') + '</td><td>' + esc(c.back) + (c.example ? '<br><span class="fs-hint">' + esc(c.example) + '</span>' : '') + '</td></tr>'; }).join('') + '</table>');
+  $('print').onclick = function () { window.print(); };
+  $('csv').onclick = function () {
+    var csv = '﻿' + [['Mặt trước', 'Mặt sau', 'Phiên âm', 'Ví dụ', 'Dịch ví dụ']].concat(D.cards.map(function (c) { return [c.front, c.back, c.pron, c.example, c.example_vi]; })).map(function (r) { return r.map(function (x) { x = String(x || ''); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = D.deck.title + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  };
+}
+
+document.addEventListener('keydown', function (e) { if (!keyFn || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.metaKey || e.ctrlKey) return; if (e.key === ' ' && e.target.tagName === 'BUTTON') return; keyFn(e); });
+var login = function () { location.href = 'login.html?next=' + encodeURIComponent('flashcard.html' + location.search); };
+if (!TOKEN && !ID) location.href = 'flashcards.html';
+else api('GET', TOKEN ? '/api/flashcards/public/' + encodeURIComponent(TOKEN) : '/api/flashcards/study/' + encodeURIComponent(ID)).then(function (r) {
+  D = r; if (!D.me && TOKEN) D.progress = store('fc_' + TOKEN) || {};
+  if (!D.cards.length) { root.innerHTML = '<div class="fs-panel" style="margin-top:20px">Bộ thẻ này chưa có thẻ nào.</div>'; return; }
+  shell();
+}).catch(function (e) { if (e.status === 401) return login(); root.innerHTML = '<div class="fs-panel" style="margin-top:20px"><div style="font-size:40px">🔒</div><b>' + esc(e.message) + '</b><div class="fs-row"><a class="fs-btn" href="index.html">Về trang chủ</a></div></div>'; });
+})();
+</script>
+</body>
+</html>

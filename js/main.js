@@ -57,6 +57,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   var VOCAB_TABS = [
     { href: 'word-hub.html', label: '📚 Học & ôn từ', pages: ['word-hub'] },
     { href: 'vocabulary.html', label: '🃏 Flashcard chủ đề', pages: ['vocabulary'] },
+    { href: 'flashcards.html', label: '🎴 Flashcard của lớp', pages: ['flashcards'] },
     { href: 'arcade.html', label: '🎮 Trò chơi', pages: ['arcade'] },
     { href: 'practice.html', label: '✍️ Luyện câu', pages: ['practice'] },
     { href: 'dictation.html', label: '🎧 Chép chính tả', pages: ['dictation'] },

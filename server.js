@@ -38,6 +38,8 @@ const app = express();
 app.set('trust proxy', true); // chạy sau proxy của Railway (để lấy đúng https)
 security.install(app);          // chống DoS: giới hạn tần suất, cấm tạm, xả tải, chỉ phục vụ file công khai
 app.use(express.static(__dirname)); // file tĩnh phục vụ TRƯỚC (đã lọc ở security.install) — không tốn truy vấn phiên
+app.use('/api/flashcards/decks', express.json({ limit: '1mb' }));   // bộ thẻ nhiều thẻ cần thân yêu cầu lớn hơn mức chung
+app.use(['/api/flashcards/parse', '/api/flashcards/ai'], express.json({ limit: '200kb' }));
 app.use(express.json({ limit: '100kb' }));
 
 // ===== Thông báo trong ứng dụng (chuông 🔔) — dành cho giáo viên/admin =====
@@ -2417,6 +2419,7 @@ require('./exam-guard')(app, { db, requireAuth, requireRole, now });
 require('./speaking')(app, { db, requireAuth, requireRole, now, notifyUser, upload, checkUpload, uploadsDir });
 require('./parent-report')(app, { db, requireRole, notifyUser, now, sendBrevoEmail, emailEnabled, htmlEsc });
 require('./essay')(app, { db, requireAuth, requireRole, now, notifyUser, ai: require('./ai'), teacherEngine });   // bài tự luận viết do giáo viên ra đề
+require('./flashcards')(app, { db, requireAuth, requireRole, now, notifyUser, ai: require('./ai') });   // flashcard của giáo viên
 require('./teacher-tools')(app, { db, requireRole, notifyUser, now, applySelfJoin, backfillGroupAssignments, sendInviteEmail });
 
 // ───────────── Bảng theo dõi bài nộp (bộ lọc thông minh) ─────────────
