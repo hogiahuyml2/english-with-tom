@@ -185,7 +185,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   if (h) {
     h.outerHTML = '<div id="ewtClock" class="no-print"></div>' + header;
     // Đồng hồ + ngày tháng (tiếng Anh) trên đầu trang — nạp sau khi trang dựng xong
-    var ck = document.createElement('script'); ck.src = 'js/clock.js?v=1'; ck.defer = true; document.head.appendChild(ck);
+    var ck = document.createElement('script'); ck.src = 'js/clock.js?v=2'; ck.defer = true; document.head.appendChild(ck);
   }
   if (f) f.outerHTML = footer;
 
@@ -288,7 +288,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   function loadShell(user) {
     try { if (user && user.role === 'student') localStorage.setItem('ewt-role', 'student'); else localStorage.removeItem('ewt-role'); } catch (e) {}
     if (!user) { document.documentElement.classList.remove('stu-home'); return; }
-    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=1'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=2'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
   }
 
   /* ===== Lời nhắc chọn lớp (học sinh chưa chọn lớp / chưa xác nhận là người dùng tự do) ===== */

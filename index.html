@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=31">
 <script>try{if(localStorage.getItem('ewt-role')==='student')document.documentElement.classList.add('stu-home')}catch(e){}</script>
 </head>
 <body data-page="home">
@@ -34,9 +34,20 @@
       <a class="hx-ghost" href="dashboard.html">Xem tiến trình học</a>
     </div>
   </div>
+  <div class="hx-tabs" role="group" aria-label="Xem thử màn hình">
+    <button type="button" class="on" aria-pressed="true">Bài tập</button>
+    <button type="button" aria-pressed="false">Flashcard</button>
+    <button type="button" aria-pressed="false">EWT City</button>
+    <button type="button" aria-pressed="false">EWT Garden</button>
+  </div>
   <div class="hx-stage">
     <div class="hx-word" aria-hidden="true">ENGLISH</div>
-    <div class="hx-phone"><div class="hx-screen"><img src="images/hero-phone.jpg" alt="Giao diện English With Tom trên điện thoại" width="750" height="1624"></div></div>
+    <div class="hx-phone"><div class="hx-screen">
+      <img class="on" src="images/hero/tasks.jpg" alt="Màn hình việc hôm nay và bài thầy cô giao" width="600" height="1300" loading="lazy">
+      <img data-src="images/hero/flash.jpg" alt="Màn hình học flashcard" width="600" height="1300">
+      <img data-src="images/hero/city.jpg" alt="Màn hình trò chơi EWT City" width="600" height="1300">
+      <img data-src="images/hero/garden.jpg" alt="Màn hình khu vườn EWT Garden" width="600" height="1300">
+    </div></div>
   </div>
   <div class="hx-exams">
     <p>Luyện thi theo chuẩn các kỳ thi</p>
@@ -158,7 +169,7 @@
 
 <div id="site-footer"></div>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=57"></script>
+<script src="js/main.js?v=58"></script>
 <script>
 // Người đã đăng nhập: bỏ lời mời đăng ký, đưa nút chính tới trang học
 fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
@@ -167,5 +178,6 @@ fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok
   var c = document.getElementById('ctaReg'); if (c) c.style.display = 'none';
 }).catch(function () {});
 </script>
+<script src="js/hero.js?v=1" defer></script>
 </body>
 </html>

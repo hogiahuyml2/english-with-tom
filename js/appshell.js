@@ -15,7 +15,7 @@
     return Promise.all([get('/api/my-assignments'), get('/api/mcq/mine'), get('/api/essay/my'), get('/api/lesson-vocab/mine'), get('/api/flashcards/assigned')]).then(function (r) {
       var out = [], now = Date.now();
       function add(kind, ic, title, link, dl) { var d = when(dl); if (d && d < now - 14 * 864e5) return; out.push({ kind: kind, ic: ic, title: title, link: link, due: d }); }
-      ((r[0] || {}).assignments || []).forEach(function (a) { if (!a.submission_id) add('Bài tập', 'tasks', a.title, 'assigned.html', a.deadline); });
+      ((r[0] || {}).assignments || []).forEach(function (a) { if (!a.submission_id && a.task_type !== 'essay') add('Bài tập', 'tasks', a.title, 'assigned.html', a.deadline); });
       ((r[1] || {}).tests || []).forEach(function (t) { if (t.status === 'new' || t.status === 'in_progress') add('Trắc nghiệm', 'file', t.title, 'mcq.html?id=' + t.id, t.deadline); });
       ((r[2] || {}).tasks || []).forEach(function (t) { if ((t.status === 'new' || t.status === 'draft') && !t.closed) add('Bài viết', 'pencil', t.title, 'essay.html?id=' + t.id, t.deadline); });
       ((r[3] || {}).sets || []).forEach(function (s) { if (!s.sent) add('Bộ từ', 'book', s.title, 'lesson-vocab.html?id=' + s.id, s.deadline); });

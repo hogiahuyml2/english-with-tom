@@ -52,23 +52,23 @@
   }
 
   /* ───── CSS ───── */
-  var css = '#ewtClock{min-height:36px;position:relative;z-index:101}' +
-    '.ck-bar{background:linear-gradient(90deg,var(--primary-soft),var(--surface) 50%,var(--primary-soft));border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text)}' +
-    '.ck-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}' +
+  var css = '#ewtClock{min-height:25px;position:relative;z-index:101}' +
+    '.ck-bar{background:linear-gradient(90deg,var(--primary-soft),var(--surface) 50%,var(--primary-soft));border-bottom:1px solid var(--border);font-size:11.5px;color:var(--text)}' +
+    '.ck-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}' +
     '.ck-left{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}' +
-    '.ck-ico{width:20px;height:20px;flex:none}.ck-spin{transform-origin:12px 12px;animation:ckSpin 24s linear infinite}@keyframes ckSpin{to{transform:rotate(360deg)}}' +
+    '.ck-ico{width:15px;height:15px;flex:none}.ck-spin{transform-origin:12px 12px;animation:ckSpin 24s linear infinite}@keyframes ckSpin{to{transform:rotate(360deg)}}' +
     '.ck-tw{animation:ckTw 2.4s ease-in-out infinite}.ck-tw2{animation-delay:1.1s}@keyframes ckTw{0%,100%{opacity:.25}50%{opacity:1}}' +
     '.ck-greet{font-weight:800;color:var(--primary)}.ck-sep{opacity:.4}.ck-date{font-weight:600;color:var(--text-muted)}.ck-date b{color:var(--text);font-weight:800}' +
-    '.ck-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:99px;padding:3px 12px 3px 5px;font:inherit;font-family:inherit;cursor:pointer;min-height:28px;transition:box-shadow .15s,border-color .15s}' +
-    '.ck-btn:hover,.ck-btn[aria-expanded=true]{border-color:var(--primary);box-shadow:0 2px 10px rgba(111,88,238,.2)}.ck-mini{width:22px;height:22px;flex:none}' +
-    '.ck-time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px;font-size:14px}.ck-time i{font-style:normal;opacity:.55;font-weight:700;font-size:12px}.ck-colon{animation:ckBlink 1s steps(2,jump-none) infinite}@keyframes ckBlink{50%{opacity:.25}}.ck-tz{font-size:10.5px;font-weight:800;color:var(--primary);background:var(--primary-soft);border-radius:6px;padding:1px 6px}' +
-    '.ck-pop{position:absolute;right:max(12px,calc((100vw - var(--cw,1200px))/2));top:40px;width:min(560px,calc(100vw - 24px));background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:0 24px 60px rgba(40,25,100,.28);padding:18px;display:none;gap:18px;grid-template-columns:200px 1fr;animation:ckIn .28s cubic-bezier(.2,.9,.3,1.2)}.ck-pop.on{display:grid}@keyframes ckIn{from{opacity:0;transform:translateY(-8px) scale(.97)}}' +
+    '.ck-btn{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text);border-radius:99px;padding:0 8px 0 3px;font:inherit;font-family:inherit;cursor:pointer;min-height:20px;line-height:1;transition:background .15s}.ck-btn::after{content:"";position:absolute;inset:-7px -4px}' +
+    '.ck-btn:hover,.ck-btn[aria-expanded=true]{background:var(--primary-soft)}.ck-mini{width:16px;height:16px;flex:none}' +
+    '.ck-time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px;font-size:12px}.ck-time i{font-style:normal;opacity:.55;font-weight:700;font-size:11px}.ck-colon{animation:ckBlink 1s steps(2,jump-none) infinite}@keyframes ckBlink{50%{opacity:.25}}.ck-tz{font-size:9.5px;font-weight:800;color:var(--primary);background:var(--primary-soft);border-radius:5px;padding:1px 5px}' +
+    '.ck-pop{position:absolute;right:max(12px,calc((100vw - var(--cw,1200px))/2));top:30px;width:min(560px,calc(100vw - 24px));background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:0 24px 60px rgba(40,25,100,.28);padding:18px;display:none;gap:18px;grid-template-columns:200px 1fr;animation:ckIn .28s cubic-bezier(.2,.9,.3,1.2)}.ck-pop.on{display:grid}@keyframes ckIn{from{opacity:0;transform:translateY(-8px) scale(.97)}}' +
     '.ck-big{width:100%;aspect-ratio:1;filter:drop-shadow(0 8px 16px rgba(80,60,160,.18))}.ck-dig{text-align:center;margin-top:8px;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}.ck-dig small{font-size:13px;opacity:.6;margin-left:4px}' +
     '.ck-full{font-weight:800;font-size:17px;line-height:1.3}.ck-full span{display:block;color:var(--primary);font-size:13px;margin-bottom:2px}' +
     '.ck-meta{font-size:12px;color:var(--text-muted);margin:4px 0 8px}.ck-prog{height:8px;border-radius:99px;background:var(--primary-soft);overflow:hidden}.ck-prog i{display:block;height:100%;border-radius:99px;background:var(--gradient);transition:width .6s}' +
     '.ck-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:10px;text-align:center;font-size:12px}.ck-cal b{font-size:10.5px;color:var(--text-faint);font-weight:800;padding:3px 0}.ck-cal span{padding:5px 0;border-radius:9px;font-weight:600}.ck-cal .we{color:var(--text-muted)}.ck-cal .today{background:var(--gradient);color:#fff;font-weight:800;box-shadow:0 3px 8px rgba(111,88,238,.35)}' +
     '.ck-opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px dashed var(--border);padding-top:12px}.ck-seg{display:inline-flex;background:var(--primary-soft);border-radius:99px;padding:3px}.ck-seg button{border:none;background:none;font:700 12px inherit;font-family:inherit;color:var(--text-muted);padding:5px 12px;border-radius:99px;cursor:pointer;min-height:28px}.ck-seg button.on{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.12)}' +
-    '@media (max-width:640px){.ck-greet,.ck-sep,.ck-tz{display:none}.ck-date{font-size:12px}.ck-pop{grid-template-columns:1fr;right:12px;left:12px;width:auto}.ck-big{max-width:190px;margin:0 auto;display:block}}' +
+    '@media (max-width:640px){.ck-greet,.ck-sep,.ck-tz{display:none}.ck-date{font-size:11px}.ck-pop{grid-template-columns:1fr;right:12px;left:12px;width:auto}.ck-big{max-width:190px;margin:0 auto;display:block}}' +
     '@media (prefers-reduced-motion:reduce){.ck-spin,.ck-tw,.ck-colon,.ck-pop{animation:none!important}.ck-prog i{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
