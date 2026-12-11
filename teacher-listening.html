@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Soạn bài Listening — English With Tom</title>
+<link rel="stylesheet" href="css/style.css?v=33">
+<style>
+.tl { max-width: 820px; margin: 0 auto; padding: 14px 16px 90px; }
+.tl-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); min-width: 0; }
+.tl label { display: block; font-weight: 700; font-size: 13.5px; margin: 10px 0 4px; }
+.tl input[type=text], .tl input[type=number], .tl select, .tl textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 11px; font: 15px inherit; font-family: inherit; background: var(--surface); color: var(--text); }
+.tl audio { width: 100%; margin-top: 8px; }
+.tl-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tl-opt { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.tl-note { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.tl table { width: 100%; font-size: 13.5px; border-collapse: collapse; } .tl td { padding: 4px 6px; border-top: 1px solid var(--border); }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="teacher-listening" data-guard="auth">
+<div id="site-header"></div>
+<main class="tl" id="root">⏳ Đang tải…</main>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/main.js?v=61"></script>
+<script>
+(function () {
+'use strict';
+var root = document.getElementById('root'), LIST = [], F = null;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(url, body) {
+  var o = { credentials: 'same-origin' };
+  if (body) { o.method = 'POST'; if (body instanceof FormData) o.body = body; else { o.headers = { 'Content-Type': 'application/json' }; o.body = JSON.stringify(body); } }
+  return fetch(url, o).then(function (r) { if (r.status === 401) location.href = 'login.html?next=teacher-listening.html'; return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Có lỗi (có thể nội dung quá dài), thử lại nhé.'); return d; }); });
+}
+function list() {
+  F = null;
+  root.innerHTML = '<h1>🎧 Soạn bài Listening</h1><p class="tl-note">Bài của thầy/cô xuất hiện đầu danh sách trong <a href="listening.html">phòng luyện Listening</a>, học sinh nào cũng thấy khi đã đăng. Thầy/cô chỉ tải lên âm thanh mình có quyền sử dụng.</p>' +
+    '<p><button class="btn btn-primary" data-new>+ Thêm bài mới</button></p>' +
+    (LIST.map(function (l) {
+      return '<div class="tl-card"><div class="tl-row"><b style="flex:1;min-width:180px">' + esc(l.title) + ' <small>(' + esc(l.level) + ' · ' + l.questions.length + ' câu · ' + (l.published ? 'đã đăng' : 'bản nháp') + ')</small></b>' +
+        '<button class="btn btn-sm" data-edit="' + l.id + '">Sửa</button><button class="btn btn-sm" data-del="' + l.id + '">Xoá</button></div>' +
+        (l.attempts.length ? '<details><summary>' + l.attempts.length + ' lượt làm gần đây</summary><table>' + l.attempts.map(function (a) { return '<tr><td>' + esc(a.name) + '</td><td><b>' + a.score + '/' + a.total + '</b></td><td>' + (a.mode === 'exam' ? 'như đi thi' : 'tự do') + '</td><td>' + esc(String(a.created_at).slice(0, 10)) + '</td></tr>'; }).join('') + '</table></details>' : '<p class="tl-note">Chưa có ai làm.</p>') + '</div>';
+    }).join('') || '<p class="tl-note">Chưa có bài nào của thầy/cô.</p>');
+}
+function qHtml(q, i) {
+  var body = '';
+  if (q.type === 'mcq') body = [0, 1, 2, 3].map(function (k) { return '<div class="tl-opt"><input type="radio" name="a' + i + '" data-i="' + i + '" data-f="answer" value="' + k + '"' + (+q.answer === k ? ' checked' : '') + ' aria-label="Đáp án đúng"><input type="text" data-i="' + i + '" data-o="' + k + '" value="' + esc((q.options || [])[k] || '') + '" placeholder="Lựa chọn ' + 'ABCD'[k] + (k > 1 ? ' (có thể bỏ trống)' : '') + '"></div>'; }).join('');
+  else if (q.type === 'tf') body = '<select data-i="' + i + '" data-f="answer"><option value="true"' + (q.answer === true || q.answer === 'true' ? ' selected' : '') + '>Đáp án: True (Đúng)</option><option value="false"' + (q.answer === false || q.answer === 'false' ? ' selected' : '') + '>Đáp án: False (Sai)</option></select>';
+  else body = '<input type="text" data-i="' + i + '" data-f="answer" value="' + esc(Array.isArray(q.answer) ? q.answer.join(' | ') : q.answer || '') + '" placeholder="Đáp án; nhiều cách viết cách nhau bằng |  (vd: 6 | six)">';
+  return '<div class="tl-card"><div class="tl-row"><b style="flex:1">Câu ' + (i + 1) + ' · ' + { mcq: 'Trắc nghiệm', tf: 'Đúng/Sai', gap: 'Điền từ (có ___)' }[q.type] + '</b><button class="btn btn-sm" data-rm="' + i + '">Bỏ câu</button></div>' +
+    '<label>Câu hỏi</label><input type="text" data-i="' + i + '" data-f="q" value="' + esc(q.q || '') + '"><label>Đáp án</label>' + body +
+    '<label>Giải thích (hiện sau khi nộp)</label><input type="text" data-i="' + i + '" data-f="why" value="' + esc(q.why || '') + '">' +
+    '<label>Đoạn nghe lại: từ giây — đến giây (không bắt buộc)</label><div class="tl-row"><input type="number" min="0" step="1" style="width:110px" data-i="' + i + '" data-f="from" value="' + esc(q.from == null ? '' : q.from) + '"><input type="number" min="0" step="1" style="width:110px" data-i="' + i + '" data-f="to" value="' + esc(q.to == null ? '' : q.to) + '"></div></div>';
+}
+function form() {
+  root.innerHTML = '<p><a href="#" data-back>‹ Danh sách</a></p><h1>' + (F.id ? 'Sửa bài' : 'Bài nghe mới') + '</h1><div class="tl-card"><label>Tên bài</label><input type="text" data-m="title" value="' + esc(F.title) + '">' +
+    '<label>Trình độ</label><select data-m="level">' + ['A2', 'B1', 'B2', 'C1'].map(function (v) { return '<option' + (F.level === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select>' +
+    '<label>File âm thanh (MP3, M4A, WAV… tối đa 20MB)</label><input type="file" id="file" accept="audio/*">' + (F.audio ? '<audio controls preload="metadata" src="' + esc(F.audio) + '"></audio>' : '') +
+    '<label>Lời thoại (mỗi người nói một dòng)</label><textarea rows="9" data-m="transcript">' + esc(F.transcript) + '</textarea>' +
+    '<div class="tl-row" style="margin-top:8px"><button class="btn btn-sm" data-ai="transcribe">✨ AI chép lời từ file</button><button class="btn btn-sm" data-ai="suggest">✨ AI gợi ý câu hỏi</button></div><p class="tl-note">AI có thể nghe nhầm hoặc đặt câu chưa chuẩn: thầy/cô đọc lại trước khi đăng.</p></div>' +
+    F.questions.map(qHtml).join('') +
+    '<div class="tl-row"><button class="btn btn-sm" data-add="mcq">+ Trắc nghiệm</button><button class="btn btn-sm" data-add="tf">+ Đúng/Sai</button><button class="btn btn-sm" data-add="gap">+ Điền từ</button></div>' +
+    '<div class="tl-card" style="margin-top:12px"><label class="tl-row" style="margin:0 0 10px"><input type="checkbox" data-m="published"' + (F.published ? ' checked' : '') + '> Đăng cho học sinh làm</label><button class="btn btn-primary btn-block" data-save>Lưu bài</button></div>';
+}
+function blank(type) { return { type: type, q: '', options: [], answer: type === 'tf' ? 'true' : type === 'gap' ? '' : 0, why: '', from: '', to: '' }; }
+function onField(ev) {
+  var t = ev.target; if (!F) return;
+  if (t.id === 'file') {
+    if (ev.type !== 'change' || !t.files[0]) return;
+    var fd = new FormData(); fd.append('file', t.files[0]);
+    api('/api/upload', fd).then(function (d) { F.audio = d.url; form(); }).catch(function (e) { window.ewtAlert(e.message); });
+    return;
+  }
+  if (t.hasAttribute('data-m')) F[t.getAttribute('data-m')] = t.type === 'checkbox' ? t.checked : t.value;
+  else if (t.hasAttribute('data-o')) { var q = F.questions[+t.getAttribute('data-i')]; q.options = q.options || []; q.options[+t.getAttribute('data-o')] = t.value; }
+  else if (t.hasAttribute('data-f')) F.questions[+t.getAttribute('data-i')][t.getAttribute('data-f')] = t.value;
+}
+root.addEventListener('input', onField); root.addEventListener('change', onField);
+function packed() {
+  var out = JSON.parse(JSON.stringify(F));
+  out.questions.forEach(function (q) {
+    if (q.type !== 'mcq') { delete q.options; return; }
+    // bỏ lựa chọn trống và dời đáp án đúng theo
+    var opts = [], ans = -1; (q.options || []).forEach(function (o, k) { if (String(o || '').trim()) { if (k === +q.answer) ans = opts.length; opts.push(o); } });
+    q.options = opts; q.answer = ans;
+  });
+  return out;
+}
+root.addEventListener('click', function (ev) {
+  var t = ev.target.closest('[data-new],[data-edit],[data-del],[data-back],[data-add],[data-rm],[data-ai],[data-save]'); if (!t) return;
+  if (t.hasAttribute('data-new')) { F = { title: '', level: 'B1', audio: '', transcript: '', published: false, questions: [] }; form(); }
+  else if (t.hasAttribute('data-edit')) {
+    var l = LIST.filter(function (x) { return x.id === +t.getAttribute('data-edit'); })[0]; F = JSON.parse(JSON.stringify(l)); delete F.attempts;
+    F.questions.forEach(function (q) { if (q.type === 'gap') q.answer = q.answer.join(' | '); }); form();
+  }
+  else if (t.hasAttribute('data-del')) {
+    Promise.resolve(window.ewtConfirm('Xoá bài nghe này? Học sinh sẽ không còn thấy bài.')).then(function (yes) { if (yes) api('/api/listening-manage/delete', { id: +t.getAttribute('data-del') }).then(load).catch(function (e) { window.ewtAlert(e.message); }); });
+  }
+  else if (t.hasAttribute('data-back')) { ev.preventDefault(); list(); }
+  else if (t.hasAttribute('data-add')) { F.questions.push(blank(t.getAttribute('data-add'))); form(); }
+  else if (t.hasAttribute('data-rm')) { F.questions.splice(+t.getAttribute('data-rm'), 1); form(); }
+  else if (t.hasAttribute('data-ai')) {
+    var kind = t.getAttribute('data-ai'), old = t.textContent, f = F; t.disabled = true; t.textContent = '⏳ AI đang làm…';
+    api('/api/listening-manage/' + kind, { audio: F.audio, transcript: F.transcript, level: F.level }).then(function (d) {
+      if (F !== f) return;
+      if (kind === 'transcribe') F.transcript = d.transcript;
+      else F.questions = F.questions.concat(d.questions.map(function (q) { if (q.type === 'gap') q.answer = q.answer.join(' | '); return q; }));
+      form();
+    }).catch(function (e) { t.disabled = false; t.textContent = old; window.ewtAlert(e.message); });
+  }
+  else if (t.hasAttribute('data-save')) {
+    t.disabled = true;
+    api('/api/listening-manage', packed()).then(load).then(function () { window.ewtAlert('Đã lưu bài.'); }).catch(function (e) { t.disabled = false; window.ewtAlert(e.message); });
+  }
+});
+function load() { return api('/api/listening-manage').then(function (d) { LIST = d.lessons; list(); }); }
+load().catch(function (e) { root.innerHTML = '<div class="tl-card">' + esc(e.message) + '</div>'; });
+})();
+</script>
+</body>
+</html>

@@ -2417,6 +2417,7 @@ require('./city-ach')(app, { db, requireAuth });   // EWT City: huy hiệu & th�
 require('./city-social')(app, { db, requireAuth, requireRole, now, notifyUser });   // EWT City: bạn bè, xếp hạng, dự án lớp
 require('./game-stats')(app, { db, requireRole });   // Thống kê Garden & City cho giáo viên
 require('./dictation')(app, { db, requireAuth, now });
+require('./listening')(app, { db, requireAuth, requireRole, now, ai: require('./ai'), uploadsDir });   // phòng luyện Listening
 require('./exam-guard')(app, { db, requireAuth, requireRole, now });
 require('./speaking')(app, { db, requireAuth, requireRole, now, notifyUser, upload, checkUpload, uploadsDir });
 require('./parent-report')(app, { db, requireRole, notifyUser, now, sendBrevoEmail, emailEnabled, htmlEsc });

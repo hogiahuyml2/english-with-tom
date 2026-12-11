@@ -41,7 +41,7 @@ module.exports = function (app, { db, requireAuth, now, notifyUser, ai }) {
     if (sub.status !== 'graded') { bad(res, 'Bài này chưa được chấm xong — bạn chờ có kết quả rồi viết lại nhé.'); return null; }
     return { sub, ex };
   }
-  const usedToday = (uid) => db.prepare('SELECT COUNT(*) c FROM writing_revisions WHERE user_id=? AND created_at>=?').get(uid, new Date(Date.now() - 86400000).toISOString().slice(0, 19).replace('T', ' ')).c;
+  const usedToday = (uid) => db.prepare('SELECT COUNT(*) c FROM writing_revisions WHERE user_id=? AND created_at>=?').get(uid, new Date(Date.now() - 86400000).toISOString()).c;
 
   app.get('/api/revise/:id', requireAuth, (req, res) => {
     const x = load(req, res); if (!x) return;

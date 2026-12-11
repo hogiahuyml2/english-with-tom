@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Luyện Listening — English With Tom</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6F58EE">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English With Tom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=33">
+<style>
+.ls { max-width: 820px; margin: 0 auto; padding: 14px 16px calc(100px + env(safe-area-inset-bottom, 0px)); }
+.ls h1 { font-size: 26px; margin: 4px 0 6px; } .ls-sub { color: var(--text-muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 14px; }
+.ls-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px; min-width: 0; }
+.ls-card h3 { margin: 0 0 8px; font-size: 16px; }
+.ls-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.ls-chips button { border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: 99px; padding: 8px 16px; font: 600 14px inherit; font-family: inherit; cursor: pointer; min-height: 42px; }
+.ls-chips button.on { background: var(--gradient); border-color: transparent; color: #fff; }
+.ls-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.ls-item { text-align: left; cursor: pointer; font-family: inherit; color: var(--text); margin: 0; }
+.ls-item b { display: block; font-size: 15px; line-height: 1.45; margin-bottom: 6px; } .ls-item small { color: var(--text-muted); font-size: 12.5px; }
+.ls-tag { display: inline-block; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 1px 9px; margin-right: 6px; }
+.ls-tag.done { background: #dcfce7; color: #166534; }
+.ls-player { position: sticky; top: 84px; z-index: 40; }
+.ls-player .ls-chips { flex-wrap: nowrap; gap: 6px; margin: 8px 0 0; } .ls-player .ls-chips button { padding: 5px 11px; min-height: 36px; font-size: 13px; white-space: nowrap; }
+.ls-player { padding-top: 10px; padding-bottom: 10px; }
+.ls-row { display: flex; align-items: center; gap: 12px; }
+.ls-play { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--gradient); color: #fff; font-size: 22px; cursor: pointer; }
+.ls-play:disabled { opacity: .4; cursor: default; }
+.ls-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; } .ls-bar i { display: block; height: 100%; width: 0; background: var(--gradient); }
+.ls-time { font-size: 12.5px; color: var(--text-muted); margin-top: 5px; }
+.ls-q { font-size: 15.5px; line-height: 1.65; margin-bottom: 8px; }
+.ls-opt { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 7px; cursor: pointer; font-size: 15px; line-height: 1.5; min-height: 44px; box-sizing: border-box; }
+.ls-opt input { margin-top: 4px; }
+.ls-opt.right { border-color: #16a34a; background: #dcfce7; color: #14532d; } .ls-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+.ls-gap { width: 100%; max-width: 320px; box-sizing: border-box; border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; font: 16px inherit; font-family: inherit; background: var(--surface); color: var(--text); }
+.ls-fb { font-size: 14px; line-height: 1.6; margin-top: 6px; }
+.ls-text p { line-height: 1.85; margin: 0 0 10px; font-size: 15px; }
+.ls-big { font-size: 44px; font-weight: 800; text-align: center; margin: 4px 0; }
+.ls-links a { display: inline-block; margin: 0 10px 8px 0; font-size: 14px; }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="listening" data-guard="auth">
+<div id="site-header"></div>
+<main class="ls" id="root"><p class="ls-sub">⏳ Đang tải…</p></main>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/main.js?v=61"></script>
+<script>
+(function () {
+'use strict';
+var root = document.getElementById('root'), LIST = [], LV = new URLSearchParams(location.search).get('level') || 'all';
+var L = null, MODE = 'exam', ANS = [], RES = null, au = null, plays = 0, stopAt = null, speed = 1;
+var MAX_PLAYS = 2;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function mmss(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function api(url, body) {
+  return fetch(url, body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin' })
+    .then(function (r) { if (r.status === 401) location.href = 'login.html?next=listening.html'; return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Có lỗi, thử lại nhé.'); return d; }); });
+}
+function stopAudio() { if (au) { au.pause(); au = null; } stopAt = null; }
+
+/* ---------- danh sách ---------- */
+function home() {
+  stopAudio(); L = null;
+  var shown = LIST.filter(function (l) { return LV === 'all' || l.level === LV; });
+  root.innerHTML = '<h1>🎧 Luyện Listening</h1><p class="ls-sub">Nghe, trả lời, được chấm ngay. Nộp bài xong mới xem lời thoại và nghe lại đúng đoạn có đáp án.</p>' +
+    '<div class="ls-chips">' + [['all', 'Tất cả'], ['A2', 'Dễ · A2'], ['B1', 'Vừa · B1'], ['B2', 'Khó · B2']].map(function (c) { return '<button data-lv="' + c[0] + '" class="' + (LV === c[0] ? 'on' : '') + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="ls-list">' + (shown.map(function (l) {
+      return '<button class="ls-card ls-item" data-open="' + esc(l.id) + '"><b>' + esc(l.title) + '</b><span class="ls-tag">' + esc(l.level) + '</span>' + (l.teacher ? '<span class="ls-tag">Thầy/cô soạn</span>' : '') +
+        (l.best ? '<span class="ls-tag done">Cao nhất ' + l.best.pct + '%</span>' : '') + '<br><small>' + l.n + ' câu' + (l.dur ? ' · ' + mmss(l.dur) : '') + '</small></button>';
+    }).join('') || '<p class="ls-sub">Chưa có bài ở mức này.</p>') + '</div>' +
+    '<div class="ls-card" style="margin-top:16px"><h3>📄 Đề mẫu chính thức</h3><p class="ls-sub" style="margin-bottom:8px">Đề thi của Cambridge và IELTS có bản quyền, nên web dẫn bạn tới trang chính thức để làm miễn phí.</p><div class="ls-links">' +
+    [['A2 Key', 'https://www.cambridgeenglish.org/exams-and-tests/key/preparation/'], ['B1 Preliminary', 'https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/'], ['B2 First', 'https://www.cambridgeenglish.org/exams-and-tests/first/preparation/'], ['IELTS', 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions']].map(function (a) { return '<a href="' + a[1] + '" target="_blank" rel="noopener">' + a[0] + ' ↗</a>'; }).join('') + '</div></div>' +
+    '<p class="ls-sub" style="font-size:12.5px">Âm thanh và lời thoại các bài có sẵn: VOA Learning English (<a href="https://learningenglish.voanews.com" target="_blank" rel="noopener">learningenglish.voanews.com</a>), thuộc phạm vi công cộng. Câu hỏi do English With Tom soạn. VOA đọc chậm và rõ hơn băng thi thật.</p>';
+}
+
+/* ---------- làm bài ---------- */
+function storeKey() { return 'ewtListen_' + L.id; }
+function open(id) {
+  api('/api/listening/lesson/' + encodeURIComponent(id)).then(function (d) {
+    L = d; RES = null; MODE = 'exam'; speed = 1;
+    var saved = {}; try { saved = JSON.parse(sessionStorage.getItem(storeKey()) || '{}'); } catch (e) {}
+    ANS = saved.ans || d.questions.map(function () { return null; }); plays = saved.plays || 0;
+    lesson(); window.scrollTo(0, 0);
+  }).catch(function (e) { window.ewtAlert(e.message); });
+}
+function keep() { try { sessionStorage.setItem(storeKey(), JSON.stringify({ ans: ANS, plays: plays })); } catch (e) {} }
+function free() { return !!RES || MODE === 'practice'; }
+function playerHtml() {
+  var left = Math.max(0, MAX_PLAYS - plays);
+  return '<div class="ls-card ls-player"><div class="ls-row"><button class="ls-play" id="play" aria-label="Phát hoặc tạm dừng">▶</button><div style="flex:1;min-width:0"><div class="ls-bar" id="bar"><i></i></div><div class="ls-time" id="time">' +
+    (free() ? 'Bấm ▶ để nghe' : 'Còn ' + left + ' lần nghe') + '</div></div></div>' +
+    (free() ? '<div class="ls-chips"><button data-seek="-5">⏪ 5 giây</button>' + [0.8, 1, 1.2].map(function (s) { return '<button data-speed="' + s + '" class="' + (speed === s ? 'on' : '') + '">' + s + '×</button>'; }).join('') + '</div>' : '') + '</div>';
+}
+function questionHtml(q, i) {
+  var r = RES && RES.results[i], body = '';
+  if (q.type === 'gap') {
+    body = '<input class="ls-gap" data-gap="' + i + '" value="' + esc(ANS[i] || '') + '" placeholder="Một từ hoặc một số" autocomplete="off" autocapitalize="off" spellcheck="false"' + (r ? ' disabled' : '') + '>';
+    if (r) body += '<div class="ls-fb">' + (r.ok ? '✅ Đúng' : '❌ Đáp án: <b>' + esc(r.answer.join(' / ')) + '</b>') + '</div>';
+  } else {
+    var opts = q.type === 'tf' ? [['True (Đúng)', true], ['False (Sai)', false]] : q.options.map(function (o, k) { return [o, k]; });
+    body = opts.map(function (o) {
+      var cls = r ? (o[1] === r.answer ? ' right' : (ANS[i] === o[1] ? ' wrong' : '')) : '';
+      return '<label class="ls-opt' + cls + '"><input type="radio" name="q' + i + '" data-q="' + i + '" value="' + o[1] + '"' + (ANS[i] === o[1] ? ' checked' : '') + (r ? ' disabled' : '') + '><span>' + esc(o[0]) + '</span></label>';
+    }).join('');
+  }
+  if (r) body += '<div class="ls-fb">' + (r.why ? '💡 ' + esc(r.why) + ' ' : '') + (r.from != null ? '<button class="btn btn-sm" data-replay="' + i + '">🔁 Nghe lại đoạn này</button>' : '') + '</div>';
+  return '<div class="ls-card"><div class="ls-q"><b>' + (i + 1) + '.</b> ' + esc(q.q) + '</div>' + body + '</div>';
+}
+function lesson() {
+  stopAudio();
+  var head = '<p style="margin:0 0 6px"><a href="#" data-home>‹ Danh sách bài</a></p><h1 style="font-size:21px">' + esc(L.title) + '</h1><p class="ls-sub"><span class="ls-tag">' + esc(L.level) + '</span>' +
+    (L.source ? 'Nguồn: <a href="' + esc(L.source) + '" target="_blank" rel="noopener">VOA Learning English</a>' : '') + '</p>';
+  var modes = RES ? '' : '<div class="ls-chips"><button data-mode="exam" class="' + (MODE === 'exam' ? 'on' : '') + '">📝 Như đi thi (nghe 2 lần)</button><button data-mode="practice" class="' + (MODE === 'practice' ? 'on' : '') + '">🔁 Luyện tự do</button></div>';
+  var score = RES ? '<div class="ls-card"><div class="ls-big">' + RES.score + '/' + RES.total + '</div><p class="ls-sub" style="text-align:center;margin:0">' + (RES.score === RES.total ? 'Tuyệt vời, đúng hết!' : 'Bấm “Nghe lại đoạn này” ở câu sai, vừa nghe vừa đọc lời thoại bên dưới nhé.') + '</p></div>' : '';
+  var text = RES && RES.transcript.length ? '<div class="ls-card ls-text"><h3>📜 Lời thoại</h3>' + RES.transcript.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '';
+  root.innerHTML = head + score + modes + playerHtml() + L.questions.map(questionHtml).join('') +
+    (RES ? text + '<button class="btn btn-primary btn-block" data-again>Làm lại bài này</button>' : '<button class="btn btn-primary btn-block" id="submit">Nộp bài</button>');
+  setupAudio();
+}
+// trình phát dính ngay dưới menu + thanh tab, không bị che
+function placePlayer() {
+  var p = document.querySelector('.ls-player'); if (!p) return;
+  var hd = document.querySelector('.site-header'), tab = document.querySelector('.vt-bar'), top = 0;
+  if (hd && getComputedStyle(hd).position === 'sticky') top = hd.offsetHeight;
+  if (tab) top = (parseFloat(getComputedStyle(tab).top) || top) + tab.offsetHeight;
+  p.style.top = (top + 6) + 'px';
+}
+window.addEventListener('resize', placePlayer);
+function setupAudio() {
+  placePlayer(); setTimeout(placePlayer, 600);
+  au = new Audio(); au.preload = 'metadata'; au.src = L.audio; au.playbackRate = speed;
+  var btn = document.getElementById('play'), fill = document.querySelector('#bar i'), time = document.getElementById('time'), started = false, me = au;
+  function sync() { btn.textContent = me.paused ? '▶' : '⏸'; }
+  function spent() { return !free() && !started && plays >= MAX_PLAYS; }
+  btn.disabled = spent();
+  btn.onclick = function () {
+    if (!me.paused) { me.pause(); return; }
+    stopAt = null;
+    var fresh = !free() && !started;
+    if (fresh && plays >= MAX_PLAYS) return;
+    me.playbackRate = speed;
+    me.play().then(function () { if (fresh) { plays++; started = true; keep(); } }).catch(function () { window.ewtAlert('Máy chưa phát được âm thanh. Bạn kiểm tra mạng rồi bấm lại nhé (lượt nghe chưa bị trừ).'); });
+  };
+  me.onplay = sync; me.onpause = sync;
+  me.ontimeupdate = function () {
+    if (stopAt != null && me.currentTime >= stopAt) { me.pause(); stopAt = null; }
+    fill.style.width = (me.duration ? me.currentTime / me.duration * 100 : 0) + '%';
+    time.textContent = mmss(me.currentTime) + ' / ' + mmss(me.duration) + (free() ? '' : ' · còn ' + (MAX_PLAYS - plays) + ' lần nghe sau lượt này');
+  };
+  me.onended = function () { started = false; sync(); btn.disabled = spent(); if (!free()) time.textContent = plays >= MAX_PLAYS ? 'Đã hết lượt nghe — trả lời và nộp bài nhé.' : 'Còn ' + (MAX_PLAYS - plays) + ' lần nghe'; };
+}
+function playRange(from, to) {
+  if (!au) return;
+  var a = au, go = function () { a.currentTime = from; stopAt = to; a.playbackRate = speed; a.play().catch(function () {}); };
+  if (a.readyState >= 1) go(); else { a.addEventListener('loadedmetadata', go, { once: true }); a.load(); }
+}
+function submit() {
+  var blank = ANS.filter(function (a) { return a === null || a === ''; }).length;
+  var ask = blank ? window.ewtConfirm('Còn ' + blank + ' câu chưa trả lời. Nộp luôn chứ?') : Promise.resolve(true);
+  Promise.resolve(ask).then(function (yes) {
+    if (!yes) return;
+    var b = document.getElementById('submit'); b.disabled = true;
+    api('/api/listening/lesson/' + encodeURIComponent(L.id) + '/submit', { answers: ANS, mode: MODE }).then(function (d) {
+      RES = d; try { sessionStorage.removeItem(storeKey()); } catch (e) {}
+      lesson(); window.scrollTo(0, 0); load();
+    }).catch(function (e) { b.disabled = false; window.ewtAlert(e.message); });
+  });
+}
+root.addEventListener('click', function (ev) {
+  var t = ev.target.closest('[data-lv],[data-open],[data-home],[data-mode],[data-seek],[data-speed],[data-replay],[data-again],#submit'); if (!t) return;
+  if (t.hasAttribute('data-lv')) { LV = t.getAttribute('data-lv'); home(); }
+  else if (t.hasAttribute('data-open')) open(t.getAttribute('data-open'));
+  else if (t.hasAttribute('data-home')) { ev.preventDefault(); home(); }
+  else if (t.hasAttribute('data-mode')) { MODE = t.getAttribute('data-mode'); lesson(); }
+  else if (t.hasAttribute('data-seek')) { if (au) au.currentTime = Math.max(0, au.currentTime - 5); }
+  else if (t.hasAttribute('data-speed')) { speed = +t.getAttribute('data-speed'); if (au) au.playbackRate = speed; [].forEach.call(root.querySelectorAll('[data-speed]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-speed') === speed); }); }
+  else if (t.hasAttribute('data-replay')) { var r = RES.results[+t.getAttribute('data-replay')]; playRange(r.from, r.to); }
+  else if (t.hasAttribute('data-again')) { RES = null; plays = 0; ANS = L.questions.map(function () { return null; }); lesson(); window.scrollTo(0, 0); }
+  else if (t.id === 'submit') submit();
+});
+root.addEventListener('input', function (ev) {
+  var t = ev.target;
+  if (t.hasAttribute('data-gap')) { ANS[+t.getAttribute('data-gap')] = t.value; keep(); }
+  else if (t.hasAttribute('data-q')) { var v = t.value; ANS[+t.getAttribute('data-q')] = v === 'true' ? true : v === 'false' ? false : +v; keep(); }
+});
+function load() { return api('/api/listening').then(function (d) { LIST = d.lessons; }); }
+load().then(home).catch(function (e) { root.innerHTML = '<p class="ls-card">' + esc(e.message) + '</p>'; });
+})();
+</script>
+</body>
+</html>
