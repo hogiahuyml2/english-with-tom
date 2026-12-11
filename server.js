@@ -2843,7 +2843,7 @@ async function sendDeadlineReminders() {
     const t0 = Date.now();
     const rows = db.prepare(`
       SELECT a.id, a.student_email, a.deadline, a.assigned_by, a.group_id, a.reminder_sent, a.overdue_sent,
-             e.title, e.program, e.id AS exercise_id, e.skill,
+             e.title, e.program, e.id AS exercise_id, e.skill, e.task_type,
              u.id AS student_id, u.name AS student_name, g.name AS group_name,
              COALESCE(t.auto_remind, 1) AS auto_on
       FROM assignments a
@@ -2865,7 +2865,7 @@ async function sendDeadlineReminders() {
       if (!r.reminder_sent && left > 0 && left <= 24 * 3600e3) {
         db.prepare('UPDATE assignments SET reminder_sent=1 WHERE id=?').run(r.id);
         const hrs = Math.max(1, Math.round(left / 3600e3));
-        notifyUser(r.student_id, 'deadline_reminder', '⏰ Còn khoảng ' + hrs + ' giờ: ' + r.title, 'Hạn nộp ' + dline + ' — bạn chưa nộp bài. Làm ngay nhé!', practiceUrlFor(r.skill, r.exercise_id, true));
+        if (r.task_type !== 'essay') notifyUser(r.student_id, 'deadline_reminder', '⏰ Còn khoảng ' + hrs + ' giờ: ' + r.title, 'Hạn nộp ' + dline + ' — bạn chưa nộp bài. Làm ngay nhé!', practiceUrlFor(r.skill, r.exercise_id, true));
         stat.pre++;
         if (emailEnabled()) await sendBrevoEmail({ email: r.student_email, name }, `⏰ Nhắc nhở: Bài tập "${r.title}" sắp đến hạn — English With Tom`,
           `<div style="font-family:sans-serif;font-size:15px;color:#2E2B45;line-height:1.7"><h2 style="color:#E57C2B">⏰ Nhắc nhở nộp bài</h2><p>Xin chào <b>${htmlEsc(name)}</b>,</p><p>Bài tập <b>${htmlEsc(r.title)}</b>${r.program ? ` (${htmlEsc(r.program)})` : ''} sẽ <b>hết hạn vào ${dline}</b> (còn khoảng ${hrs} giờ).</p><p>Bạn chưa nộp bài này. Hãy hoàn thành trước khi hết giờ nhé!</p><p style="margin:22px 0"><a href="${assignLink}" style="display:inline-block;background:#E57C2B;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600">Nộp bài ngay</a></p><p style="font-size:13px;color:#888">Đăng nhập bằng đúng email này (${htmlEsc(r.student_email)}) để xem bài được giao.</p></div>`).catch(() => {});

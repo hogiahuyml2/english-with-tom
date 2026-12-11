@@ -294,7 +294,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   function loadShell(user) {
     try { if (user && user.role === 'student') localStorage.setItem('ewt-role', 'student'); else localStorage.removeItem('ewt-role'); } catch (e) {}
     if (!user) { document.documentElement.classList.remove('stu-home'); return; }
-    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=2'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=3'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
   }
 
   /* ===== Lời nhắc chọn lớp (học sinh chưa chọn lớp / chưa xác nhận là người dùng tự do) ===== */
@@ -573,12 +573,16 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
           .then(function(d){
             var items = d.notifications || [];
             if (!items.length) { listEl.innerHTML = '<div class="notif-empty">Chưa có thông báo nào.</div>'; return; }
+            // nhắc hạn nộp chưa đọc → đẩy lên đầu và tô nổi bật
+            var HAN = /^(deadline_reminder|deadline_final|essay_reminder|mcq_reminder|deck_reminder|vocab_reminder|overdue_reminder)$/;
+            var gap = function (n) { return !n.read_at && HAN.test(n.type) ? 1 : 0; };
+            items = items.slice().sort(function (a, b) { return gap(b) - gap(a); });
             listEl.innerHTML = items.map(function(n){
               var unread = !n.read_at;
-              return '<div class="notif-item' + (unread ? ' unread' : '') + '" data-id="' + n.id + '" data-link="' + escNotif(n.link || '') + '">' +
+              return '<div class="notif-item' + (unread ? ' unread' : '') + (gap(n) ? ' urgent' : '') + '" data-id="' + n.id + '" data-link="' + escNotif(n.link || '') + '">' +
                 '<div class="notif-item-title">' + escNotif(n.title) + '</div>' +
                 (n.body ? '<div class="notif-item-body">' + escNotif(n.body) + '</div>' : '') +
-                '<div class="notif-item-time">' + fmtNotifTime(n.created_at) + '</div>' +
+                '<div class="notif-item-time">' + fmtNotifTime(n.created_at) + (gap(n) ? '<b class="notif-go">Làm ngay →</b>' : '') + '</div>' +
               '</div>';
             }).join('');
             listEl.querySelectorAll('.notif-item').forEach(function(el){

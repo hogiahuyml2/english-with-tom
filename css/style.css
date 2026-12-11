@@ -1392,3 +1392,19 @@ html.stu-home .home-mkt { display: none; }
 
 /* thẻ cài ứng dụng nằm trên thanh điều hướng đáy, không che mất thanh */
 @media (max-width: 860px) { html.has-appbar #pwaInstallBanner { bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important; padding-bottom: 12px !important; } }
+
+/* ===== Nhắc hạn nộp ===== */
+.sh-urgent { background: var(--surface); border: 2px solid #ef4444; border-radius: 20px; padding: 14px 16px 6px; margin-bottom: 16px; box-shadow: 0 10px 28px rgba(239,68,68,.18); }
+.sh-urgent h2 { font-size: 17px; display: flex; align-items: center; gap: 8px; color: #dc2626; margin-bottom: 6px; }
+.sh-urgent h2 i { font-style: normal; font-size: 12px; background: #dc2626; color: #fff; border-radius: 99px; padding: 1px 9px; }
+.su-row { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-top: 1px solid var(--border); min-height: 60px; }
+.su-t { flex: 1; min-width: 0; } .su-t b { display: block; font-size: 14.5px; line-height: 1.35; color: var(--text); } .su-t small { font-size: 12.5px; color: var(--text-muted); } .su-t em { font-style: normal; font-weight: 700; color: #b45309; }
+.su-row.hot em, .su-row.late em { color: #dc2626; }
+.su-go { flex: none; background: #dc2626; color: #fff; font-weight: 700; font-size: 13px; border-radius: 10px; padding: 9px 14px; }
+.su-more { display: block; text-align: center; padding: 10px 0; font-size: 13px; font-weight: 700; color: #dc2626; border-top: 1px solid var(--border); }
+[data-theme="dark"] .sh-urgent h2, [data-theme="dark"] .su-t em, [data-theme="dark"] .su-row.hot em, [data-theme="dark"] .su-more { color: #fca5a5; }
+.notif-item.urgent, .notif-item.urgent.unread { background: rgba(239,68,68,.1); box-shadow: inset 4px 0 0 #ef4444; }
+.notif-go { float: right; color: #dc2626; font-size: 12px; } [data-theme="dark"] .notif-go { color: #fca5a5; }
+#ewtBar b.soon { background: #dc2626; animation: ewtPulse 1.6s ease-out infinite; }
+@keyframes ewtPulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.6); } 100% { box-shadow: 0 0 0 9px rgba(220,38,38,0); } }
+@media (prefers-reduced-motion: reduce) { #ewtBar b.soon { animation: none; } }

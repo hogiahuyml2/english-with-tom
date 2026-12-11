@@ -21,9 +21,31 @@
       ((r[3] || {}).sets || []).forEach(function (s) { if (!s.sent) add('Bộ từ', 'book', s.title, 'lesson-vocab.html?id=' + s.id, s.deadline); });
       ((r[4] || {}).decks || []).forEach(function (d) { var dl = when(d.deadline); if (d.mastered < d.n && !(dl && dl < now)) add('Flashcard', 'cards', d.title, 'flashcard.html?id=' + d.id, d.deadline); });
       out.sort(function (a, b) { return (a.due || 9e15) - (b.due || 9e15); });
-      try { sessionStorage.setItem('ewtPend', JSON.stringify({ t: Date.now(), u: window.ewtShellUser, n: out.length })); } catch (e) {}
+      try { sessionStorage.setItem('ewtPend', JSON.stringify({ t: Date.now(), u: window.ewtShellUser, n: out.length, s: out.filter(isSoon).length })); } catch (e) {}
       return out;
     });
+  }
+
+  /* sắp hết hạn: còn dưới 48 giờ, hoặc vừa quá hạn trong 3 ngày */
+  function isSoon(a) { if (!a.due) return false; var left = a.due - Date.now(); return left < 48 * 36e5 && left > -72 * 36e5; }
+  function remain(ms) {
+    var m = Math.max(1, Math.floor(Math.abs(ms) / 6e4)), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    var t = d ? d + ' ngày ' + (h % 24) + ' giờ' : h ? h + ' giờ ' + (m % 60) + ' phút' : m + ' phút';
+    return ms < 0 ? 'Đã quá hạn ' + t : 'Còn ' + t;
+  }
+  var urgentTimer = null;
+  function urgent(list) {
+    var box = document.getElementById('shUrgent'); if (!box) return;
+    var items = list.filter(isSoon);
+    function draw() {
+      var late = items.every(function (a) { return a.due < Date.now(); });
+      box.innerHTML = !items.length ? '' : '<section class="sh-urgent" aria-label="Bài sắp hết hạn"><h2>' + I('clock', 20) + ' ' + (late ? 'Bài đã quá hạn' : 'Sắp hết hạn') + ' <i>' + items.length + '</i></h2>' +
+        items.slice(0, 4).map(function (a) {
+          var left = a.due - Date.now();
+          return '<a class="su-row' + (left < 0 ? ' late' : left < 2 * 36e5 ? ' hot' : '') + '" href="' + esc(a.link) + '"><span class="su-t"><b>' + esc(a.title) + '</b><small>' + a.kind + ' · <em>' + remain(left) + '</em></small></span><span class="su-go">Làm ngay</span></a>';
+        }).join('') + (items.length > 4 ? '<a class="su-more" href="assigned.html">Xem thêm ' + (items.length - 4) + ' bài</a>' : '') + '</section>';
+    }
+    draw(); clearInterval(urgentTimer); if (items.length) urgentTimer = setInterval(draw, 30000);
   }
 
   /* ───── thanh điều hướng dưới đáy (điện thoại) ───── */
@@ -53,10 +75,10 @@
     document.addEventListener('focusin', function (e) { if (e.target.matches('input:not([type=checkbox]):not([type=radio]), textarea, [contenteditable="true"]')) document.documentElement.classList.add('typing'); });
     document.addEventListener('focusout', function () { document.documentElement.classList.remove('typing'); });
   }
-  function badge(n) {
+  function badge(n, soon) {
     var a = document.querySelector('#ewtBar [data-to="assigned.html"] .bi'); if (!a) return;
     var b = a.querySelector('b'); if (!b) { b = document.createElement('b'); a.appendChild(b); }
-    b.textContent = n > 9 ? '9+' : n; b.style.display = n ? '' : 'none';
+    b.textContent = n > 9 ? '9+' : n; b.style.display = n ? '' : 'none'; b.className = soon ? 'soon' : '';
   }
 
   /* ───── trang chủ học sinh ───── */
@@ -70,7 +92,7 @@
   function home(user, pend) {
     var host = document.getElementById('stuHome'); if (!host) return;
     var name = (user.name || '').trim().split(/\s+/).slice(-1)[0] || 'bạn';
-    host.innerHTML = '<div class="container"><div class="sh-hero"><div class="sh-hi"><small id="shHi"></small><h1>' + esc(name) + ' ơi, học tiếp nhé!</h1><p id="shLine">Đang chuẩn bị bài hôm nay…</p><a class="sh-go" id="shGo" href="word-hub.html">' + I('play', 16) + ' Học tiếp</a></div><div class="sh-stats"><div class="sh-ring" id="shRing"><b>–</b><span>việc hôm nay</span></div><div class="sh-streak">' + I('flame', 26) + '<b id="shStreak">–</b><span>ngày liên tiếp</span></div></div><div class="sh-week" id="shWeek"></div></div>' +
+    host.innerHTML = '<div class="container"><div id="shUrgent"></div><div class="sh-hero"><div class="sh-hi"><small id="shHi"></small><h1>' + esc(name) + ' ơi, học tiếp nhé!</h1><p id="shLine">Đang chuẩn bị bài hôm nay…</p><a class="sh-go" id="shGo" href="word-hub.html">' + I('play', 16) + ' Học tiếp</a></div><div class="sh-stats"><div class="sh-ring" id="shRing"><b>–</b><span>việc hôm nay</span></div><div class="sh-streak">' + I('flame', 26) + '<b id="shStreak">–</b><span>ngày liên tiếp</span></div></div><div class="sh-week" id="shWeek"></div></div>' +
       '<div class="sh-cols"><section class="sh-card"><h2>' + I('target', 20) + ' Việc hôm nay</h2><div id="shToday">Đang tải…</div></section><section class="sh-card"><h2>' + I('tasks', 20) + ' Bài thầy cô giao <i id="shCount"></i></h2><div id="shAssign">Đang tải…</div></section></div>' +
       '<h2 class="sh-h">Luyện thêm</h2><div class="sh-grid">' + [['word-hub.html', 'book', 'Luyện từ'], ['flashcards.html', 'cards', 'Flashcard'], ['speaking.html', 'mic', 'Speaking'], ['reading.html', 'reading', 'Đọc hiểu'], ['dictation.html', 'headphones', 'Chép chính tả'], ['exercises.html', 'file', 'Ngân hàng đề'], ['garden.html', 'flower', 'EWT Garden'], ['city.html', 'city', 'EWT City']].map(function (x) { return '<a href="' + x[0] + '">' + I(x[1], 26) + '<span>' + x[2] + '</span></a>'; }).join('') + '</div>' +
       '<div class="sh-exams"><span>Chương trình:</span><a href="ket.html">KET</a><a href="pet.html">PET</a><a href="fce.html">FCE</a><a href="ielts.html">IELTS</a><a href="aptis.html">APTIS</a><a href="school.html">Lớp 6–12</a></div></div>';
@@ -79,6 +101,7 @@
     pend.then(function (list) {
       var box = document.getElementById('shAssign'); if (!box) return;
       document.getElementById('shCount').textContent = list.length || '';
+      urgent(list);
       box.innerHTML = list.length ? list.slice(0, 5).map(function (a) { return '<a class="sh-row" href="' + esc(a.link) + '"><span class="sh-ico">' + I(a.ic) + '</span><span class="sh-t"><b>' + esc(a.title) + '</b><small>' + a.kind + '</small></span>' + dueChip(a.due) + '</a>'; }).join('') + (list.length > 5 ? '<a class="sh-more" href="assigned.html">Xem tất cả ' + list.length + ' bài ' + I('chevron', 14) + '</a>' : '') : '<p class="sh-empty">Bạn đã làm hết bài được giao. Giỏi lắm!</p>';
     });
     get('/api/today').then(function (d) {
@@ -102,8 +125,8 @@
     if (!student) return;
     var cached = null; try { cached = JSON.parse(sessionStorage.getItem('ewtPend') || 'null'); } catch (e) {}
     var fresh = cached && cached.u === user.id && Date.now() - cached.t < 60000;
-    if (fresh) badge(cached.n);
-    if (onHome) { var p = pending(); p.then(function (l) { badge(l.length); }); home(user, p); }
-    else if (!fresh && document.getElementById('ewtBar')) pending().then(function (l) { badge(l.length); });
+    if (fresh) badge(cached.n, cached.s);
+    if (onHome) { var p = pending(); p.then(function (l) { badge(l.length, l.filter(isSoon).length); }); home(user, p); }
+    else if (!fresh && document.getElementById('ewtBar')) pending().then(function (l) { badge(l.length, l.filter(isSoon).length); });
   };
 })();

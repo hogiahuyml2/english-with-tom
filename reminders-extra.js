@@ -18,10 +18,10 @@ module.exports = function (app, { db, requireRole, notifyUser }) {
     : ['⏰ Còn khoảng ' + Math.max(1, Math.round(left / H)) + ' giờ: ' + title, what + ' hết hạn lúc ' + dl + '. Bạn chưa nộp — làm ngay nhé!'];
 
   function run() {
-    const t0 = Date.now(), stat = { assign: 0, essay: 0, mcq: 0 };
+    const t0 = Date.now(), stat = { assign: 0, essay: 0, mcq: 0, deck: 0, vocab: 0 };
     // 1) Bài giao thường — chỉ mốc 2 giờ (mốc 24 giờ do server.js lo)
     all(`SELECT a.id, a.deadline, a.assigned_by, e.title, e.id AS ex_id, u.id AS uid FROM assignments a JOIN exercises e ON e.id=a.exercise_id JOIN users u ON u.email=a.student_email
-         WHERE a.deadline IS NOT NULL AND substr(a.deadline,1,10) >= date('now','-1 day') AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.user_id=u.id AND s.exercise_id=a.exercise_id) LIMIT 4000`).forEach((r) => {
+         WHERE a.deadline IS NOT NULL AND COALESCE(e.task_type,'') != 'essay' AND substr(a.deadline,1,10) >= date('now','-1 day') AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.user_id=u.id AND s.exercise_id=a.exercise_id) LIMIT 4000`).forEach((r) => {
       const d = dlMs(r.deadline), left = d - t0; if (!d || stageOf(left) !== 'h2' || !autoOn(r.assigned_by) || logged('ex', r.id, r.uid, 'h2')) return;
       mark('ex', r.id, r.uid, 'h2'); const m = msgFor('h2', left, 'Bài tập', r.title, fmtVN(d)); try { notifyUser(r.uid, 'deadline_final', m[0], m[1], '/assigned.html'); stat.assign++; } catch (_) { /* bỏ qua */ }
     });
@@ -42,8 +42,21 @@ module.exports = function (app, { db, requireRole, notifyUser }) {
         mark('mcq', t.id, a.user_id, stage); const m = msgFor(stage, left, 'Đề trắc nghiệm', t.title, fmtVN(d)); try { notifyUser(a.user_id, 'mcq_reminder', m[0], m[1], 'mcq.html?id=' + t.id); stat.mcq++; } catch (_) { /* bỏ qua */ }
       });
     });
+    // 4) Bộ flashcard + bộ từ theo bài được giao có hạn — nhắc 24 giờ và 2 giờ
+    const remindSet = (kind, rows, type, what, link) => rows.forEach((r) => {
+      const d = dlMs(r.deadline), left = d - t0, stage = stageOf(left); if (!d || !stage || !autoOn(r.teacher_id) || logged(kind, r.id, r.uid, stage)) return;
+      mark(kind, r.id, r.uid, stage); const m = msgFor(stage, left, what, r.title, fmtVN(d)); try { notifyUser(r.uid, type, m[0], m[1], link + r.id); stat[kind]++; } catch (_) { /* bỏ qua */ }
+    });
+    try {
+      remindSet('deck', all(`SELECT d.id, d.title, d.deadline, d.owner_id AS teacher_id, a.user_id AS uid FROM fc_decks d JOIN fc_assign a ON a.deck_id=d.id
+        WHERE d.deadline IS NOT NULL AND d.deadline != '' AND (SELECT COUNT(*) FROM fc_progress p WHERE p.deck_id=d.id AND p.user_id=a.user_id AND p.box>=4) < (SELECT COUNT(*) FROM fc_cards c WHERE c.deck_id=d.id)`),
+      'deck_reminder', 'Bộ flashcard', 'flashcard.html?id=');
+      remindSet('vocab', all(`SELECT s.id, s.title, s.deadline, s.teacher_id, a.user_id AS uid FROM lesson_sets s JOIN lesson_assign a ON a.set_id=s.id
+        WHERE s.deadline IS NOT NULL AND s.deadline != '' AND NOT EXISTS (SELECT 1 FROM lesson_results r WHERE r.set_id=s.id AND r.user_id=a.user_id)`),
+      'vocab_reminder', 'Bộ từ', 'lesson-vocab.html?id=');
+    } catch (e) { console.error('[remind-set]', e.message); }
     Object.assign(stat, weakWordsReminder(false));
-    if (stat.assign + stat.essay + stat.mcq) console.log('📬 Nhắc bổ sung:', JSON.stringify(stat));
+    if (stat.assign + stat.essay + stat.mcq + stat.deck + stat.vocab) console.log('📬 Nhắc bổ sung:', JSON.stringify(stat));
     return stat;
   }
   // 🔁 Nhắc ôn từ hay sai: mỗi sáng (6–10 giờ VN) báo cho học sinh có từ sai ngày hôm qua. Mỗi ngày tối đa 1 lần / học sinh.
