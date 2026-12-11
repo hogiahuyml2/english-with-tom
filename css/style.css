@@ -1389,3 +1389,6 @@ html.stu-home .home-mkt { display: none; }
 @media (max-width: 640px) { .sh-hero { grid-template-columns: 1fr; padding: 20px 18px; border-radius: 20px; } .sh-go { width: 100%; justify-content: center; } .sh-stats { justify-content: center; } .sh-ring { width: 98px; height: 98px; } }
 
 @media (prefers-reduced-motion: reduce) { .hx-screen img { transition: none; transform: none; } }
+
+/* thẻ cài ứng dụng nằm trên thanh điều hướng đáy, không che mất thanh */
+@media (max-width: 860px) { html.has-appbar #pwaInstallBanner { bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important; padding-bottom: 12px !important; } }

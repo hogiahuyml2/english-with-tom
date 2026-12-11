@@ -259,6 +259,12 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     }
   });
 
+  /* ===== Hộp thông báo nổi: mỗi lúc chỉ một cái, không chồng lên nhau ===== */
+  function popupSlot(show, tries) {
+    if (document.querySelector('#gdHello,#achToast,#pwaInstallBanner,#clsNudge,#ewtRw') && (tries || 0) < 24) { setTimeout(function () { popupSlot(show, (tries || 0) + 1); }, 2500); return; }
+    show();
+  }
+
   /* ===== Lời mời vào EWT Garden: hiện mỗi lần đăng nhập / mở web (một lần mỗi phiên) ===== */
   function gardenHello() {
     var pg = location.pathname.split('/').pop().replace('.html', '');
@@ -272,9 +278,9 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     document.head.appendChild(st);
     var el = document.createElement('div'); el.id = 'gdHello'; el.setAttribute('role', 'status');
     el.innerHTML = '<div class="i">🌷</div><div><b>Tham gia tạo nên khu vườn tại EWT của riêng bạn nhé!</b><a href="garden.html">🌱 Vào EWT Garden</a></div><button type="button" aria-label="Đóng">✕</button>';
-    document.body.appendChild(el);
+    popupSlot(function () { document.body.appendChild(el); setTimeout(close, 14000); });
     var close = function () { el.style.transition = 'opacity .35s'; el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 400); };
-    el.querySelector('button').onclick = close; setTimeout(close, 14000);
+    el.querySelector('button').onclick = close;
   }
 
   /* ===== Trạng thái đăng nhập + chặn quyền ===== */
@@ -391,7 +397,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
       var st = document.getElementById('achToastCss'); if (!st) { st = document.createElement('style'); st.id = 'achToastCss'; st.textContent = '@keyframes achIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}#achToast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9500;max-width:min(360px,calc(100vw - 32px));display:flex;gap:12px;align-items:center;background:var(--surface,#fff);color:var(--text,#2E2B45);border:2px solid #fbbf24;border-radius:18px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.22);text-decoration:none;animation:achIn .5s cubic-bezier(.2,.9,.3,1.3) both}#achToast .i{font-size:34px;line-height:1}#achToast b{display:block;font-size:14.5px}#achToast span{font-size:12.5px;color:var(--text-muted,#6B6880)}@media (prefers-reduced-motion:reduce){#achToast{animation:none}}'; document.head.appendChild(st); }
       var el = document.createElement('a'); el.id = 'achToast'; el.href = 'achievements.html';
       el.innerHTML = '<div class="i">' + top.icon + '</div><div><b>🏅 Huy hiệu mới: ' + top.name + '!</b><span>' + (top.coins ? '+' + top.coins + ' xu 🪙' : '') + (top.item ? ' · ' + top.item : '') + extra + ' — bấm để xem</span></div>';
-      document.body.appendChild(el); window.ewtCelebrate(['trophy', 'star', 'party-popper', 'sparkles', 'glowing-star'], { from: el, count: 12 }); setTimeout(function () { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 450); }, 9000);
+      popupSlot(function () { document.body.appendChild(el); window.ewtCelebrate(['trophy', 'star', 'party-popper', 'sparkles', 'glowing-star'], { from: el, count: 12 }); setTimeout(function () { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 450); }, 9000); });
     }).catch(function () {});
   }
 
@@ -629,6 +635,17 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
 
 /* ===== PWA: Service Worker + Install Prompt ===== */
 (function () {
+  // Báo khi mất mạng / có mạng lại (trang Luyện từ có thanh riêng)
+  var netBar = null, netTimer = null;
+  function netSay(text, color, ms) {
+    if (location.pathname.indexOf('word-hub') >= 0) return;
+    if (!netBar) { netBar = document.createElement('div'); netBar.id = 'ewtNet'; netBar.setAttribute('role', 'status'); netBar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:10000;color:#fff;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 24px);text-align:center'; }
+    clearTimeout(netTimer); netBar.textContent = text; netBar.style.background = color; document.body.appendChild(netBar);
+    if (ms) netTimer = setTimeout(function () { netBar.remove(); }, ms);
+  }
+  window.addEventListener('offline', function () { netSay('📴 Mất mạng — đừng đóng trang, đợi có mạng rồi hãy nộp bài', '#b45309'); });
+  window.addEventListener('online', function () { netSay('✓ Đã có mạng lại', '#15803d', 3000); });
+
   // Đăng ký service worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
@@ -641,7 +658,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     e.preventDefault();
     window.ewtInstallPrompt = e;
     document.dispatchEvent(new Event('ewt-install-ready'));
-    if (!dismissedRecently && !document.getElementById('ewtInstallMount')) showInstallBanner();
+    if (!dismissedRecently && !document.getElementById('ewtInstallMount')) setTimeout(function () { popupSlot(showInstallBanner); }, 30000);   // để người mới xem trang trước đã
   });
   window.addEventListener('appinstalled', function () {
     window.ewtInstallPrompt = null; window.ewtInstalled = true;

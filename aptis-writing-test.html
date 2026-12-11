@@ -389,7 +389,8 @@ body{font-family:var(--font);background:#ebebeb;color:var(--text);min-height:100
 
 <script src="js/editor.js"></script>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=58"></script>
+<script src="js/main.js?v=59"></script>
+<script src="js/draft.js?v=1"></script>
 <script>
 /* ────────────────────────────────────────────
    APTIS Writing Test — client logic
@@ -471,7 +472,8 @@ else {
       return '<div class="intro-time-item"><div class="part-lbl">'+n+'</div><div class="part-time">⏱ '+times[i]+'</div></div>';
     }).join('');
 
-      buildParts(parsed);
+        buildParts(parsed);
+      setupDraft();
     }).catch(function(err){
       if (attempt < 2) {
         document.getElementById('introTitle').textContent = 'Đang thử lại...';
@@ -566,8 +568,27 @@ function startTest(){
   document.getElementById('testBody').style.display = 'flex';
   document.getElementById('testFooter').style.display = 'flex';
   startTimer();
-  goToPart(0);
+  goToPart(resumePart);
 }
+
+/* ── Lưu nháp: tải lại trang vẫn còn bài và đúng thời gian còn lại ── */
+var draft = null, resumePart = 0;
+function setupDraft(){
+  if(!window.EWTDraft) return;
+  draft = EWTDraft('aptis_' + EXERCISE_ID, function(){
+    if(!testStarted) return null;
+    var p1 = [].map.call(document.querySelectorAll('[id^="p1a-"]'), function(el){ return el.value; });
+    var html = {}; Object.keys(_aptisEditors).forEach(function(k){ html[k] = _aptisEditors[k].getHTML(); });
+    return { p1: p1, html: html, secs: totalSecs, part: currentPart };
+  }, function(d){
+    (d.p1 || []).forEach(function(v,i){ var el = document.getElementById('p1a-'+i); if(el) el.value = v; });
+    Object.keys(d.html || {}).forEach(function(k){ var ed = _aptisEditors[k], t = document.getElementById(k); if(ed){ ed.setHTML(d.html[k]); if(t) t.dispatchEvent(new Event('re-input', {bubbles:true})); } });
+    if(d.secs >= 0) totalSecs = Math.max(60, d.secs);
+    resumePart = d.part || 0;
+    var btn = document.querySelector('#introScreen button[onclick*="startTest"]'); if(btn) btn.textContent = '▶ Làm tiếp bài đang dở';
+  });
+}
+function draftDone(){ if(draft) draft.clear(); }
 
 /* ── Timer ── */
 function startTimer(){
@@ -701,7 +722,7 @@ async function submitAll(timeUp){
 
     if(!r.ok){
       if(data.pending){
-        showPendingResult();
+        draftDone(); showPendingResult();
       } else {
         ewtAlert('Lỗi: '+(data.error||'Nộp bài thất bại.'));
         document.getElementById('testBody').style.display='flex';
@@ -710,6 +731,7 @@ async function submitAll(timeUp){
       }
       return;
     }
+    draftDone();
     if(data.pending){ showPendingResult(); return; }
     showResult(data.result);
   } catch(err) {
