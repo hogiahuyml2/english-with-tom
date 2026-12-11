@@ -31,7 +31,7 @@ module.exports = function (app, { db, requireAuth, now, notifyUser }) {
   const palOk = (c) => (typeof c === 'string' && C.PAL_BY[c] ? c : '');
   const tx = (fn) => { db.exec('BEGIN'); try { const r = fn(); if (r && r.err) db.exec('ROLLBACK'); else db.exec('COMMIT'); return r; } catch (e) { try { db.exec('ROLLBACK'); } catch (_) {} throw e; } };
 
-  function fresh() { return { v: 2, districts: [0], roads: {}, bs: [], nid: 1, free: Object.assign({}, R.freeStart), tickets: 0, coupons: 0, q: { d: '', n: 0 }, chapters: {}, inv: {}, open: 1, lm: { d: '', n: 0 }, created: Date.now() }; }
+  function fresh() { return { v: 2, th2: 1, districts: [0], roads: {}, bs: [], nid: 1, free: Object.assign({}, R.freeStart), tickets: 0, coupons: 0, q: { d: '', n: 0 }, chapters: {}, inv: {}, open: 1, lm: { d: '', n: 0 }, created: Date.now() }; }
   function load(uid) {
     const r = one('SELECT state FROM city WHERE user_id=?', uid); let st = r ? J(r.state, null) : null;
     if (!st || typeof st !== 'object') { st = fresh(); db.prepare('INSERT OR REPLACE INTO city (user_id,state,updated_at) VALUES (?,?,?)').run(uid, JSON.stringify(st), now()); }
@@ -42,7 +42,11 @@ module.exports = function (app, { db, requireAuth, now, notifyUser }) {
     settle(st, Date.now());
     // đạt cấp thành phố đủ cao → quận tự mở MIỄN PHÍ (client thấy quận mới xuất hiện sẽ tung hoa chúc mừng)
     const lv = stats(st).level; let auto = false; C.DISTRICTS.forEach((d) => { if (st.districts.indexOf(d.id) < 0 && d.auto && lv >= d.auto) { st.districts.push(d.id); auto = true; try { notifyUser(uid, 'city_district', '🌸 Mở khoá miễn phí: ' + d.vi, 'Thành phố đạt cấp ' + lv + ' — khu đất mới đã mở cho bạn!', 'city.html'); } catch (_) { /* bỏ qua */ } } });
-    if (mig || auto) db.prepare('UPDATE city SET state=?, updated_at=? WHERE user_id=?').run(JSON.stringify(st), now(), uid);
+    // mã 'treehouse' từng bị dùng cho cả Nhà trên cây (2×2) lẫn Khách sạn (3×3) làm công trình phình ra đè hàng xóm → tách mã một lần
+    const split = !st.th2; if (split) { st.th2 = 1; if (lv >= 79 || st.adminBonus) st.bs.forEach((b) => { if (b.k === 'treehouse' && b.t0 > Date.parse('2026-10-11T21:35:00+07:00')) b.k = 'treehousehotel'; }); }
+    const fx = C.fixOverlaps(st);
+    if (fx.moved || fx.stored) { try { notifyUser(uid, 'city_fix', '🏗️ EWT City đã tách các công trình bị đè nhau', (fx.moved ? fx.moved + ' công trình được dời sang ô trống gần đó (giữ nguyên cấp và màu). ' : '') + (fx.stored ? fx.stored + ' công trình được cất vào kho để bạn đặt lại.' : ''), '/city.html'); } catch (_) {} }
+    if (mig || auto || split || fx.moved || fx.stored) db.prepare('UPDATE city SET state=?, updated_at=? WHERE user_id=?').run(JSON.stringify(st), now(), uid);
     return st;
   }
   const save = (uid, st) => db.prepare('UPDATE city SET state=?, updated_at=? WHERE user_id=?').run(JSON.stringify(st), now(), uid);
@@ -728,7 +732,7 @@ module.exports = function (app, { db, requireAuth, now, notifyUser }) {
     st.districts = (Array.isArray(st.districts) ? st.districts : [0]).filter((d) => C.DISTRICTS[d]); if (st.districts.indexOf(0) < 0) st.districts.unshift(0);
     if ((st.v | 0) < 2) { st.bs = Array.isArray(st.bs) ? st.bs : []; st.roads = st.roads && typeof st.roads === 'object' ? st.roads : {}; C.migrateState(st); }
     st.roads = st.roads && typeof st.roads === 'object' ? st.roads : {}; st.bs = (Array.isArray(st.bs) ? st.bs : []).filter((b) => b && C.BY[b.k]); st.chapters = st.chapters || {}; st.inv = st.inv || {}; st.open = st.open === 0 ? 0 : 1; st.free = {}; st.q = {};
-    settle(st, Date.now()); return st;
+    C.fixOverlaps(st); settle(st, Date.now()); return st;
   }
   // dạng hiển thị cho người xem (không có xu, không thu thuế)
   function viewOther(st) {

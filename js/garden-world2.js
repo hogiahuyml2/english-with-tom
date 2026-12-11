@@ -307,7 +307,7 @@
 
   var DEC_CACHE = {};
   function decorSvg(z, lv) {
-    var D = root.EWTGardenData, key = z.id + ':' + lv; if (!D || !z.decor || !lv) return '';
+    var D = root.EWTGardenData, key = z.id + ':' + lv + ':' + (z.decor || []).map(function (q) { return q.x + ',' + q.y; }).join(';'); if (!D || !z.decor || !lv) return '';
     if (DEC_CACHE[key]) return DEC_CACHE[key];
     var ld = D.landOf(lv), blocks = z.decor.filter(function (d) { return d.L <= lv; }).sort(function (a, b) { return (a.y + a.h) - (b.y + b.h) || a.x - b.x; }), s = '';
     if (!blocks.length) return (DEC_CACHE[key] = '');

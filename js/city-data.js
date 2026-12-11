@@ -864,7 +864,7 @@
       ['artisanvillage', 'Artisan Village', 'Làng Nghề', 'world', 4, 3, 'w', 78, [14], 'world1', 'world', 'Craftspeople make pots, silk and lamps.'],
       ['templecomplex', 'Temple Complex', 'Quần thể Đền', 'world', 5, 4, 'w', 82, [14], 'world1', 'world', 'Many temples around one big courtyard.'],
       ['organicfarm', 'Organic Farm', 'Nông trại Hữu cơ', 'farm', 4, 4, 'a', 77, [15], 'port2', 'port', 'Fresh vegetables grow without chemicals.'],
-      ['treehouse', 'Tree House Hotel', 'Khách sạn Nhà Cây', 'shop', 3, 3, 'm', 79, [15], 'town2', 'shop', 'Rooms high up in the trees.'],
+      ['treehousehotel', 'Tree House Hotel', 'Khách sạn Nhà Cây', 'shop', 3, 3, 'm', 79, [15], 'town2', 'shop', 'Rooms high up in the trees.'],
       ['windpark', 'Wind Park', 'Công viên Gió', 'port', 3, 3, 'a', 80, [15], 'port2', 'port', 'Tall wind turbines make clean power.'],
       ['biodome', 'Bio Dome', 'Vòm Sinh học', 'park', 4, 4, 'a', 84, [15], 'world1', 'park', 'A glass garden of plants from all over the world.'],
       ['forestlodge', 'Forest Lodge', 'Nhà nghỉ Rừng Xanh', 'shop', 4, 3, 'm', 86, [15], 'town2', 'shop', 'A wooden lodge in the pine forest.'],
@@ -1654,6 +1654,36 @@
   }
 
 
+  /* ───── KHÔNG BAO GIỜ ĐÈ NHAU: công trình nào đang chồng lên công trình khác / đường / nước / công trình thành phố thì dời sang ô trống gần nhất
+     (giữ nguyên cấp, màu, tiến độ); hết chỗ thì cất vào kho. Công trình xây trước được giữ chỗ. Trả { moved, stored }. ───── */
+  function fixOverlaps(st) {
+    var taken = new Uint8Array(W * H), bad = [], good = [], moved = 0, stored = 0;
+    var claim = function (b, it) { var a, c; for (c = 0; c < it.h; c++) for (a = 0; a < it.w; a++) taken[idx(b.x + a, b.y + c)] = 1; };
+    st.bs.slice().sort(function (p, q) { return (p.i | 0) - (q.i | 0); }).forEach(function (b) {
+      var it = BY[b.k], a, c, i, ok = true; if (!it) return;
+      for (c = 0; c < it.h && ok; c++) for (a = 0; a < it.w; a++) {
+        if (!inW(b.x + a, b.y + c)) { ok = false; break; }
+        i = idx(b.x + a, b.y + c); if (taken[i] || TERR[i] !== 0 || ROAD[i] || (st.roads && st.roads[i]) || FOCC[i] >= 0) { ok = false; break; }
+      }
+      if (ok) { claim(b, it); good.push(b); } else bad.push(b);
+    });
+    if (!bad.length) return { moved: 0, stored: 0 };
+    var occ = buildOcc(good);
+    bad.forEach(function (b) {
+      var it = BY[b.k], r, dx, dy, x, y, best = null, home = inW(b.x, b.y) ? DIST[idx(b.x, b.y)] : -1, any = null;
+      for (r = 1; r <= 90 && !best; r++) for (dy = -r; dy <= r && !best; dy++) for (dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; x = b.x + dx; y = b.y + dy;
+        if (!inW(x, y) || !canPlace(st, it, x, y, occ).ok) continue;
+        if (DIST[idx(x, y)] === home) { best = [x, y]; break; } if (!any) any = [x, y];
+      }
+      best = best || any;
+      if (best) { b.x = best[0]; b.y = best[1]; good.push(b); var a, c; for (c = 0; c < it.h; c++) for (a = 0; a < it.w; a++) occ[idx(b.x + a, b.y + c)] = good.length; moved++; }
+      else { st.inv = st.inv || {}; st.inv[b.k] = (st.inv[b.k] | 0) + 1; stored++; }
+    });
+    var keep = new Set(good); st.bs = st.bs.filter(function (b) { return keep.has(b) || !BY[b.k]; });
+    return { moved: moved, stored: stored };
+  }
+
   /* ───── gói combo (giảm 15%) và bản quy hoạch mẫu (khối 5×5 giữa hai đường, có đường dọc ở giữa) ───── */
   var BUNDLE_OFF = 0.85;
   var BUNDLES = [
@@ -1749,7 +1779,7 @@
   );
   PLANS.forEach(function (pl) { pl.roads = Y5.map(function (y) { return [2, y]; }); });
   var PLAN_BY = {}; PLANS.forEach(function (pl) { PLAN_BY[pl.id] = pl; });
-  var API = { BEACHD: BEACHD, recolorCost: recolorCost, PALETTES: PALETTES, PAL_BY: PAL_BY, PAL_GROUPS: PAL_GROUPS, suggestFor: suggestFor, facingToRoad: facingToRoad, FESTIVALS: FESTIVALS, FEST_BY: FEST_BY, festivalsOn: festivalsOn, BUNDLES: BUNDLES, BUNDLE_BY: BUNDLE_BY, bundlePrice: bundlePrice, bundleFull: bundleFull, bundleLvl: bundleLvl, PLANS: PLANS, PLAN_BY: PLAN_BY, W: W, H: H, OX: OX, OY: OY, PER: PER, BLOCKS: BLOCKS, PROPS: PROPS, LAMPS: LAMPS, LANES: LANES, migrateState: migrateState, hash: hash, DISTRICTS: DISTRICTS, ZONE_NAME: ZONE_NAME, ZONE_COLOR: ZONE_COLOR, TERR: TERR, ROAD: ROAD, DIST: DIST, ZONE: ZONE, FIXED: FIXED, FOCC: FOCC, FIXED_DEF: FIXED_DEF,
+  var API = { fixOverlaps: fixOverlaps, BEACHD: BEACHD, recolorCost: recolorCost, PALETTES: PALETTES, PAL_BY: PAL_BY, PAL_GROUPS: PAL_GROUPS, suggestFor: suggestFor, facingToRoad: facingToRoad, FESTIVALS: FESTIVALS, FEST_BY: FEST_BY, festivalsOn: festivalsOn, BUNDLES: BUNDLES, BUNDLE_BY: BUNDLE_BY, bundlePrice: bundlePrice, bundleFull: bundleFull, bundleLvl: bundleLvl, PLANS: PLANS, PLAN_BY: PLAN_BY, W: W, H: H, OX: OX, OY: OY, PER: PER, BLOCKS: BLOCKS, PROPS: PROPS, LAMPS: LAMPS, LANES: LANES, migrateState: migrateState, hash: hash, DISTRICTS: DISTRICTS, ZONE_NAME: ZONE_NAME, ZONE_COLOR: ZONE_COLOR, TERR: TERR, ROAD: ROAD, DIST: DIST, ZONE: ZONE, FIXED: FIXED, FOCC: FOCC, FIXED_DEF: FIXED_DEF,
     CATS: CATS, ITEMS: ITEMS, BY: BY, MAXLV: MAXLV, RULES: RULES, LEVEL_AT: LEVEL_AT, MAXLEVEL: MAXLEVEL, levelTitle: levelTitle, levelBonus: levelBonus, idx: idx, inW: inW, itemCost: itemCost, buildSecs: buildSecs, incomeH: incomeH, popOf: popOf, hpOf: hpOf, speedCost: speedCost,
     levelOfScore: levelOfScore, scoreOf: scoreOf, buildOcc: buildOcc, canPlace: canPlace, canRoad: canRoad, adjacentRoad: adjacentRoad, zoneList: zoneList, isRoadAt: isRoadAt };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.EWTCityData = API;

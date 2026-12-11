@@ -749,7 +749,7 @@ body.fx-nomotion .gd-nb, .fx-nomotion .gd-nb { left: var(--x, 8%); animation: no
 <script src="js/garden-art2.js?v=1"></script>
 <script src="js/garden-art3.js?v=2"></script>
 <script src="js/garden-world.js?v=9"></script>
-<script src="js/garden-world2.js?v=3"></script>
+<script src="js/garden-world2.js?v=4"></script>
 <script src="js/garden-world3.js?v=2"></script>
 <script src="js/garden-flags.js?v=2b"></script>
 <script src="js/garden-world4.js?v=1"></script>
@@ -779,7 +779,7 @@ body.fx-nomotion .gd-nb, .fx-nomotion .gd-nb { left: var(--x, 8%); animation: no
 <script src="js/garden-gen5.js?v=1"></script>
 <script src="js/garden-gen6.js?v=1"></script>
 <script src="js/garden-gen7.js?v=2"></script>
-<script src="js/garden-iso3d.js?v=18"></script>
+<script src="js/garden-iso3d.js?v=19"></script>
 <script src="js/garden-isoview.js?v=11"></script>
 <script src="js/garden-events-art.js?v=2"></script>
 <script src="js/garden-events-art2.js?v=1"></script>
@@ -880,7 +880,7 @@ function cellsHtml(z, ts, mini) {
   var h = '', c, r, gi, t, it, alt, inner, cls, now = NOW(), blocked, d = zdim(z), tc, iso = !mini && $('stage').classList.contains('gd-iso');
   for (tc = 0; tc < d.c * d.r; tc++) {
     r = Math.floor(tc / d.c); c = tc % d.c;
-    gi = z.i * PER + r * MAXC + c; blocked = D.isBlocked(gi); t = S.tiles[gi]; it = t && D.BY[t.k]; inner = ''; alt = ((r + c) % 2) ? ' alt' : ''; cls = 'gt' + alt + (blocked ? ' blk' : '');
+    gi = z.i * PER + r * MAXC + c; t = S.tiles[gi]; blocked = D.isBlocked(gi) && !t; it = t && D.BY[t.k]; inner = ''; alt = ((r + c) % 2) ? ' alt' : ''; cls = 'gt' + alt + (blocked ? ' blk' : '');
     if (t && t.ref != null) cls += ' cov';
     if (it && it.kind === 'big') {
       cls += ' bigc'; if (!iso) inner = '<div class="bigart" style="width:calc(var(--ts) * ' + it.w + ');height:calc(var(--ts) * ' + it.h + ')">' + W.bigSvg(it.id) + '</div>';   // 2.5D: công trình vẽ trong canvas
@@ -941,7 +941,7 @@ function isoApply(z, ts) {
   var c0 = V.pt(g, d.c / 2, d.r / 2); pl.style.width = d.c * ts + 'px'; pl.style.height = d.r * ts + 'px'; pl.style.left = (c0[0] - d.c * ts / 2) + 'px'; pl.style.top = (c0[1] - d.r * ts / 2) + 'px';
   var night = $('stage').classList.contains('night'), dusk = $('stage').classList.contains('dusk'), now = NOW(), lv = zlv(z), items = [], tc, r, c, gi, t, it, st;
   // 1) phong cảnh dựng sẵn (nhà, tháp, cây…): sprite khối của City nếu có, không thì tranh SVG gốc
-  var blocks = (z.blocks || []).concat((z.decor || []).filter(function (q) { return q.L <= lv; }));
+  var blocks = (z.blocks || []).concat(decorFree(z, lv));
   blocks.forEach(function (b) {
     if (isFlatBlock(b.k) || b.x + b.w > d.c || b.y + b.h > d.r) return;
     var spr = window.EWTGardenIso && EWTGardenIso.ready() ? EWTGardenIso.blockSprite(b) : null;
@@ -955,7 +955,7 @@ function isoApply(z, ts) {
   });
   // 2) món người chơi đặt
   for (tc = 0; tc < d.c * d.r; tc++) {
-    r = Math.floor(tc / d.c); c = tc % d.c; gi = z.i * PER + r * MAXC + c; if (D.isBlocked(gi)) continue; t = S.tiles[gi]; if (!t || t.ref != null) continue; it = D.BY[t.k]; if (!it || it.kind === 'ground') continue;
+    r = Math.floor(tc / d.c); c = tc % d.c; gi = z.i * PER + r * MAXC + c; t = S.tiles[gi]; if (!t || t.ref != null) continue; it = D.BY[t.k]; if (!it || it.kind === 'ground') continue;
     st = D.stageOf(it, t, now); var ov = tileOverlay(it, t, st, now), nk = night ? 'n' : 'd';
     if (it.kind === 'big') {
       var bs = window.EWTGardenIso && EWTGardenIso.ready() ? EWTGardenIso.bigSprite(it) : null;
@@ -1018,7 +1018,17 @@ function layout(z) {
 /* Bản đồ khu vườn: chỉ dựng "khung" thẻ ngay; phần tranh phong cảnh nặng chỉ dựng khi thẻ gần lọt vào màn hình (IntersectionObserver),
    và chỉ thay thẻ nào thực sự thay đổi → mượt trên iPad/máy yếu (trước đây dựng lại ~30.000 phần tử mỗi lần). */
 var MAPIO = null, SCENEC = {};
-function sceneStatic(z) { var k = z.id + ':' + zlv(z); return SCENEC[k] || (SCENEC[k] = W.zoneSvg(z) + W.decorSvg(z, zlv(z))); }
+/* KHÔNG ĐÈ NHAU: cảnh phụ nào trúng ô đã có đồ của học sinh (do các đợt cập nhật trước thêm cảnh vào) thì không vẽ — đồ của học sinh được giữ và hiện đầy đủ */
+function decorFree(z, lv) {
+  return (z.decor || []).filter(function (q) {
+    if (q.L > lv) return false; var dx, dy;
+    for (dy = 0; dy < (q.h || 1); dy++) for (dx = 0; dx < (q.w || 1); dx++) if (S && S.tiles[z.i * PER + (q.y + dy) * MAXC + q.x + dx]) return false;
+    return true;
+  });
+}
+function zClear(z, lv) { var o = Object.create(z); o.decor = decorFree(z, lv); return o; }
+function decorKey(z, lv) { return decorFree(z, lv).map(function (q) { return q.x + ',' + q.y; }).join(';'); }
+function sceneStatic(z) { var k = z.id + ':' + zlv(z) + ':' + decorKey(z, zlv(z)); return SCENEC[k] || (SCENEC[k] = W.zoneSvg(z) + W.decorSvg(zClear(z, zlv(z)), zlv(z))); }
 function cardSig(z, open, zts) { var d = zdim(z), s = (open ? 1 : 0) + '|' + zlv(z) + '|' + zts.toFixed(2) + '|' + (S.level >= z.lvl ? 1 : 0), r, c, gi, t, it, now = NOW(); if (open) for (r = 0; r < d.r; r++) for (c = 0; c < d.c; c++) { gi = z.i * PER + r * MAXC + c; t = S.tiles[gi]; if (t) { it = D.BY[t.k]; s += ',' + gi + (t.ref != null ? 'r' : t.k + (it && (it.kind === 'plant' || it.kind === 'tree') ? D.stageOf(it, t, now) : '')); } } return s; }
 function cardHtml(z, ts) {
   var open = zoneUnlocked(z.id), pl = open ? planted(z) : 0, canLv = z.lvl <= S.level, d = zdim(z), zts = Math.max(6, ts * Math.min(BASEC / d.c, BASER / d.r)), plots = D.plotsOf(z, zlv(z));
@@ -1077,7 +1087,7 @@ function isFlatBlock(k) { return !!(LAYB[k] || /pond|river|path|field|pool|lake|
 /* mặt phẳng 2.5D: nền + các khối NẰM (đường, ao, ruộng…) — vật đứng được vẽ vào canvas */
 function isoPlaneHtml(z, lv) {
   var full = W.zoneSvg(z), cut = full.indexOf('<svg class="gd-zscn"'), ground = cut > 0 ? full.slice(0, cut) : full, list = [], out = '', defs = '<defs>' + W.DEFS + '</defs>';
-  (z.blocks || []).forEach(function (b) { list.push(b); }); (z.decor || []).forEach(function (d) { if (d.L <= lv) list.push(d); });
+  (z.blocks || []).forEach(function (b) { list.push(b); }); decorFree(z, lv).forEach(function (d) { list.push(d); });
   list.sort(function (a, b) { return (a.y + a.h) - (b.y + b.h) || a.x - b.x; });
   list.forEach(function (b) {
     if (!isFlatBlock(b.k)) return; var fn = W.ART[b.k]; if (!fn) return; var raw; try { raw = W.lit(fn(b), 'bvL'); } catch (e) { return; }
@@ -1087,12 +1097,12 @@ function isoPlaneHtml(z, lv) {
 }
 function ensureLawn(z) {
   var lawn = $('lawn');
-  var iso = $('stage').classList.contains('gd-iso'), key = z.id + ':' + zlv(z) + (iso ? ':iso' : '');
+  var iso = $('stage').classList.contains('gd-iso'), key = z.id + ':' + zlv(z) + ':' + decorKey(z, zlv(z)) + (iso ? ':iso' : '');
   if (LAWNZ !== key) {
     LAWNZ = key; lawn.className = 'gd-lawn z-' + z.id;
     lawn.innerHTML = iso
       ? '<div class="gd-zwrap" id="zwrap"><div class="gd-plane" id="plane">' + isoPlaneHtml(z, zlv(z)) + '<div class="gd-grid" id="grid"></div></div><canvas class="gd-scene" id="gscene"></canvas><div class="gd-hits" id="hits"></div><div class="gd-pets" id="pets"></div><div class="gd-hot-l" id="hot"></div><div class="gd-fx">' + fxHtml(z.id) + '</div></div>'
-      : '<div class="gd-zwrap">' + W.zoneSvg(z) + W.decorSvg(z, zlv(z)) + '<div class="gd-grid" id="grid"></div><div class="gd-pets" id="pets"></div><div class="gd-hot-l" id="hot"></div><div class="gd-fx">' + fxHtml(z.id) + '</div></div>';
+      : '<div class="gd-zwrap">' + W.zoneSvg(z) + W.decorSvg(zClear(z, zlv(z)), zlv(z)) + '<div class="gd-grid" id="grid"></div><div class="gd-pets" id="pets"></div><div class="gd-hot-l" id="hot"></div><div class="gd-fx">' + fxHtml(z.id) + '</div></div>';
     var dm = zdim(z); lawn.style.setProperty('--cols', dm.c); lawn.style.setProperty('--rows', dm.r);
   }
 }
@@ -1403,11 +1413,24 @@ function zonePens(z) {
 function penRect(pe) { return { x0: pe.c + pe.it.w * .08, x1: Math.max(pe.c + pe.it.w * .08, pe.c + pe.it.w * .92 - 1), y0: pe.r + pe.it.h * .12, y1: pe.r + pe.it.h * .47 }; }
 function ISO_ON() { return $('stage').classList.contains('gd-iso') && !!ISOG && !!$('gscene'); }
 function petTf(x, y, ts) { if (ISO_ON()) { var p = isoXY(x + .5, y + .5); return 'translate(' + (p[0] - ts * .475).toFixed(1) + 'px,' + (p[1] - ts * .8).toFixed(1) + 'px)'; } return 'translate(' + x * ts + 'px,' + y * ts + 'px)'; }
+function petFree(z, x, y) {
+  var d = zdim(z), c = Math.round(x), r = Math.round(y), k, i, t;
+  var used = function (cc, rr) { if (cc < 0 || rr < 0 || cc >= d.c || rr >= d.r) return false; var j = z.i * PER + rr * MAXC + cc; return !!S.tiles[j] || D.isBlocked(j); };
+  if (used(c, r)) return false;
+  for (k = 1; k <= 2; k++) for (i = 0; i <= k; i++) { var cc = c + i, rr = r + k - i; if (cc < d.c && rr < d.r) { t = S.tiles[z.i * PER + rr * MAXC + cc]; if (t && (t.ref != null || (D.BY[t.k] || {}).kind === 'big' || (D.BY[t.k] || {}).kind === 'tree')) return false; } }   // không đứng khuất sau công trình
+  return true;
+}
+function petSpot(z, near) {
+  var d = zdim(z), i, x, y;
+  for (i = 0; i < 40; i++) { x = near ? near.x + (Math.random() * 3 - 1.5) : Math.random() * (d.c - 1); y = near ? near.y + (Math.random() * 3 - 1.5) : Math.random() * (d.r - 1); x = Math.max(0, Math.min(d.c - 1, x)); y = Math.max(0, Math.min(d.r - 1, y)); if (petFree(z, x, y)) return [x, y]; }
+  return near ? [near.x, near.y] : [0, d.r - 1];
+}
 function renderPets(ts) {
   var el = $('pets'), h = '', z = D.ZBY[VIEW], dm = zdim(z), pens = zonePens(z), penBy = {}; pens.forEach(function (pe) { penBy[pe.idx] = pe; });
   S.pets.filter(function (p) { return p.z === VIEW; }).forEach(function (p) {
     var pt = D.PBY[p.k], pe = p.pen != null ? penBy[p.pen] : null, rc = pe ? penRect(pe) : null;
-    if (!PETPOS[p.id] || PETPEN[p.id] !== (pe ? pe.idx : null)) PETPOS[p.id] = rc ? { x: rc.x0 + Math.random() * (rc.x1 - rc.x0), y: rc.y0 + Math.random() * (rc.y1 - rc.y0), f: 1 } : { x: Math.random() * (dm.c - 1), y: Math.random() * (dm.r - 1), f: 1 };
+    if (!PETPOS[p.id] || PETPEN[p.id] !== (pe ? pe.idx : null)) PETPOS[p.id] = rc ? { x: rc.x0 + Math.random() * (rc.x1 - rc.x0), y: rc.y0 + Math.random() * (rc.y1 - rc.y0), f: 1 } : (function (p2) { return { x: p2[0], y: p2[1], f: 1 }; })(petSpot(z));
+    else if (!pe && !petFree(z, PETPOS[p.id].x, PETPOS[p.id].y)) { var mv = petSpot(z); PETPOS[p.id].x = mv[0]; PETPOS[p.id].y = mv[1]; }
     PETPEN[p.id] = pe ? pe.idx : null; if (rc) PENRECT[p.id] = rc; else delete PENRECT[p.id];
     var q = PETPOS[p.id]; h += '<div class="gd-pet' + (p.fed ? '' : ' rest') + (pe ? ' inpen' : '') + '" data-pid="' + p.id + '" style="transform:' + petTf(q.x, q.y, ts) + '" title="' + esc(p.name) + '"><div style="width:100%;height:100%;transform:scaleX(' + q.f + ')">' + A.petSvg(pt, '100%', '', p.o && D.BD ? D.BD.OBY[p.o].acc : null) + '</div>' + (VISIT ? '' : p.fed ? '<div class="mood">💗</div>' : '<div class="mood">🍪</div>') + '</div>';
   });
@@ -1420,7 +1443,7 @@ function wander() {
     var id = el.getAttribute('data-pid'), q = PETPOS[id]; if (!q || Math.random() < 0.35) return;
     var dm = zdim(D.ZBY[VIEW]), rc = PENRECT[id], nx, ny;
     if (rc) { nx = Math.max(rc.x0, Math.min(rc.x1, q.x + (Math.random() * 1.2 - .6))); ny = Math.max(rc.y0, Math.min(rc.y1, q.y + (Math.random() * .5 - .25))); }
-    else { nx = Math.max(0, Math.min(dm.c - 1, q.x + (Math.random() * 3 - 1.5))); ny = Math.max(0, Math.min(dm.r - 1, q.y + (Math.random() * 3 - 1.5))); }
+    else { var sp = petSpot(D.ZBY[VIEW], q); nx = sp[0]; ny = sp[1]; }
     q.f = nx >= q.x ? 1 : -1; q.x = nx; q.y = ny; el.style.transform = petTf(nx, ny, ts); el.firstChild.style.transform = 'scaleX(' + q.f + ')';
   });
 }

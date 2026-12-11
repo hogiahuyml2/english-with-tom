@@ -483,6 +483,15 @@
     try { if (g.sw) fn(g, rh, rw, lv); else fn(g, rw, rh, lv); } finally { if (P) { unhookCtx(ctx); curG = null; } }
     var b = g.b, x0 = Math.max(0, Math.floor(b.x0 - 9)), y0 = Math.max(0, Math.floor(b.y0 - 9)), x1 = Math.ceil(b.x1 + 9), y1 = Math.ceil(b.y1 + 9), w = x1 - x0, h = y1 - y0;
     var cv = document.createElement('canvas'); cv.width = w * SS; cv.height = h * SS; cv.getContext('2d').drawImage(tmp, x0 * SS, y0 * SS, w * SS, h * SS, 0, 0, w * SS, h * SS);
+    // KHÔNG LẤN Ô: nếu tranh thò ra ngoài khối ô đất của công trình (hai bên hoặc phía trước) thì thu nhỏ quanh tâm nền cho vừa khít
+    var fit = fitFootprint(cv, (ox - x0) * SS, (oy - y0) * SS, rw, rh);
+    if (fit < 1) {
+      var ax = ox + (rw - rh) * HW / 2, ay = oy + (rw + rh) * HH / 2, sc = function (p) { return [ax + (p[0] - ax) * fit, ay + (p[1] - ay) * fit]; };
+      var fv = document.createElement('canvas'); fv.width = cv.width; fv.height = cv.height; var fq = fv.getContext('2d'), kx = (ax - x0) * SS, ky = (ay - y0) * SS; fq.imageSmoothingQuality = 'high'; fq.translate(kx, ky); fq.scale(fit, fit); fq.translate(-kx, -ky); fq.drawImage(cv, 0, 0); cv = fv;
+      g.glow = g.glow.map(function (q) { return q.c ? { c: sc(q.c), r: q.r * fit } : q.map(sc); });
+      Object.keys(g.meta).forEach(function (k) { var v = g.meta[k]; if (!v || !v.length) return; if (Array.isArray(v[0])) g.meta[k] = v.map(function (q) { var o = sc(q).concat(q.slice(2)); if (k === 'rot' && typeof o[3] === 'number') o[3] *= fit; return o; }); else g.meta[k] = sc(v); });
+      b = { x0: b.x0, y0: ay + (b.y0 - ay) * fit, x1: b.x1, y1: b.y1 };
+    }
     // làm đẹp chung: ánh sáng khối (sáng trên – tối dưới) + bóng đổ mềm dưới công trình → mọi sprite có chiều sâu hơn
     try {
       var qc = cv.getContext('2d'), lg = qc.createLinearGradient(0, 0, 0, cv.height); lg.addColorStop(0, 'rgba(255,248,225,.20)'); lg.addColorStop(.45, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(20,30,70,.16)');
@@ -498,6 +507,19 @@
     }
     var shift = function (p) { return [p[0] - x0, p[1] - y0]; }, m = g.meta, mm = {}; Object.keys(m).forEach(function (k) { mm[k] = Array.isArray(m[k][0]) || !m[k].length ? m[k].map(function (q) { return [q[0] - x0, q[1] - y0].concat(q.slice(2)); }) : [m[k][0] - x0, m[k][1] - y0]; });
     return { c: cv, glow: gl, w: w, h: h, ox: ox - x0, oy: oy - y0, meta: mm, hpx: oy - b.y0 };
+  }
+  // trả hệ số thu (≤1) để mọi điểm ảnh đặc nằm trong khối: |ngang| không vượt hai góc bên, phần dưới không vượt hai cạnh trước của nền
+  function fitFootprint(cv, px0, py0, rw, rh) {
+    var d; try { d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; } catch (e) { return 1; }
+    var w = cv.width, h = cv.height, cx = (rw - rh) * HW / 2, cy = (rw + rh) * HH / 2, halfW = (rw + rh) * HW / 2 + 1.5, s = 1, x, y, dx, dy, k;
+    for (y = 0; y < h; y += 2) for (x = 0; x < w; x += 2) {
+      if (d[(y * w + x) * 4 + 3] < 140) continue;
+      dx = (x - px0) / SS - cx; dy = (y - py0) / SS - cy;
+      if (Math.abs(dx) * s > halfW) s = halfW / Math.abs(dx);
+      k = dy - dx / 2; if (k * s > rh * HH + 1.5) s = (rh * HH + 1.5) / k;
+      k = dy + dx / 2; if (k * s > rw * HH + 1.5) s = (rw * HH + 1.5) / k;
+    }
+    return s > .985 ? 1 : Math.max(.68, s);
   }
   function getSprite(kind, k, lv, rw, rh, pal, face) {
     if (kind !== 'b') { pal = ''; face = 0; }   // công trình đang xây / cố định: không đổi màu, không xoay

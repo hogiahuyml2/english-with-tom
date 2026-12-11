@@ -439,7 +439,7 @@
       // dựng sprite dần dần (tối đa ~12 ms mỗi khung hình) để lần mở đầu không bị khựng
       var fc = lvShow === 0 ? 0 : E.faceOf(b.f, b.x, b.y, it.w, it.h), pc = lvShow === 0 ? '' : (b.c || '');
       if (!A.has(kind, kk, ll, rw, rh, pc, fc) && performance.now() - t0 > (E.mobile ? 6 : 12)) { late = true; sp = A.placeholder(); } else sp = A.getSprite(kind, kk, ll, rw, rh, pc, fc);
-      out.push({ b: b, it: it, sp: sp, rw: rw, rh: rh, sx: (r.rx - r.ry) * HW, sy: (r.rx + r.ry) * HH, d: (r.rx + r.rw) + (r.ry + r.rh), site: lvShow === 0 });
+      out.push({ b: b, it: it, sp: sp, rw: rw, rh: rh, rx: r.rx, ry: r.ry, sx: (r.rx - r.ry) * HW, sy: (r.rx + r.ry) * HH, d: (r.rx + r.rw) + (r.ry + r.rh), site: lvShow === 0 });
     }
     E.sb = out.sort(function (a, b) { return a.d - b.d; }); E.sbKey = late ? null : key; return E.sb;
   };
@@ -583,10 +583,42 @@
   };
   // vẽ công trình + thực thể
   // tập vật thể TĨNH (nhà, công trình cố định, cảnh quan) đã xếp sẵn theo chiều sâu — chỉ dựng lại khi dữ liệu / góc xoay đổi, không xếp lại mỗi khung hình
+  /* Vật nào đứng trước vật nào được xét theo KHỐI Ô ĐẤT chứ không theo một con số: chia màn hình thành các dải dọc, trong mỗi dải xếp các khối
+     từ xa đến gần rồi ghép lại (sắp xếp tô-pô). Nhờ vậy công trình dài/to không bao giờ vẽ đè lên vật đứng phía trước nó. */
   P.staticItems = function (list, F, sc) {
-    var E = this, c = E.stCache; if (c && c.a === list && c.b === F && c.c === sc) return c.items;
-    var items = [], i; for (i = 0; i < list.length; i++) items.push({ d: list[i].d, k: 0, e: list[i] }); for (i = 0; i < F.length; i++) items.push({ d: F[i].d, k: 2, e: F[i] }); for (i = 0; i < sc.length; i++) items.push({ d: sc[i].d, k: 3, e: sc[i] });
-    items.sort(function (a, b) { return a.d - b.d; }); E.stCache = { a: list, b: F, c: sc, items: items }; return items;
+    var E = this, c = E.stCache; if (c && c.a === list && c.b === F && c.c === sc && c.v === E.version) return c.items;
+    var all = [], i, e, q;
+    var add = function (k, e2, rx, ry, rw, rh) { all.push({ d: e2.d, k: k, e: e2, rx: rx, ry: ry, rw: rw, rh: rh, lo: rx - ry - rh, hi: rx + rw - ry, n: 0, deg: 0, next: [] }); };
+    for (i = 0; i < list.length; i++) { e = list[i]; add(0, e, e.rx, e.ry, e.rw, e.rh); }
+    for (i = 0; i < F.length; i++) { e = F[i]; add(2, e, e.rx, e.ry, e.rw, e.rh); }
+    for (i = 0; i < sc.length; i++) {
+      e = sc[i]; if (e.t !== 'lamp') { if (C.FOCC[e.ti] >= 0) continue; if (e.land && (E.occ[e.ti] || E.roadsX[e.ti])) continue; }
+      var half = e.t === 'lamp' ? .1 : .45, px = (e.sx / HW + e.sy / HH) / 2, py = (e.sy / HH - e.sx / HW) / 2;
+      add(3, e, px - half, py - half, half * 2, half * 2);
+    }
+    var strips = new Map();
+    for (i = 0; i < all.length; i++) {
+      q = all[i]; var u = Math.floor(q.lo), any = false;
+      for (; u + .5 < q.hi; u++) { if (u + .5 <= q.lo) continue; var m = u + .5, ent = Math.max(2 * q.rx - m, 2 * q.ry + m); if (!strips.has(u)) strips.set(u, []); strips.get(u).push({ s: ent, o: q }); any = true; }
+      if (!any) { u = Math.floor((q.lo + q.hi) / 2); if (!strips.has(u)) strips.set(u, []); strips.get(u).push({ s: q.rx + q.ry, o: q }); }
+    }
+    strips.forEach(function (l) { l.sort(function (a, b) { return a.s - b.s || a.o.d - b.o.d; }); for (var j = 1; j < l.length; j++) { l[j - 1].o.next.push(l[j].o); l[j].o.deg++; } });
+    // Kahn với hàng đợi ưu tiên theo độ sâu d
+    var heap = [], push = function (o) { var j = heap.length; heap.push(o); while (j > 0) { var p = (j - 1) >> 1; if (heap[p].d <= o.d) break; heap[j] = heap[p]; j = p; } heap[j] = o; };
+    var pop = function () { var top = heap[0], last = heap.pop(), j = 0, n = heap.length; if (n) { while (true) { var l = j * 2 + 1; if (l >= n) break; if (l + 1 < n && heap[l + 1].d < heap[l].d) l++; if (heap[l].d >= last.d) break; heap[j] = heap[l]; j = l; } heap[j] = last; } return top; };
+    for (i = 0; i < all.length; i++) if (!all[i].deg) push(all[i]);
+    var items = [];
+    while (heap.length) { q = pop(); q.n = items.length; items.push(q); for (i = 0; i < q.next.length; i++) if (!--q.next[i].deg) push(q.next[i]); }
+    if (items.length < all.length) all.filter(function (o) { return o.deg > 0; }).sort(function (a, b) { return a.d - b.d; }).forEach(function (o) { o.n = items.length; items.push(o); });   // phòng xa
+    E.stCache = { a: list, b: F, c: sc, v: E.version, items: items, strips: strips }; return items;
+  };
+  // vị trí chèn một vật di động / bóng công trình đang đặt: sau mọi thứ phía sau, trước mọi thứ phía trước
+  P.slotOf = function (rx, ry, rw, rh) {
+    var st = this.stCache.strips, lo = rx - ry - rh, hi = rx + rw - ry, front = 1e9, back = -1, u, j;
+    var scan = function (u2, m) { var l = st.get(u2); if (!l) return; var ent = Math.max(2 * rx - m, 2 * ry + m); for (j = 0; j < l.length; j++) { if (l[j].s > ent) { if (l[j].o.n < front) front = l[j].o.n; } else if (l[j].o.n > back) back = l[j].o.n; } };
+    for (u = Math.floor(lo); u + .5 < hi; u++) if (u + .5 > lo) scan(u, u + .5);
+    if (front === 1e9 && back < 0) { u = Math.floor(rx - ry); scan(u, u + .5); }
+    return front < 1e9 ? front - .5 : back >= 0 ? back + .5 : 1e9;
   };
   // cảnh quan nhỏ bị bỏ khi thu nhỏ bản đồ (không nhìn thấy gì mà vẫn tốn công vẽ)
   var TINY = { lamp: 1, buoy: 1, umbrella: 1, lounger: 1, rock: 1, shell: 1, starfish: 1, crab: 1, towel: 1, seagrass: 1, driftwood: 1, beachball: 1, bush: 1, flowerpatch: 1, haybale: 1, crate: 1, cone: 1, redlantern: 1, stonelantern: 1, balloon: 1, coral: 1, cactus: 1 };
@@ -602,14 +634,22 @@
     if (E.fx.cars !== false && z >= .16) for (i = 0; i < en.cars.length; i++) { var c = en.cars[i]; dyn.push({ d: E.depthOf(c.x, c.y), k: 1, e: c, car: true }); }
     if (z >= .3) for (i = 0; i < en.people.length; i++) { var pp = en.people[i]; dyn.push({ d: E.depthOf(pp.x, pp.y), k: 1, e: pp, car: false }); }
     if (E.fx.boats !== false) E.boats().forEach(function (b) { dyn.push({ d: E.depthOf(b.x, b.y), k: 4, e: b }); });
-    if (E.mode === 'place' && E.ghost) { var it = C.BY[E.ghost.k], r = rotRect(E.rot, E.ghost.x, E.ghost.y, it.w, it.h); dyn.push({ d: (r.rx + r.rw) + (r.ry + r.rh) + .001, k: 5, e: { g: E.ghost, it: it, r: r } }); }
-    if (dyn.length) {   // trộn hai danh sách đã xếp theo chiều sâu
-      dyn.sort(function (a, b) { return a.d - b.d; }); var m = [], a = 0, b2 = 0; while (a < items.length || b2 < dyn.length) m.push(b2 >= dyn.length || (a < items.length && items[a].d <= dyn[b2].d) ? items[a++] : dyn[b2++]); items = m;
+    var ghost = null;
+    if (E.mode === 'place' && E.ghost) { var it = C.BY[E.ghost.k], r = rotRect(E.rot, E.ghost.x, E.ghost.y, it.w, it.h); ghost = { k: 5, e: { g: E.ghost, it: it, r: r } }; dyn.push(ghost); }
+    if (dyn.length) {   // chèn vật di động vào đúng chỗ giữa các khối đã xếp
+      for (i = 0; i < dyn.length; i++) { var dv = dyn[i]; if (dv.k === 5) dv.n = E.slotOf(dv.e.r.rx, dv.e.r.ry, dv.e.r.rw, dv.e.r.rh); else { var rp = rotPt(E.rot, dv.e.x, dv.e.y); dv.n = E.slotOf(rp[0] - .05, rp[1] - .05, .1, .1); } }
+      dyn.sort(function (a, b) { return a.n - b.n || a.d - b.d; }); var m = [], a = 0, b2 = 0; while (a < items.length || b2 < dyn.length) m.push(b2 >= dyn.length || (a < items.length && items[a].n <= dyn[b2].n) ? items[a++] : dyn[b2++]); items = m;
     }
+    // đang đặt công trình: nhà cao đứng chắn phía trước ô đang chọn được làm mờ để luôn nhìn rõ chỗ đặt
+    var gbox = null; if (ghost) { var gr = ghost.e.r, gx = (gr.rx - gr.ry) * HW, gy = (gr.rx + gr.ry) * HH; gbox = [gx - gr.rh * HW, gy - 60, gx + gr.rw * HW, gy + (gr.rw + gr.rh) * HH]; }
     var gl = []; E.glowList = gl;
     for (i = 0; i < items.length; i++) {
       var o = items[i];
-      if (o.k === 0 || o.k === 2 || o.k === 3) E.drawSprite(ctx, o.e, now, t, o.k === 0, gl);
+      if (o.k === 0 || o.k === 2 || o.k === 3) {
+        var see = gbox && o.k !== 3 && o.n > ghost.n && o.e.sx - o.e.sp.ox < gbox[2] && o.e.sx - o.e.sp.ox + o.e.sp.w > gbox[0] && o.e.sy - o.e.sp.oy < gbox[3] && o.e.sy - o.e.sp.oy + o.e.sp.h > gbox[1];
+        if (see) ctx.globalAlpha = .3;
+        E.drawSprite(ctx, o.e, now, t, o.k === 0, gl, night); if (see) ctx.globalAlpha = 1;
+      }
       else if (o.k === 1) E.drawWalker(ctx, o.e, o.car, night);
       else if (o.k === 4) E.drawBoat(ctx, o.e);
       else E.drawGhost(ctx, o.e);
@@ -623,7 +663,7 @@
   P.depthOf = function (x, y) { var q = rotPt(this.rot, x, y); return q[0] + q[1]; };
   P.fixedList = function () {
     var E = this, key = 'f' + E.rot; if (E.fixedCache && E.fixedCache.key === key) return E.fixedCache.l;
-    var l = C.FIXED.map(function (f) { var r = rotRect(E.rot, f.x, f.y, f.w, f.h), rw = Math.round(r.rw), rh = Math.round(r.rh); return { f: f, sp: A.getSprite('f', f.k, 1, rw, rh), sx: (r.rx - r.ry) * HW, sy: (r.rx + r.ry) * HH, d: (r.rx + r.rw) + (r.ry + r.rh) }; });
+    var l = C.FIXED.map(function (f) { var r = rotRect(E.rot, f.x, f.y, f.w, f.h), rw = Math.round(r.rw), rh = Math.round(r.rh); return { f: f, rw: rw, rh: rh, rx: r.rx, ry: r.ry, sp: A.getSprite('f', f.k, 1, rw, rh), sx: (r.rx - r.ry) * HW, sy: (r.rx + r.ry) * HH, d: (r.rx + r.rw) + (r.ry + r.rh) }; });
     E.fixedCache = { key: key, l: l }; return l;
   };
   P.sceneryList = function () {
@@ -700,11 +740,12 @@
       c.globalCompositeOperation = 'source-in'; var g = c.createLinearGradient(0, 0, 0, cv.height * .38); g.addColorStop(0, 'rgba(255,255,255,.88)'); g.addColorStop(.7, 'rgba(255,255,255,.4)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height); sp.snow = cv; } catch (er) { sp.snow = null; }
     return sp.snow;
   };
-  P.drawSprite = function (ctx, e, now, t, isB, gl) {
+  P.drawSprite = function (ctx, e, now, t, isB, gl, night) {
     var E = this, sp = e.sp, x, y;
     if (e.t) { E.drawProp(ctx, e, t, gl); return; }
     x = e.sx - sp.ox; y = e.sy - sp.oy;
     ctx.drawImage(E.lodImg(sp), x, y, sp.w, sp.h);
+    if (night > .02 && gl && E.quality >= 1) gl.push([x, y, { mask: E.lodImg(sp), w: sp.w, h: sp.h }]);
     if (isB && !e.site && E.fx.magic && E.quality >= 1 && (E.snowOn === undefined || E.snowOn)) { if (E._ss !== E.season()) { E._ss = E.season(); } if (E._ss === 'winter') { var sn = E.snowImg(sp); if (sn) ctx.drawImage(sn, x, y, sp.w, sp.h); } }
     var b = isB ? e.b : null, m = sp.meta; if (b && b.i === E.sel) E.selTop = { x: e.sx, y: e.sy - sp.oy, t: E.t };
     if (isB && e.site) { E.drawSiteExtras(ctx, e, sp, now); }
@@ -932,7 +973,20 @@
       var z = E.cam.z; ctx.save(); ctx.globalCompositeOperation = 'multiply'; var k = night, fr = 255 - Math.round(84 * k), fg = 255 - Math.round(70 * k), fb = 255 - Math.round(26 * k); ctx.fillStyle = 'rgb(' + fr + ',' + fg + ',' + fb + ')'; ctx.fillRect(0, 0, cw, ch); ctx.restore();
       ctx.save(); ctx.setTransform(E.dpr * z, 0, 0, E.dpr * z, E.dpr * (cw / 2 - E.cam.x * z), E.dpr * (ch / 2 - E.cam.y * z)); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, night * 1.6);
       var gmax = E.quality >= 2 ? 1e9 : E.quality === 1 ? 140 : 0, gcount = 0;
-      if (gmax) E.glowList.forEach(function (q) { if (++gcount > gmax) return; if (q[2] && q[2].glow) { ctx.drawImage(q[2].glow, q[0], q[1], q[2].w, q[2].h); if (q[2].hpx > 110) ctx.drawImage(q[2].glow, q[0], q[1], q[2].w, q[2].h); } else { var g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], q[2]); g.addColorStop(0, 'rgba(255,225,140,.9)'); g.addColorStop(1, 'rgba(255,225,140,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, TAU); ctx.fill(); } });
+      if (gmax) {
+        // vẽ đèn lên một lớp riêng (nửa độ phân giải) theo đúng thứ tự xa → gần, nhà nào đứng trước sẽ xoá phần đèn bị nó che
+        var lc = E.lightCv || (E.lightCv = document.createElement('canvas')), lw = Math.max(1, ctx.canvas.width >> 1), lh = Math.max(1, ctx.canvas.height >> 1);
+        if (lc.width !== lw || lc.height !== lh) { lc.width = lw; lc.height = lh; }
+        var g2 = lc.getContext('2d'), k2 = E.dpr / 2; g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, lw, lh); g2.setTransform(k2 * z, 0, 0, k2 * z, k2 * (cw / 2 - E.cam.x * z), k2 * (ch / 2 - E.cam.y * z));
+        E.glowList.forEach(function (q) {
+          var v = q[2];
+          if (v && v.mask) { g2.globalCompositeOperation = 'destination-out'; g2.drawImage(v.mask, q[0], q[1], v.w, v.h); return; }
+          if (++gcount > gmax) return; g2.globalCompositeOperation = 'lighter';
+          if (v && v.glow) { g2.drawImage(v.glow, q[0], q[1], v.w, v.h); if (v.hpx > 110) g2.drawImage(v.glow, q[0], q[1], v.w, v.h); }
+          else { var g = g2.createRadialGradient(q[0], q[1], 0, q[0], q[1], v); g.addColorStop(0, 'rgba(255,225,140,.9)'); g.addColorStop(1, 'rgba(255,225,140,0)'); g2.fillStyle = g; g2.beginPath(); g2.arc(q[0], q[1], v, 0, TAU); g2.fill(); }
+        });
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(lc, 0, 0, ctx.canvas.width, ctx.canvas.height);
+      }
       ctx.restore();
       E.drawLasers(ctx, night);
     } else { var h = E.hour(); if (h >= 17 && h < 18.5) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; var gv = (h - 17) / 1.5; ctx.fillStyle = 'rgb(255,' + (255 - Math.round(40 * gv)) + ',' + (255 - Math.round(90 * gv)) + ')'; ctx.fillRect(0, 0, cw, ch); ctx.restore(); } }
