@@ -1136,6 +1136,7 @@ document.getElementById('submitBtn').addEventListener('click', async function(){
 
   var res = data.result;
   G_submissionId = data.id || null;
+  showRevise(G_submissionId);
   try { var wr = (function (cr) { var a = 0, b = 0; (cr || []).forEach(function (c) { a += +c.score || 0; b += +c.max || 0; }); return b > 0 ? a / b : null; })(res.criteria); if (wr != null && window.ewtReward) window.ewtReward(wr, { sub: 'Bài viết đã được chấm' }); } catch (e) {}
 
   document.getElementById('overall').textContent = res.overall_score;
@@ -1186,6 +1187,13 @@ document.getElementById('submitBtn').addEventListener('click', async function(){
     document.getElementById('suggestedSection').style.display = 'block';
   }
 });
+
+/* nút mở trang viết lại cho bài vừa chấm */
+function showRevise(id) {
+  var box = document.getElementById('result'), a = document.getElementById('reviseBtn');
+  if (!a) { a = document.createElement('a'); a.id = 'reviseBtn'; a.className = 'btn btn-primary btn-block'; a.style.cssText = 'margin-top:14px;text-align:center'; a.textContent = '✍️ Viết lại bản 2 theo góp ý'; box.appendChild(a); }
+  a.style.display = id ? 'block' : 'none'; a.href = 'revise.html?sub=' + id;
+}
 
 function renderErrorList(errors) {
   var sec = document.getElementById('errorListSection');
@@ -1347,7 +1355,7 @@ function renderHistory() {
           '<span style="font-size:12px;color:var(--text-faint);">▶</span>' +
         '</div>' +
       '</div>' +
-      '<div class="hist-body">' + critHtml + summaryHtml + '</div>' +
+      '<div class="hist-body">' + critHtml + summaryHtml + (s.status === 'graded' ? '<a class="btn btn-sm" href="revise.html?sub=' + s.id + '" onclick="event.stopPropagation()">✍️ Viết lại / so sánh</a>' : '') + '</div>' +
     '</div>';
   });
 

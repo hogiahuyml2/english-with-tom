@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Viết lại bài — English With Tom</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6F58EE">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English With Tom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=33">
+<style>
+.rv { max-width: 1100px; margin: 0 auto; padding: 14px 16px calc(90px + env(safe-area-inset-bottom, 0px)); }
+.rv h1 { font-size: 24px; margin: 4px 0 4px; } .rv-sub { color: var(--text-muted); font-size: 14px; margin: 0 0 14px; line-height: 1.6; }
+.rv-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 14px; min-width: 0; }
+.rv-card h3 { margin: 0 0 8px; font-size: 15.5px; } .rv-card ul { padding-left: 20px; margin: 8px 0; }
+.rv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 820px) { .rv-two { grid-template-columns: 1fr; gap: 0; } }
+.rv-essay { white-space: pre-wrap; line-height: 1.85; font-size: 15px; overflow-wrap: anywhere; }
+.rv-essay mark.bad { background: #fee2e2; color: #991b1b; border-radius: 4px; padding: 0 2px; }
+.rv-prompt { font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; } .rv-prompt img, .rv-card > img { max-width: 100%; height: auto; border-radius: 10px; }
+.rv-err { border-top: 1px solid var(--border); padding: 8px 0; font-size: 14px; line-height: 1.6; } .rv-err:first-of-type { border-top: 0; }
+.rv-err del { color: #dc2626; } .rv-err b { color: #15803d; } .rv-err small { display: block; color: var(--text-muted); }
+.rv-tag { display: inline-block; border-radius: 99px; padding: 1px 9px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+.rv-tag.ok { background: #dcfce7; color: #166534; } .rv-tag.no { background: #fee2e2; color: #991b1b; }
+.rv-score { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.rv-pill { border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 14px; text-align: center; min-width: 92px; } .rv-pill b { display: block; font-size: 24px; } .rv-pill small { color: var(--text-muted); font-size: 12px; }
+.rv-up { color: #15803d; } .rv-down { color: #dc2626; }
+.rv-crit { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+.rv-ta { width: 100%; box-sizing: border-box; min-height: 300px; border: 2px solid var(--border); border-radius: 12px; padding: 12px 14px; font: 16px/1.75 inherit; font-family: inherit; background: var(--surface); color: var(--text); resize: vertical; }
+.rv-ta:focus { outline: none; border-color: var(--primary); }
+.rv-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; } .rv-tabs button { border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: 99px; padding: 7px 15px; font: 600 13.5px inherit; font-family: inherit; cursor: pointer; min-height: 40px; }
+.rv-tabs button.on { background: var(--gradient); color: #fff; border-color: transparent; }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="writing" data-guard="auth">
+<div id="site-header"></div>
+<main class="rv" id="root"><p class="rv-sub">⏳ Đang tải…</p></main>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/editor.js"></script>
+<script src="js/main.js?v=60"></script>
+<script src="js/draft.js?v=1"></script>
+<script>
+(function () {
+'use strict';
+var SUB = Number(new URLSearchParams(location.search).get('sub')) || 0, D = null, VIEW = 0, draft = null, TEXT = '';
+var root = document.getElementById('root');
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(url, body) {
+  return fetch(url, body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin' })
+    .then(function (r) { if (r.status === 401) { location.href = 'login.html?next=' + encodeURIComponent('revise.html?sub=' + SUB); } return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Có lỗi, thử lại nhé.'); return d; }); });
+}
+function words(t) { return String(t || '').trim().split(/\s+/).filter(Boolean).length; }
+function marked(essay, errors) {
+  var h = esc(essay);
+  errors.forEach(function (e) { if (e.severity === 'improvement') return; var w = esc(e.error); if (w.length >= 3 && h.indexOf(w) >= 0) h = h.replace(w, '<mark class="bad">' + w + '</mark>'); });
+  return h;
+}
+function scoreOf(fb) { return fb && fb.overall_score != null ? Number(fb.overall_score) : null; }
+function pill(label, val, extra) { return '<div class="rv-pill"><small>' + esc(label) + '</small><b>' + val + '</b>' + (extra || '') + '</div>'; }
+function scores() {
+  var b = D.base, h = '', bs = b.by === 'teacher' ? b.score : scoreOf(b.feedback);
+  if (bs != null) h += pill(b.by === 'teacher' ? 'Thầy/cô chấm' : 'Bản 1', esc(bs) + (b.max ? '<span style="font-size:13px">/' + esc(b.max) + '</span>' : ''));
+  var prev = b.by === 'teacher' ? null : bs;
+  D.revisions.forEach(function (r, i) {
+    var s = scoreOf(r.feedback), d = prev != null && s != null ? s - prev : null;
+    h += pill('Bản ' + (i + 2), s != null ? esc(s) : '—', d == null ? (b.by === 'teacher' ? '<small>AI tham khảo</small>' : '') : '<small class="' + (d > 0 ? 'rv-up' : d < 0 ? 'rv-down' : '') + '">' + (d > 0 ? '▲ +' + d : d < 0 ? '▼ ' + d : '= giữ nguyên') + '</small>');
+    if (b.by !== 'teacher') prev = s;
+  });
+  var scale = (D.revisions[0] && D.revisions[0].feedback.scale_label) || b.feedback.scale_label;
+  return h ? '<div class="rv-score">' + h + '</div>' + (scale ? '<p class="rv-sub">' + esc(scale) + (b.by === 'teacher' ? ' · Điểm bản viết lại do AI chấm để tham khảo, không thay điểm của thầy/cô.' : '') + '</p>' : '') : '';
+}
+function feedbackHtml(fb) {
+  var h = '';
+  if (fb.teacher_comment) h += '<p><b>💬 Nhận xét của thầy/cô:</b> ' + esc(fb.teacher_comment) + '</p>';
+  (fb.criteria || []).forEach(function (c) { h += '<div class="rv-crit"><span>' + esc(c.name) + '</span><b>' + esc(c.score) + '/' + esc(c.max) + '</b></div>'; });
+  if (fb.summary) h += '<p>📝 ' + esc(fb.summary) + '</p>';
+  if ((fb.suggestions || []).length) h += '<ul>' + fb.suggestions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+  return h || '<p class="rv-sub">Chưa có nhận xét được chia sẻ.</p>';
+}
+function checklist() {
+  var errs = D.base.feedback.error_list || []; if (!errs.length) return '';
+  return '<div class="rv-card"><h3>🔧 Cần sửa (' + errs.length + ')</h3>' + errs.map(function (e) {
+    return '<div class="rv-err"><del>' + esc(e.error) + '</del> → <b>' + esc(e.correction) + '</b>' + (e.explanation ? '<small>' + esc(e.explanation) + '</small>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+function compare() {
+  var r = D.revisions[VIEW]; if (!r) return '';
+  var tabs = D.revisions.length > 1 ? '<div class="rv-tabs">' + D.revisions.map(function (_, i) { return '<button data-v="' + i + '" class="' + (i === VIEW ? 'on' : '') + '">Bản ' + (i + 2) + '</button>'; }).join('') + '</div>' : '';
+  var fx = r.fixed, done = fx.filter(function (f) { return !f.still; }).length;
+  var fixed = fx.length ? '<div class="rv-card"><h3>🎯 Đã sửa ' + done + '/' + fx.length + ' lỗi</h3>' + fx.map(function (f) {
+    return '<div class="rv-err"><span class="rv-tag ' + (f.still ? 'no">Còn nguyên' : 'ok">Đã hết') + '</span><del>' + esc(f.error) + '</del> → <b>' + esc(f.correction) + '</b></div>';
+  }).join('') + '<p class="rv-sub" style="margin:8px 0 0">"Đã hết" nghĩa là cụm sai không còn trong bài. Xem nhận xét mới bên dưới để chắc rằng cách viết mới đã đúng.</p></div>' : '';
+  return tabs + '<div class="rv-two"><div class="rv-card"><h3>Bản 1 (đã chấm) · ' + words(D.base.essay) + ' từ</h3><div class="rv-essay">' + (D.base.essay ? marked(D.base.essay, D.base.feedback.error_list || []) : '<i>Bài nộp bằng ảnh — không có bản chữ.</i>') + '</div></div>' +
+    '<div class="rv-card"><h3>Bản ' + (VIEW + 2) + ' · ' + words(r.essay) + ' từ</h3><div class="rv-essay">' + marked(r.essay, r.feedback.error_list || []) + '</div></div></div>' + fixed +
+    '<div class="rv-card"><h3>Nhận xét bản ' + (VIEW + 2) + '</h3>' + feedbackHtml(r.feedback) +
+    ((r.feedback.error_list || []).length ? '<h3 style="margin-top:12px">Lỗi còn lại trong bản này</h3>' + r.feedback.error_list.map(function (e) { return '<div class="rv-err"><del>' + esc(e.error) + '</del> → <b>' + esc(e.correction) + '</b>' + (e.explanation ? '<small>' + esc(e.explanation) + '</small>' : '') + '</div>'; }).join('') : '') +
+    (D.own ? '<p style="margin:12px 0 0"><button class="btn btn-sm" data-share="' + r.id + '"' + (r.shared ? ' disabled' : '') + '>' + (r.shared ? '✅ Đã gửi thầy/cô' : '📨 Gửi thầy/cô xem bản này') + '</button></p>' : '') + '</div>';
+}
+function render() {
+  var e = D.exercise, n = D.revisions.length;
+  var last = n ? D.revisions[n - 1].essay : D.base.essay; if (!TEXT) TEXT = last;
+  var prompt = '<details class="rv-card" open><summary><b>📋 Đề bài: ' + esc(e.title) + '</b></summary><div class="rv-prompt">' + RichEditor.sanitize(e.content || '') + '</div>' + (e.image_url ? '<img src="' + esc(e.image_url) + '" alt="Hình của đề">' : '') + '</details>';
+  var form = '';
+  if (D.own && D.left > 0) {
+    form = '<div class="rv-two"><div><div class="rv-card"><h3>✍️ Viết bản ' + (n + 2) + '</h3><textarea class="rv-ta" id="ta" spellcheck="false" aria-label="Bản viết lại">' + esc(TEXT) + '</textarea>' +
+      '<p class="rv-sub" id="wc" style="margin:6px 0 10px"></p><button class="btn btn-primary btn-block" id="go">Nộp bản viết lại &amp; chấm</button><p class="rv-sub" style="margin:8px 0 0">Còn ' + D.left + ' lượt cho bài này. Bài đang gõ được tự lưu trên máy bạn.</p></div></div>' +
+      '<div>' + (n ? '' : checklist() + '<div class="rv-card"><h3>Nhận xét bản 1</h3>' + feedbackHtml(D.base.feedback) + '</div>') + '</div></div>';
+  } else if (D.own) form = '<p class="rv-card">Bạn đã dùng hết lượt viết lại cho bài này (hoặc cho hôm nay).</p>';
+  root.innerHTML = '<p style="margin:0"><a href="javascript:history.back()">‹ Quay lại</a></p><h1>✍️ Viết lại sau khi được chấm</h1><p class="rv-sub">Sửa bài theo góp ý, nộp lại và xem mình tiến bộ ở đâu.</p>' +
+    scores() + prompt + (n ? compare() : '') + form;
+  var ta = document.getElementById('ta');
+  if (ta) { var wc = function () { TEXT = ta.value; document.getElementById('wc').textContent = words(ta.value) + ' từ'; }; ta.addEventListener('input', wc); wc(); }
+}
+root.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button'); if (!t) return;
+  if (t.hasAttribute('data-v')) { VIEW = +t.getAttribute('data-v'); render(); return; }
+  if (t.hasAttribute('data-share')) { t.disabled = true; api('/api/revise/' + SUB + '/share', { rev: +t.getAttribute('data-share') }).then(load).catch(function (er) { t.disabled = false; window.ewtAlert(er.message); }); return; }
+  if (t.id === 'go') {
+    t.disabled = true; t.textContent = '⏳ Đang chấm, chờ một chút…';
+    api('/api/revise/' + SUB, { essay: TEXT }).then(function () { if (draft) draft.clear(); draft = null; TEXT = ''; return load(true); })
+      .then(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); })
+      .catch(function (er) { t.disabled = false; t.textContent = 'Nộp bản viết lại & chấm'; window.ewtAlert(er.message); });
+  }
+});
+function startDraft() {
+  if (!D.own || !D.left || !window.EWTDraft) return;
+  draft = EWTDraft('revise_' + SUB + '_' + D.revisions.length, function () {
+    var base = D.revisions.length ? D.revisions[D.revisions.length - 1].essay : D.base.essay; return TEXT && TEXT !== base ? { t: TEXT } : null;
+  }, function (d) { TEXT = d.t; var ta = document.getElementById('ta'); if (ta) { ta.value = d.t; ta.dispatchEvent(new Event('input')); } });
+}
+function load(latest) {
+  return api('/api/revise/' + SUB).then(function (d) { D = d; if (latest === true || VIEW >= d.revisions.length) VIEW = Math.max(0, d.revisions.length - 1); render(); if (!draft) startDraft(); });
+}
+VIEW = 99;
+load().catch(function (er) { root.innerHTML = '<p class="rv-card">' + esc(er.message) + ' <a href="dashboard.html">Về trang chính</a></p>'; });
+})();
+</script>
+</body>
+</html>

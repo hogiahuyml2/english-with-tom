@@ -593,6 +593,7 @@
         var detailBtn = sid
           ? '<button onclick="openResultDetail('+sid+')" style="background:linear-gradient(135deg,#6F58EE,#a855f7);color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">📋 Xem kết quả</button>'
           : '';
+        if (sid && a.skill === 'Writing' && a.task_type !== 'essay' && String(a.exercise_content || '').indexOf('"_aptis') < 0) detailBtn = '<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">' + detailBtn + '<a class="btn btn-sm" href="revise.html?sub=' + sid + '" style="white-space:nowrap;">✍️ Viết lại</a></span>';
         html += '<div class="task" style="flex-direction:column;align-items:stretch;gap:6px;">'+
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">'+
           '<div class="task-left" style="margin:0;flex:1;min-width:0;">'+

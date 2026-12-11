@@ -289,7 +289,7 @@ const rlUpload   = security.limiter({ name: 'upload', max: 80,  windowMs: mins(6
 const rlWrite    = security.limiter({ name: 'write',  max: 400, windowMs: mins(1),  by: 'user' }); // mọi thao tác ghi của 1 tài khoản
 const onlyPost = (mw) => (req, res, next) => (req.method === 'POST' ? mw(req, res, next) : next());
 app.use('/api', (req, res, next) => (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) ? rlWrite(req, res, next) : next()));
-app.use(['/api/grade-writing', '/api/grade-aptis-writing', '/api/writing-hints', '/api/writing-vocab'], onlyPost(rlAiStudent));
+app.use(['/api/grade-writing', '/api/grade-aptis-writing', '/api/writing-hints', '/api/writing-vocab', '/api/revise'], onlyPost(rlAiStudent));
 app.use(['/api/teacher/ai-grade', '/api/teacher/model-answer', '/api/lesson-vocab/ai-cards', '/api/lesson-vocab/ai-questions', '/api/lesson-vocab/extract'], onlyPost(rlAiTeacher));
 app.use([/^\/api\/essay\/teacher\/sub\/\d+\/ai$/, '/api/essay/teacher/ocr'], onlyPost(rlAiTeacher));
 app.use(['/api/upload', '/api/upload-recording'], onlyPost(rlUpload));
@@ -2405,6 +2405,7 @@ app.put('/api/me/class', requireAuth, (req, res) => {
 });
 require('./avatar')(app, { db, requireAuth, now });
 require('./notebook')(app, { db, requireAuth, now });
+require('./revise')(app, { db, requireAuth, now, notifyUser, ai: require('./ai') });   // viết lại bài Writing sau khi được chấm
 require('./achievements')(app, { db, requireAuth, now });
 require('./reading')(app, { db, requireAuth, now });
 require('./today')(app, { db, requireAuth, now });
