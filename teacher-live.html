@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Live Quiz (giáo viên) — English With Tom</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6F58EE">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English With Tom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=33">
+<style>
+.tl { max-width: 900px; margin: 0 auto; padding: 14px 16px calc(100px + env(safe-area-inset-bottom, 0px)); }
+.tl.host { max-width: 1100px; }
+.tl h1 { font-size: 26px; margin: 4px 0 6px; } .tl-note { color: var(--text-muted); font-size: 14px; line-height: 1.65; margin: 0 0 12px; }
+.tl-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px; min-width: 0; }
+.tl-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tl input[type=text], .tl input[type=number], .tl select, .tl textarea { border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; font: 400 15px inherit; font-family: inherit; background: var(--surface); color: var(--text); min-height: 40px; box-sizing: border-box; max-width: 100%; }
+.tl label { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 3px; }
+.tl-q { border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+.tl-q input[type=text] { width: 100%; } .tl-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.tl-opts label { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--text); } .tl-opts input[type=text] { flex: 1; min-width: 0; }
+.tl-tag { display: inline-block; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 1px 9px; margin-right: 6px; }
+.tl details { margin-top: 8px; } .tl table { border-collapse: collapse; width: 100%; font-size: 14px; } .tl td, .tl th { padding: 5px 8px; border-top: 1px solid var(--border); text-align: left; }
+.tl-src { background: var(--primary-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+/* màn hình chiếu */
+.hp { text-align: center; } .hp-pin { font-size: clamp(56px, 12vw, 110px); font-weight: 900; letter-spacing: .12em; line-height: 1.1; margin: 4px 0; color: var(--primary); }
+.hp-url { font-size: clamp(16px, 2.6vw, 24px); font-weight: 700; } .hp-q { font-size: clamp(24px, 4.2vw, 44px); font-weight: 800; line-height: 1.35; margin: 10px 0 18px; word-break: break-word; }
+.hp-time { font-size: clamp(34px, 6vw, 60px); font-weight: 900; color: var(--primary); }
+.hp-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hp-opt { position: relative; border-radius: 16px; padding: 18px 16px; color: #fff; font-size: clamp(18px, 3vw, 32px); font-weight: 700; display: flex; align-items: center; gap: 12px; text-align: left; min-height: 84px; overflow: hidden; word-break: break-word; }
+.hp-opt .n { margin-left: auto; font-size: 1.3em; font-weight: 900; } .hp-opt.dim { opacity: .3; } .hp-opt.right { outline: 6px solid #16a34a; outline-offset: 3px; }
+.hp-opt i { position: absolute; left: 0; bottom: 0; height: 7px; background: rgba(255,255,255,.7); }
+.c0 { background: #e21b3c; } .c1 { background: #1368ce; } .c2 { background: #d89e00; } .c3 { background: #26890c; }
+.hp-names { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; } .hp-names span { background: var(--primary-soft); color: var(--primary); border-radius: 99px; padding: 6px 15px; font-size: clamp(14px, 2vw, 20px); font-weight: 700; }
+.hp-board { max-width: 640px; margin: 14px auto 0; text-align: left; } .hp-board div { display: flex; gap: 12px; padding: 10px 6px; border-top: 1px solid var(--border); font-size: clamp(16px, 2.4vw, 24px); } .hp-board em { font-style: normal; width: 36px; font-weight: 900; color: var(--text-muted); } .hp-board span { flex: 1; } .hp-board strong { font-variant-numeric: tabular-nums; }
+.hp-bar { height: 12px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 8px 0; } .hp-bar i { display: block; height: 100%; width: 100%; background: var(--gradient); transition: width .25s linear; }
+.hp-ctl { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; } .hp-ctl .btn { font-size: 18px; padding: 12px 26px; }
+.hp-exp { background: var(--primary-soft); border-radius: 12px; padding: 10px 14px; font-size: clamp(15px, 2vw, 20px); margin: 12px auto 0; max-width: 760px; }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="teacher-live" data-guard="auth">
+<div id="site-header"></div>
+<main class="tl" id="root">⏳ Đang tải…</main>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/main.js?v=62"></script>
+<script>
+(function () {
+'use strict';
+var root = document.getElementById('root'), D = null, F = null, H = null, PIN = '', timer = null, tickT = null, gotAt = 0, lastKey = '', busy = false;
+var SHAPES = ['▲', '◆', '●', '■'];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(url, body) {
+  return fetch(url, body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin' })
+    .then(function (r) { if (r.status === 401) location.href = 'login.html?next=teacher-live.html'; return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'Có lỗi, thử lại nhé.'); e.status = r.status; throw e; } return d; }); });
+}
+function fail(e) { return window.ewtAlert(e.message || String(e)); }
+
+/* ───────── danh sách ───────── */
+function list() {
+  stopHost(); F = null; root.className = 'tl';
+  root.innerHTML = '<h1>⚡ Live Quiz</h1><p class="tl-note">Thi đua trực tiếp kiểu Kahoot: thầy/cô mở phòng, chiếu mã PIN lên màn hình, cả lớp vào bằng điện thoại ở trang <b>Live Quiz</b> (<code>/live.html</code>). Mỗi câu có giờ đếm ngược, trả lời đúng và nhanh được nhiều điểm hơn, bảng xếp hạng cập nhật sau từng câu.</p>' +
+    (D.active.length ? '<div class="tl-card"><b>Phòng đang mở</b>' + D.active.map(function (a) { return '<div class="tl-row" style="margin-top:8px"><span class="tl-tag">PIN ' + esc(a.pin) + '</span><span style="flex:1">' + esc(a.title) + ' · ' + a.players + ' học sinh</span><button class="btn btn-sm btn-primary" data-host="' + esc(a.pin) + '">Quay lại phòng</button></div>'; }).join('') + '</div>' : '') +
+    '<p><button class="btn btn-primary" data-new>+ Tạo bộ câu hỏi</button></p>' +
+    (D.quizzes.map(function (q) {
+      return '<div class="tl-card"><div class="tl-row"><b style="flex:1;min-width:180px">' + esc(q.title) + ' <small>(' + q.n + ' câu · ' + q.time + ' giây/câu)</small></b>' +
+        '<button class="btn btn-sm btn-primary" data-open="' + q.id + '">▶ Mở phòng</button><button class="btn btn-sm" data-edit="' + q.id + '">Sửa</button><button class="btn btn-sm" data-del="' + q.id + '">Xoá</button></div></div>';
+    }).join('') || '<p class="tl-note">Chưa có bộ câu hỏi nào. Bấm "Tạo bộ câu hỏi" — có thể lấy nhanh từ đề trắc nghiệm đã có, kho từ vựng hoặc nhờ AI soạn.</p>') +
+    (D.history.length ? '<h3 style="margin:18px 0 8px">Các ván gần đây</h3>' + D.history.map(function (g) {
+      return '<div class="tl-card"><div class="tl-row"><b style="flex:1;min-width:160px">' + esc(g.title) + '</b><small>' + esc(String(g.created_at).slice(0, 10)) + ' · ' + g.players + ' học sinh · TB đúng ' + g.avg_correct + '%</small><button class="btn btn-sm" data-hist="' + g.id + '">Xem kết quả</button></div><div id="h' + g.id + '"></div></div>';
+    }).join('') : '');
+}
+function reload() { return api('/api/live/quizzes').then(function (d) { D = d; }); }
+
+/* ───────── soạn bộ câu hỏi ───────── */
+function qHtml(q, i) {
+  return '<div class="tl-q" data-i="' + i + '"><div class="tl-row"><b>Câu ' + (i + 1) + '</b><span style="flex:1"></span><button class="btn btn-sm" data-qup="' + i + '">↑</button><button class="btn btn-sm" data-qdown="' + i + '">↓</button><button class="btn btn-sm" data-qdel="' + i + '">Xoá</button></div>' +
+    '<input type="text" data-f="q" maxlength="300" placeholder="Nội dung câu hỏi" value="' + esc(q.q) + '"><div class="tl-opts">' +
+    [0, 1, 2, 3].map(function (k) { return '<label><input type="radio" name="a' + i + '" data-f="ans" value="' + k + '"' + (q.ans === k ? ' checked' : '') + '><span class="tl-tag">' + 'ABCD'[k] + '</span><input type="text" data-f="o' + k + '" maxlength="120" placeholder="Phương án ' + 'ABCD'[k] + (k > 1 ? ' (có thể bỏ trống)' : '') + '" value="' + esc(q.opts[k] || '') + '"></label>'; }).join('') + '</div>' +
+    '<input type="text" data-f="exp" maxlength="300" style="width:100%;margin-top:6px" placeholder="Giải thích ngắn hiện sau câu (không bắt buộc)" value="' + esc(q.exp || '') + '"></div>';
+}
+function collect() {
+  if (!F) return;
+  F.title = document.getElementById('fTitle').value; F.time = Number(document.getElementById('fTime').value) || 20;
+  F.questions = [].map.call(root.querySelectorAll('.tl-q'), function (el) {
+    var g = function (f) { var n = el.querySelector('[data-f="' + f + '"]'); return n ? n.value : ''; }, opts = [0, 1, 2, 3].map(function (k) { return g('o' + k).trim(); });
+    var sel = el.querySelector('[data-f="ans"]:checked'), ans = sel ? Number(sel.value) : -1;
+    // phương án trống ở giữa: dồn lên, giữ đúng đáp án
+    var right = ans >= 0 ? opts[ans] : '', kept = opts.filter(Boolean);
+    return { q: g('q').trim(), opts: kept, ans: right ? kept.indexOf(right) : -1, exp: g('exp').trim(), _raw: opts, _ans: ans };
+  });
+}
+function edit(q) {
+  F = q || { id: null, title: '', time: 20, questions: [{ q: '', opts: ['', '', '', ''], ans: 0, exp: '' }] };
+  paintEdit();
+}
+function paintEdit() {
+  root.className = 'tl';
+  root.innerHTML = '<h1>' + (F.id ? 'Sửa bộ câu hỏi' : 'Tạo bộ câu hỏi') + '</h1>' +
+    '<div class="tl-card"><div class="tl-row"><div style="flex:1;min-width:200px"><label>Tên bộ câu hỏi</label><input type="text" id="fTitle" maxlength="100" style="width:100%" value="' + esc(F.title) + '"></div>' +
+    '<div><label>Giây mỗi câu</label><input type="number" id="fTime" min="5" max="120" style="width:90px" value="' + F.time + '"></div></div></div>' +
+    '<div class="tl-card"><b>Thêm nhanh câu hỏi</b><p class="tl-note" style="margin:4px 0 8px">Chọn một nguồn, câu hỏi sẽ được thêm vào cuối bộ để thầy/cô xem lại và sửa trước khi lưu.</p>' +
+    '<div class="tl-row"><button class="btn btn-sm" data-src="mcq">Từ đề trắc nghiệm có sẵn</button><button class="btn btn-sm" data-src="vocab">Từ kho từ vựng</button><button class="btn btn-sm" data-src="ai">🤖 AI soạn theo chủ đề</button></div><div id="srcBox"></div></div>' +
+    '<div id="qs">' + F.questions.map(qHtml).join('') + '</div>' +
+    '<div class="tl-row"><button class="btn" data-qadd>+ Thêm câu</button><span style="flex:1"></span><button class="btn" data-back>Quay lại</button><button class="btn btn-primary" data-save>Lưu bộ câu hỏi</button></div>';
+}
+function srcForm(kind) {
+  var box = document.getElementById('srcBox'), h = '';
+  if (kind === 'mcq') {
+    box.innerHTML = '<div class="tl-src">Đang tải danh sách đề…</div>';
+    return api('/api/live/sources/mcq').then(function (d) {
+      box.innerHTML = '<div class="tl-src">' + (d.tests.length ? '<div class="tl-row"><div><label>Chọn đề</label><select id="sId">' + d.tests.map(function (t) { return '<option value="' + t.id + '">' + esc(t.title) + ' (' + t.n + ' câu)</option>'; }).join('') + '</select></div><div><label>Số câu lấy ngẫu nhiên</label><input type="number" id="sN" min="1" max="50" value="10" style="width:90px"></div><button class="btn btn-sm btn-primary" data-do="mcq">Thêm</button></div>' : 'Thầy/cô chưa có đề trắc nghiệm nào.') + '</div>';
+    }).catch(fail);
+  }
+  if (kind === 'vocab') h = '<div class="tl-row"><div><label>Trình độ</label><select id="sLv"><option value="all">Tất cả</option><option>KET</option><option>PET</option><option>FCE</option><option>IELTS</option></select></div><div><label>Số câu</label><input type="number" id="sN" min="5" max="30" value="10" style="width:90px"></div><button class="btn btn-sm btn-primary" data-do="vocab">Thêm</button></div>';
+  if (kind === 'ai') h = '<div class="tl-row"><div style="flex:1;min-width:200px"><label>Chủ đề</label><input type="text" id="sTopic" maxlength="150" style="width:100%" placeholder="VD: thì hiện tại hoàn thành, từ vựng về du lịch"></div><div><label>Trình độ</label><select id="sLv"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option value="school">Phổ thông</option></select></div><div><label>Số câu</label><input type="number" id="sN" min="3" max="20" value="10" style="width:80px"></div><button class="btn btn-sm btn-primary" data-do="ai">Soạn</button></div><p class="tl-note" style="margin:6px 0 0">AI có thể sai — thầy/cô nên đọc lại các câu trước khi lưu. Tối đa 30 lượt/ngày.</p>';
+  if (h) box.innerHTML = '<div class="tl-src">' + h + '</div>';
+}
+function addFrom(kind, btn) {
+  var v = function (id) { var n = document.getElementById(id); return n ? n.value : ''; }, body, url = '/api/live/sources/' + kind;
+  if (kind === 'mcq') body = { id: v('sId'), count: v('sN') };
+  else if (kind === 'vocab') body = { level: v('sLv'), count: v('sN') };
+  else body = { topic: v('sTopic'), level: v('sLv'), count: v('sN') };
+  btn.disabled = true; btn.textContent = 'Đang tạo…';
+  api(url, body).then(function (d) {
+    collect(); var room = 50 - F.questions.length;
+    F.questions = F.questions.filter(function (q) { return q.q || q.opts.length; }).concat(d.questions.slice(0, room));
+    if (!F.title.trim()) F.title = d.title || '';
+    paintEdit(); window.ewtAlert('Đã thêm ' + Math.min(d.questions.length, room) + ' câu. Kéo xuống để xem lại.');
+  }).catch(function (e) { btn.disabled = false; btn.textContent = 'Thử lại'; fail(e); });
+}
+function save() {
+  collect();
+  for (var i = 0; i < F.questions.length; i++) {
+    var q = F.questions[i];
+    if (q._ans >= 0 && !q._raw[q._ans]) return window.ewtAlert('Câu ' + (i + 1) + ': phương án được chọn làm đáp án đang để trống.');
+  }
+  var qs = F.questions.map(function (q) { return { q: q.q, opts: q.opts, ans: q.ans, exp: q.exp }; });
+  api('/api/live/quizzes', { id: F.id, title: F.title, time: F.time, questions: qs }).then(function () { return reload(); }).then(list).catch(fail);
+}
+
+/* ───────── màn hình chiếu (host) ───────── */
+function stopHost() { clearTimeout(timer); clearInterval(tickT); PIN = ''; H = null; lastKey = ''; }
+function host(pin) {
+  stopHost(); PIN = pin; root.className = 'tl host';
+  history.replaceState(null, '', 'teacher-live.html?pin=' + pin);
+  poll();
+}
+function poll() {
+  clearTimeout(timer);
+  api('/api/live/host/' + PIN).then(function (d) { H = d; gotAt = Date.now(); hostRender(); if (d.status !== 'end') timer = setTimeout(poll, d.status === 'question' ? 800 : 1200); })
+    .catch(function (e) { if (e.status === 404) { stopHost(); history.replaceState(null, '', 'teacher-live.html'); reload().then(list); window.ewtAlert(e.message); } else timer = setTimeout(poll, 3000); });
+}
+function act(a) { if (busy) return; busy = true; api('/api/live/host/' + PIN + '/' + a, {}).then(function (d) { H = d; gotAt = Date.now(); lastKey = ''; hostRender(); clearTimeout(timer); if (d.status !== 'end') timer = setTimeout(poll, 800); }).catch(fail).then(function () { busy = false; }); }
+function leftMs() { return Math.max(0, (H.left || 0) - (Date.now() - gotAt)); }
+function drawTimer() { var b = document.getElementById('hBar'), t = document.getElementById('hLeft'); if (!b || !H || H.status !== 'question') return; var l = leftMs(); b.style.width = Math.max(0, l / (H.time * 1000) * 100) + '%'; t.textContent = Math.ceil(l / 1000); }
+function bd(top) { return '<div class="hp-board">' + top.map(function (t) { return '<div><em>' + t.rank + '</em><span>' + esc(t.avatar || '') + ' ' + esc(t.name) + '</span><strong>' + t.score + '</strong></div>'; }).join('') + '</div>'; }
+function hostRender() {
+  var key = [H.status, H.idx, H.players, H.answered, H.status === 'lobby' ? (H.names || []).length : ''].join('|');
+  if (key === lastKey) { drawTimer(); return; }
+  lastKey = key; clearInterval(tickT);
+  var h = '';
+  var exit = '<button class="btn btn-sm" data-end>Kết thúc phòng</button>';
+  if (H.status === 'lobby') {
+    h = '<div class="hp"><div class="hp-url">Vào <b>' + esc(location.host) + '/live.html</b> rồi nhập mã PIN:</div><div class="hp-pin">' + esc(H.pin) + '</div><p class="tl-note">' + esc(H.title) + ' · ' + H.n + ' câu · ' + H.time + ' giây/câu</p>' +
+      '<div style="font-size:22px;font-weight:800">' + H.players + ' học sinh đã vào</div><div class="hp-names">' + (H.names || []).map(function (n) { return '<span>' + esc(n.avatar) + ' ' + esc(n.name) + '</span>'; }).join('') + '</div>' +
+      '<div class="hp-ctl"><button class="btn btn-primary" data-act="start"' + (H.players ? '' : ' disabled') + '>▶ Bắt đầu</button><button class="btn" data-fs>⛶ Toàn màn hình</button>' + exit + '</div></div>';
+  } else if (H.status === 'question') {
+    h = '<div class="hp"><div class="tl-row" style="justify-content:space-between"><b>Câu ' + (H.idx + 1) + '/' + H.n + '</b><b>' + H.answered + '/' + H.players + ' đã trả lời</b><span class="hp-time" id="hLeft"></span></div><div class="hp-bar"><i id="hBar"></i></div>' +
+      '<div class="hp-q">' + esc(H.q.q) + '</div><div class="hp-opts">' + H.q.opts.map(function (o, i) { return '<div class="hp-opt c' + i + '"><span>' + SHAPES[i] + '</span>' + esc(o) + '</div>'; }).join('') + '</div>' +
+      '<div class="hp-ctl"><button class="btn btn-primary" data-act="skip">Hiện đáp án ngay</button>' + exit + '</div></div>';
+    tickT = setInterval(drawTimer, 200);
+  } else if (H.status === 'reveal') {
+    var mx = Math.max.apply(null, H.counts.concat([1])), last = H.idx + 1 >= H.n;
+    h = '<div class="hp"><div class="tl-row" style="justify-content:space-between"><b>Câu ' + (H.idx + 1) + '/' + H.n + '</b><b>' + H.counts.reduce(function (a, b) { return a + b; }, 0) + '/' + H.players + ' đã trả lời</b></div><div class="hp-q">' + esc(H.q.q) + '</div>' +
+      '<div class="hp-opts">' + H.q.opts.map(function (o, i) { return '<div class="hp-opt c' + i + (i === H.ans ? ' right' : ' dim') + '"><span>' + SHAPES[i] + '</span>' + esc(o) + '<span class="n">' + H.counts[i] + '</span><i style="width:' + Math.round(H.counts[i] / mx * 100) + '%"></i></div>'; }).join('') + '</div>' +
+      (H.exp ? '<div class="hp-exp">💡 ' + esc(H.exp) + '</div>' : '') + '<h3 style="margin:18px 0 0">Bảng xếp hạng</h3>' + bd(H.top) +
+      '<div class="hp-ctl"><button class="btn btn-primary" data-act="next">' + (last ? '🏁 Xem kết quả' : 'Câu tiếp theo ▶') + '</button>' + exit + '</div></div>';
+  } else {
+    h = '<div class="hp"><h1>🏁 Kết thúc — ' + esc(H.title) + '</h1><div class="hp-pod">' + (H.top.slice(0, 3).map(function (t, i) { return '<div style="font-size:clamp(20px,3vw,34px);font-weight:800;margin:6px 0">' + ['🥇', '🥈', '🥉'][i] + ' ' + esc(t.avatar || '') + ' ' + esc(t.name) + ' — ' + t.score + '</div>'; }).join('')) + '</div>' +
+      '<div class="tl-card" style="text-align:left;max-width:700px;margin:14px auto"><b>Kết quả cả lớp</b><table><tr><th>#</th><th>Học sinh</th><th>Điểm</th><th>Đúng</th></tr>' + H.results.map(function (r) { return '<tr><td>' + r.rank + '</td><td>' + esc(r.name) + '</td><td>' + r.score + '</td><td>' + r.correct + '/' + H.n + '</td></tr>'; }).join('') + '</table></div>' +
+      '<div class="hp-ctl"><button class="btn btn-primary" data-leave>Về danh sách</button></div></div>';
+  }
+  root.innerHTML = h; drawTimer();
+}
+
+/* ───────── sự kiện ───────── */
+root.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.new != null) edit();
+  else if (d.edit) api('/api/live/quizzes/' + d.edit).then(function (q) { edit(q); }).catch(fail);
+  else if (d.del) window.ewtConfirm('Xoá bộ câu hỏi này? Không thể khôi phục.').then(function (ok) { if (ok) api('/api/live/quizzes/delete', { id: Number(d.del) }).then(reload).then(list).catch(fail); });
+  else if (d.open) api('/api/live/games', { quiz_id: Number(d.open) }).then(function (r) { host(r.pin); }).catch(fail);
+  else if (d.host) host(d.host);
+  else if (d.hist) { var box = document.getElementById('h' + d.hist); if (box.innerHTML) { box.innerHTML = ''; return; } api('/api/live/history/' + d.hist).then(function (r) { box.innerHTML = '<table><tr><th>#</th><th>Học sinh</th><th>Điểm</th><th>Đúng</th></tr>' + r.results.map(function (x) { return '<tr><td>' + x.rank + '</td><td>' + esc(x.name) + '</td><td>' + x.score + '</td><td>' + x.correct + '/' + r.n + '</td></tr>'; }).join('') + '</table>'; }).catch(fail); }
+  else if (d.src) srcForm(d.src);
+  else if (d.do) addFrom(d.do, b);
+  else if (d.qadd != null) { collect(); if (F.questions.length >= 50) return window.ewtAlert('Tối đa 50 câu.'); F.questions.push({ q: '', opts: ['', '', '', ''], ans: 0, exp: '' }); paintEdit(); }
+  else if (d.qdel != null) { collect(); F.questions.splice(Number(d.qdel), 1); if (!F.questions.length) F.questions.push({ q: '', opts: ['', '', '', ''], ans: 0, exp: '' }); paintEdit(); }
+  else if (d.qup != null || d.qdown != null) { collect(); var i = Number(d.qup != null ? d.qup : d.qdown), j = d.qup != null ? i - 1 : i + 1; if (j >= 0 && j < F.questions.length) { var t = F.questions[i]; F.questions[i] = F.questions[j]; F.questions[j] = t; paintEdit(); } }
+  else if (d.save != null) save();
+  else if (d.back != null) list();
+  else if (d.act) act(d.act);
+  else if (d.end != null) window.ewtConfirm('Kết thúc phòng ngay? Kết quả hiện tại sẽ được lưu.').then(function (ok) { if (ok) act('end'); });
+  else if (d.leave != null) { stopHost(); history.replaceState(null, '', 'teacher-live.html'); reload().then(list); }
+  else if (d.fs != null) { var el = document.documentElement; (el.requestFullscreen || function () {}).call(el); }
+});
+
+reload().then(function () { var p = new URLSearchParams(location.search).get('pin'); if (/^\d{6}$/.test(p || '')) host(p); else list(); }).catch(function (e) { root.innerHTML = '<p class="tl-note">' + esc(e.message) + '</p>'; });
+})();
+</script>
+</body>
+</html>

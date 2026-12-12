@@ -289,7 +289,7 @@ const rlUpload   = security.limiter({ name: 'upload', max: 80,  windowMs: mins(6
 const rlWrite    = security.limiter({ name: 'write',  max: 400, windowMs: mins(1),  by: 'user' }); // mọi thao tác ghi của 1 tài khoản
 const onlyPost = (mw) => (req, res, next) => (req.method === 'POST' ? mw(req, res, next) : next());
 app.use('/api', (req, res, next) => (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) ? rlWrite(req, res, next) : next()));
-app.use(['/api/grade-writing', '/api/grade-aptis-writing', '/api/writing-hints', '/api/writing-vocab', '/api/revise'], onlyPost(rlAiStudent));
+app.use(['/api/grade-writing', '/api/grade-aptis-writing', '/api/writing-hints', '/api/writing-vocab', '/api/revise', '/api/tutor'], onlyPost(rlAiStudent));
 app.use(['/api/teacher/ai-grade', '/api/teacher/model-answer', '/api/lesson-vocab/ai-cards', '/api/lesson-vocab/ai-questions', '/api/lesson-vocab/extract'], onlyPost(rlAiTeacher));
 app.use([/^\/api\/essay\/teacher\/sub\/\d+\/ai$/, '/api/essay/teacher/ocr'], onlyPost(rlAiTeacher));
 app.use(['/api/upload', '/api/upload-recording'], onlyPost(rlUpload));
@@ -2418,6 +2418,7 @@ require('./city-social')(app, { db, requireAuth, requireRole, now, notifyUser })
 require('./game-stats')(app, { db, requireRole });   // Thống kê Garden & City cho giáo viên
 require('./dictation')(app, { db, requireAuth, now });
 require('./listening')(app, { db, requireAuth, requireRole, now, ai: require('./ai'), uploadsDir });   // phòng luyện Listening
+require('./tutor')(app, { db, requireAuth, now, ai: require('./ai') });   // gia sư AI hỏi đáp ngữ pháp
 require('./exam-guard')(app, { db, requireAuth, requireRole, now });
 require('./speaking')(app, { db, requireAuth, requireRole, now, notifyUser, upload, checkUpload, uploadsDir });
 require('./parent-report')(app, { db, requireRole, notifyUser, now, sendBrevoEmail, emailEnabled, htmlEsc });

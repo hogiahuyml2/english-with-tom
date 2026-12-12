@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gia sư AI — English With Tom</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6F58EE">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English With Tom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=33">
+<style>
+.tu { max-width: 760px; margin: 0 auto; padding: 14px 16px calc(100px + env(safe-area-inset-bottom, 0px)); }
+.tu h1 { font-size: 26px; margin: 4px 0 6px; } .tu-sub { color: var(--text-muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 14px; }
+.tu-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px; min-width: 0; }
+.tu-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.tu-chips button { border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: 99px; padding: 6px 13px; font: 600 13.5px inherit; font-family: inherit; cursor: pointer; min-height: 38px; }
+.tu-chips button.on { background: var(--gradient); border-color: transparent; color: #fff; }
+.tu textarea { width: 100%; box-sizing: border-box; min-height: 92px; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; font: 400 16px/1.55 inherit; font-family: inherit; background: var(--surface); color: var(--text); resize: vertical; }
+.tu-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.tu-left { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.tu-ex { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+.tu-ex button { border: 1px dashed var(--border); background: transparent; color: var(--text-muted); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-family: inherit; cursor: pointer; text-align: left; min-height: 36px; }
+.tu-q { background: var(--primary-soft); border-radius: 12px; padding: 9px 12px; font-size: 15px; line-height: 1.55; margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
+.tu-q small { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 2px; }
+.tu-a { font-size: 15px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+.tu-v { display: inline-block; border-radius: 99px; padding: 2px 11px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.tu-v.ok { background: #dcfce7; color: #166534; } .tu-v.no { background: #fee2e2; color: #991b1b; } .tu-v.in { background: var(--primary-soft); color: var(--primary); }
+.tu-fix { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-size: 15px; }
+.tu-fix small { color: #166534; font-weight: 700; display: block; font-size: 12px; }
+.tu-exs { margin: 8px 0 0; padding: 0; list-style: none; } .tu-exs li { padding: 6px 0; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.55; } .tu-exs li i { color: var(--text-muted); font-style: normal; display: block; font-size: 13.5px; }
+.tu-note { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+.tu-err { color: #b91c1c; font-size: 14px; margin-top: 8px; }
+.tu-dots span { display: inline-block; animation: tub 1s infinite; } .tu-dots span:nth-child(2) { animation-delay: .15s; } .tu-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes tub { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="tutor" data-guard="auth">
+<div id="site-header"></div>
+<main class="tu" id="root"><p class="tu-sub">⏳ Đang tải…</p></main>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/main.js?v=62"></script>
+<script>
+(function () {
+'use strict';
+var root = document.getElementById('root'), D = null, LV = 'B1', busy = false, errMsg = '';
+try { LV = localStorage.getItem('ewtTutorLv') || 'B1'; } catch (e) {}
+var LEVELS = [['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2'], ['C1', 'C1'], ['school', 'Phổ thông']];
+var IDEAS = ['Khi nào dùng "since" và "for"?', 'Vì sao câu "She don\'t like coffee" sai?', 'Phân biệt "much" và "many"', 'Khi nào dùng "the" trước danh từ?', 'Phân biệt "make" và "do"'];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(url, body) {
+  return fetch(url, body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin' })
+    .then(function (r) { if (r.status === 401) location.href = 'login.html?next=tutor.html'; return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'Có lỗi, thử lại nhé.'); e.data = d; throw e; } return d; }); });
+}
+function ans(m) {
+  if (m.off_topic) return '<div class="tu-a">' + esc(m.answer) + '</div>';
+  var v = m.verdict === 'correct' ? '<span class="tu-v ok">✓ Đúng</span>' : m.verdict === 'incorrect' ? '<span class="tu-v no">✗ Chưa đúng</span>' : '';
+  return v + '<div class="tu-a">' + esc(m.answer) + '</div>' +
+    (m.corrected ? '<div class="tu-fix"><small>Câu đúng</small>' + esc(m.corrected) + '</div>' : '') +
+    (m.examples && m.examples.length ? '<ul class="tu-exs">' + m.examples.map(function (e) { return '<li>' + esc(e.en) + '<i>' + esc(e.vi) + '</i></li>'; }).join('') + '</ul>' : '');
+}
+function thread() {
+  // ghép từng cặp hỏi–đáp, mới nhất lên đầu
+  var out = [], msgs = D.msgs;
+  for (var i = 0; i < msgs.length; i++) {
+    if (msgs[i].role !== 'user') continue;
+    var a = msgs[i + 1] && msgs[i + 1].role === 'ai' ? msgs[i + 1] : null;
+    out.push('<div class="tu-card"><div class="tu-q"><small>Bạn hỏi · ' + esc(msgs[i].level || '') + '</small>' + esc(msgs[i].text) + '</div>' + (a ? ans(a) : '') + '</div>');
+  }
+  return out.reverse().join('');
+}
+function draw(keep) {
+  var q = keep != null ? keep : (document.getElementById('tuQ') ? document.getElementById('tuQ').value : '');
+  root.innerHTML = '<h1>🤖 Gia sư AI</h1><p class="tu-sub">Hỏi gia sư bất cứ điều gì về ngữ pháp và từ vựng: "vì sao câu này sai?", "hai từ này khác nhau thế nào?". Gia sư trả lời ngắn gọn bằng tiếng Việt, đúng trình độ của bạn.</p>' +
+    '<div class="tu-card"><div class="tu-note" style="margin-bottom:6px">Trình độ của bạn</div><div class="tu-chips">' + LEVELS.map(function (l) { return '<button data-lv="' + l[0] + '" class="' + (LV === l[0] ? 'on' : '') + '">' + l[1] + '</button>'; }).join('') + '</div>' +
+    '<textarea id="tuQ" maxlength="500" placeholder="Ví dụ: Vì sao nói &quot;I have been here since 2020&quot; mà không phải &quot;for 2020&quot;?">' + esc(q) + '</textarea>' +
+    '<div class="tu-row"><button class="btn btn-primary" id="tuGo"' + (busy || D.left < 1 ? ' disabled' : '') + '>' + (busy ? 'Đang trả lời…' : 'Hỏi gia sư') + '</button><span class="tu-left">Hôm nay còn <b>' + D.left + '/' + D.limit + '</b> lượt</span></div>' +
+    (errMsg ? '<div class="tu-err">' + esc(errMsg) + '</div>' : '') + (D.ready ? '' : '<div class="tu-err">Gia sư AI chưa được bật. Thầy/cô cần cấu hình khoá Gemini.</div>') + '</div>' +
+    (busy ? '<div class="tu-card"><div class="tu-a tu-dots">Gia sư đang suy nghĩ <span>●</span><span>●</span><span>●</span></div></div>' : '') +
+    (D.msgs.length ? thread() + '<p class="tu-note"><button class="btn btn-sm" id="tuClr">Xoá lịch sử hỏi đáp</button></p>' :
+      '<div class="tu-note" style="margin-bottom:6px">Gợi ý để bạn bắt đầu:</div><div class="tu-ex">' + IDEAS.map(function (t) { return '<button data-idea="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>') +
+    '<p class="tu-note">Gia sư là AI nên có thể sai sót — khi cần chắc chắn hãy hỏi thầy/cô. Câu hỏi không liên quan đến tiếng Anh sẽ không được trả lời và không bị trừ lượt. Lượt hỏi được tính trong 24 giờ gần nhất.</p>';
+}
+function ask() {
+  var t = document.getElementById('tuQ').value.trim();
+  if (busy || t.length < 3) { if (t.length < 3) { errMsg = 'Bạn hãy gõ câu hỏi dài hơn một chút nhé.'; draw(t); } return; }
+  busy = true; errMsg = ''; draw(t);
+  api('/api/tutor', { q: t, level: LV }).then(function (d) {
+    D.msgs.push({ role: 'user', text: t, level: LV }, { role: 'ai', off_topic: d.reply.off_topic, verdict: d.reply.verdict, answer: d.reply.answer, corrected: d.reply.corrected, examples: d.reply.examples });
+    D.left = d.left; D.limit = d.limit; busy = false; draw('');
+  }).catch(function (e) { busy = false; errMsg = e.message; if (e.data && e.data.left != null) D.left = e.data.left; draw(t); });
+}
+root.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.lv) { LV = b.dataset.lv; try { localStorage.setItem('ewtTutorLv', LV); } catch (e) {} draw(); }
+  else if (b.dataset.idea) { draw(b.dataset.idea); document.getElementById('tuQ').focus(); }
+  else if (b.id === 'tuGo') ask();
+  else if (b.id === 'tuClr') window.ewtConfirm('Xoá lịch sử hỏi đáp? (Lượt đã dùng hôm nay vẫn được tính.)').then(function (ok) { if (ok) api('/api/tutor/clear', {}).then(function () { D.msgs = []; draw(); }); });
+});
+root.addEventListener('keydown', function (ev) { if (ev.target.id === 'tuQ' && ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ask(); } });
+api('/api/tutor').then(function (d) { D = d; draw(''); }).catch(function (e) { root.innerHTML = '<p class="tu-err">' + esc(e.message) + '</p>'; });
+})();
+</script>
+</body>
+</html>

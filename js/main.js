@@ -107,6 +107,8 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     { href: 'arcade.html', label: window.ewtIcon('game', 16) + 'Trò chơi', pages: ['arcade'] },
     { href: 'practice.html', label: window.ewtIcon('pencil', 16) + 'Luyện câu', pages: ['practice'] },
     { href: 'listening.html', label: window.ewtIcon('headphones', 16) + 'Listening', pages: ['listening'] },
+    { href: 'live.html', label: window.ewtIcon('bolt', 16) + 'Live Quiz', pages: ['live'] },
+    { href: 'tutor.html', label: window.ewtIcon('user', 16) + 'Gia sư AI', pages: ['tutor'] },
     { href: 'dictation.html', label: window.ewtIcon('headphones', 16) + 'Chép chính tả', pages: ['dictation'] },
     { href: 'reading.html', label: window.ewtIcon('reading', 16) + 'Đọc hiểu', pages: ['reading', 'reading-text'] },
     { href: 'lesson-vocab.html', label: window.ewtIcon('box', 16) + 'Bộ từ được giao', pages: ['lesson-vocab'] },
@@ -295,7 +297,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   function loadShell(user) {
     try { if (user && user.role === 'student') localStorage.setItem('ewt-role', 'student'); else localStorage.removeItem('ewt-role'); } catch (e) {}
     if (!user) { document.documentElement.classList.remove('stu-home'); return; }
-    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=4'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=6'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
   }
 
   /* ===== Lời nhắc chọn lớp (học sinh chưa chọn lớp / chưa xác nhận là người dùng tự do) ===== */

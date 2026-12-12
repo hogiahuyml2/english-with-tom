@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Live Quiz — English With Tom</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6F58EE">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English With Tom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=33">
+<style>
+.lv { max-width: 640px; margin: 0 auto; padding: 14px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+.lv h1 { font-size: 26px; margin: 4px 0 6px; } .lv-sub { color: var(--text-muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 14px; }
+.lv-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; min-width: 0; text-align: center; }
+.lv-pin { width: 100%; box-sizing: border-box; text-align: center; font: 800 34px/1.2 inherit; font-family: inherit; letter-spacing: 8px; border: 2px solid var(--border); border-radius: 14px; padding: 12px; background: var(--surface); color: var(--text); }
+.lv-err { color: #b91c1c; font-size: 14px; margin-top: 8px; }
+.lv-big { font-size: 22px; font-weight: 800; margin: 6px 0; }
+.lv-names { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.lv-names span { background: var(--primary-soft); color: var(--primary); border-radius: 99px; padding: 4px 11px; font-size: 13.5px; font-weight: 600; }
+.lv-q { font-size: 20px; font-weight: 700; line-height: 1.5; margin: 6px 0 14px; word-break: break-word; }
+.lv-top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px; }
+.lv-bar { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 10px; } .lv-bar i { display: block; height: 100%; width: 100%; background: var(--gradient); transition: width .25s linear; }
+.lv-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lv-opt { border: 0; border-radius: 14px; min-height: 92px; padding: 10px; color: #fff; font: 700 17px/1.35 inherit; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; word-break: break-word; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.lv-opt b { font-size: 22px; flex: none; }
+.lv-opt:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.lv-opt:disabled { cursor: default; }
+.c0 { background: #e21b3c; } .c1 { background: #1368ce; } .c2 { background: #d89e00; } .c3 { background: #26890c; }
+.lv-opt.dim { opacity: .35; } .lv-opt.right { outline: 4px solid #16a34a; outline-offset: 2px; } .lv-opt.mine { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--text); }
+.lv-res { border-radius: 16px; padding: 16px; margin-bottom: 12px; color: #fff; text-align: center; }
+.lv-res.ok { background: #16a34a; } .lv-res.no { background: #dc2626; } .lv-res.skip { background: #6b7280; }
+.lv-res b { display: block; font-size: 24px; } .lv-res span { font-size: 15px; }
+.lv-board { text-align: left; margin-top: 4px; } .lv-board div { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid var(--border); font-size: 15.5px; }
+.lv-board div.me { background: var(--primary-soft); border-radius: 10px; font-weight: 800; } .lv-board em { font-style: normal; width: 26px; font-weight: 800; color: var(--text-muted); } .lv-board span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lv-board strong { font-variant-numeric: tabular-nums; }
+.lv-pod { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin: 8px 0 14px; }
+.lv-pod div { flex: 1; max-width: 130px; border-radius: 12px 12px 0 0; background: var(--primary-soft); padding: 8px 4px; text-align: center; font-weight: 700; font-size: 14px; word-break: break-word; } .lv-pod div b { display: block; font-size: 26px; }
+.lv-pod .p1 { min-height: 130px; background: #fde68a; } .lv-pod .p2 { min-height: 100px; background: #e5e7eb; } .lv-pod .p3 { min-height: 80px; background: #fed7aa; }
+.lv-exp { font-size: 14.5px; line-height: 1.65; margin-top: 10px; text-align: left; background: var(--primary-soft); border-radius: 12px; padding: 9px 12px; }
+.lv-play .vt-bar { display: none; }
+.lv-wait { font-size: 16px; color: var(--text-muted); margin: 22px 0; }
+</style>
+<script src="js/dialog.js?v=1"></script>
+</head>
+<body data-page="live" data-guard="auth">
+<div id="site-header"></div>
+<main class="lv" id="root"><p class="lv-sub">⏳ Đang tải…</p></main>
+<div id="site-footer"></div>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/main.js?v=62"></script>
+<script>
+(function () {
+'use strict';
+var root = document.getElementById('root'), PIN = '', S = null, errMsg = '', timer = null, tickT = null, gotAt = 0, lastKey = '', sending = false, fails = 0;
+var SHAPES = ['▲', '◆', '●', '■'];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function api(url, body) {
+  return fetch(url, body ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin' })
+    .then(function (r) { if (r.status === 401) location.href = 'login.html?next=' + encodeURIComponent('live.html' + (PIN ? '?pin=' + PIN : '')); return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'Có lỗi, thử lại nhé.'); e.status = r.status; throw e; } return d; }); });
+}
+
+function joinScreen(msg) {
+  stop(); S = null; lastKey = '';
+  root.innerHTML = '<h1>⚡ Live Quiz</h1><p class="lv-sub">Nhập mã PIN thầy/cô đang chiếu trên màn hình để vào thi đua cùng cả lớp.</p>' +
+    '<div class="lv-card"><input class="lv-pin" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="······" autocomplete="off" value="' + esc(PIN) + '">' +
+    '<p style="margin:12px 0 0"><button class="btn btn-primary" id="go" style="min-width:160px">Vào phòng</button></p>' + ((msg || errMsg) ? '<div class="lv-err">' + esc(msg || errMsg) + '</div>' : '') + '</div>';
+  errMsg = '';
+  var inp = document.getElementById('pin');
+  inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); if (inp.value.length === 6) join(inp.value); });
+  document.getElementById('go').onclick = function () { join(inp.value); };
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') join(inp.value); });
+}
+function join(pin) {
+  pin = String(pin || '').replace(/\D/g, '');
+  if (pin.length !== 6) { joinScreen('Mã PIN gồm 6 chữ số.'); return; }
+  api('/api/live/join', { pin: pin }).then(function () { PIN = pin; try { sessionStorage.setItem('ewtLivePin', pin); } catch (e) {} history.replaceState(null, '', 'live.html?pin=' + pin); fails = 0; poll(); })
+    .catch(function (e) { PIN = pin; joinScreen(e.message); });
+}
+function stop() { clearTimeout(timer); clearInterval(tickT); }
+
+function poll() {
+  clearTimeout(timer);
+  api('/api/live/state/' + PIN).then(function (d) {
+    fails = 0; S = d; gotAt = Date.now(); render();
+    if (d.status !== 'end') timer = setTimeout(poll, d.status === 'question' ? 900 : 1200);
+  }).catch(function (e) {
+    if (e.status === 404 || e.status === 403) { try { sessionStorage.removeItem('ewtLivePin'); } catch (x) {} PIN = ''; history.replaceState(null, '', 'live.html'); joinScreen(e.status === 404 ? 'Phòng này đã kết thúc hoặc không còn nữa.' : ''); return; }
+    fails++; timer = setTimeout(poll, Math.min(5000, 1000 + fails * 700));
+    var b = document.getElementById('lvNet'); if (!b && fails > 2) root.insertAdjacentHTML('afterbegin', '<p class="lv-err" id="lvNet">Mất kết nối, đang thử lại…</p>');
+  });
+}
+
+function leftMs() { return Math.max(0, (S.left || 0) - (Date.now() - gotAt)); }
+function drawTimer() { var b = document.getElementById('lvBar'), t = document.getElementById('lvLeft'); if (!b || !S) return; var l = leftMs(); b.style.width = Math.max(0, l / (S.time * 1000) * 100) + '%'; t.textContent = Math.ceil(l / 1000) + ' giây'; }
+
+function board(top) {
+  return '<div class="lv-board">' + top.map(function (t) { return '<div class="' + (t.me ? 'me' : '') + '"><em>' + t.rank + '</em><span>' + esc(t.avatar) + ' ' + esc(t.name) + '</span><strong>' + t.score + '</strong></div>'; }).join('') + '</div>';
+}
+
+function render() {
+  var key = [S.status, S.idx, S.answered, S.players, S.status === 'lobby' ? (S.names || []).length : '', S.status === 'reveal' || S.status === 'end' ? S.me.score : ''].join('|');
+  if (key === lastKey) { drawTimer(); return; }
+  lastKey = key; clearInterval(tickT);
+  document.body.classList.toggle('lv-play', S.status === 'question' || S.status === 'reveal');
+  var m = S.me, hd = '<div class="lv-top"><span>' + esc(m.avatar) + ' ' + esc(m.name) + '</span><span>' + m.score + ' điểm</span></div>', h = '';
+  if (S.status === 'lobby') {
+    h = '<h1>⚡ ' + esc(S.title) + '</h1><div class="lv-card"><div class="lv-big">Bạn đã vào phòng! ✅</div><p class="lv-wait">Chờ thầy/cô bấm "Bắt đầu"…</p><div>' + S.players + ' bạn trong phòng</div>' +
+      '<div class="lv-names">' + (S.names || []).map(function (n) { return '<span>' + esc(n.avatar) + ' ' + esc(n.name) + '</span>'; }).join('') + '</div></div>';
+  } else if (S.status === 'question') {
+    var picked = S.answered;
+    h = hd + '<div class="lv-top"><span>Câu ' + (S.idx + 1) + '/' + S.n + '</span><span id="lvLeft"></span></div><div class="lv-bar"><i id="lvBar"></i></div><div class="lv-q">' + esc(S.q.q) + '</div>' +
+      (picked >= 0 ? '<div class="lv-card"><div class="lv-big">Đã gửi đáp án ✔</div><p class="lv-wait">Chờ cả lớp trả lời xong…</p></div><div class="lv-opts">' + S.q.opts.map(function (o, i) { return '<button class="lv-opt c' + i + (i === picked ? ' mine' : ' dim') + '" disabled><b>' + SHAPES[i] + '</b>' + esc(o) + '</button>'; }).join('') + '</div>' :
+        '<div class="lv-opts">' + S.q.opts.map(function (o, i) { return '<button class="lv-opt c' + i + '" data-c="' + i + '"><b>' + SHAPES[i] + '</b>' + esc(o) + '</button>'; }).join('') + '</div>');
+    tickT = setInterval(drawTimer, 200);
+  } else if (S.status === 'reveal') {
+    var L = S.last, cls = L.chosen < 0 ? 'skip' : L.ok ? 'ok' : 'no';
+    h = hd + '<div class="lv-res ' + cls + '"><b>' + (L.chosen < 0 ? 'Bạn chưa trả lời ⏰' : L.ok ? 'Chính xác! 🎉' : 'Chưa đúng 😅') + '</b><span>' +
+      (L.ok ? '+' + L.pts + ' điểm' + (L.bonus ? ' (gồm thưởng chuỗi ' + L.bonus + ')' : '') + (m.streak > 1 ? ' · 🔥 chuỗi ' + m.streak + ' câu' : '') : 'Đáp án đúng: ' + esc(S.q.opts[S.ans])) + '</span></div>' +
+      '<div class="lv-q" style="font-size:16px">' + esc(S.q.q) + '</div><div class="lv-opts">' + S.q.opts.map(function (o, i) { return '<button class="lv-opt c' + i + (i === S.ans ? ' right' : ' dim') + (i === L.chosen ? ' mine' : '') + '" disabled><b>' + SHAPES[i] + '</b>' + esc(o) + '</button>'; }).join('') + '</div>' +
+      (S.exp ? '<div class="lv-exp">💡 ' + esc(S.exp) + '</div>' : '') +
+      '<div class="lv-card" style="margin-top:12px"><div class="lv-big">Bạn đứng thứ ' + m.rank + '/' + S.players + '</div>' + (S.ahead ? '<div class="lv-sub" style="margin:0">Kém ' + esc(S.ahead.name) + ' ' + S.ahead.gap + ' điểm</div>' : '<div class="lv-sub" style="margin:0">Bạn đang dẫn đầu! 👑</div>') + board(S.top) + '</div>';
+  } else {
+    var t = S.top, pod = '';
+    if (t.length >= 1) pod = '<div class="lv-pod">' + [1, 0, 2].filter(function (i) { return t[i]; }).map(function (i) { return '<div class="p' + (i + 1) + '"><b>' + ['🥇', '🥈', '🥉'][i] + '</b>' + esc(t[i].avatar) + ' ' + esc(t[i].name) + '<br><small>' + t[i].score + '</small></div>'; }).join('') + '</div>';
+    h = '<h1>🏁 Kết thúc!</h1><div class="lv-card"><div class="lv-big">Bạn đứng thứ ' + m.rank + '/' + S.players + '</div><div class="lv-sub" style="margin:0">' + m.score + ' điểm · đúng ' + m.correct + '/' + S.n + ' câu</div>' + pod + board(S.top) +
+      '<p style="margin:14px 0 0"><button class="btn btn-primary" id="again">Vào phòng khác</button></p></div>';
+  }
+  root.innerHTML = h; drawTimer();
+}
+
+root.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'again') { PIN = ''; try { sessionStorage.removeItem('ewtLivePin'); } catch (e) {} history.replaceState(null, '', 'live.html'); joinScreen(); return; }
+  if (b.dataset.c != null && S && S.status === 'question' && !sending) {
+    sending = true; var c = Number(b.dataset.c), idx = S.idx;
+    S.answered = c; lastKey = ''; render(); // hiện ngay "đã gửi"
+    api('/api/live/answer/' + PIN, { idx: idx, choice: c }).catch(function (e) { if (e.status !== 409) { S.answered = -1; lastKey = ''; render(); errMsg = e.message; root.insertAdjacentHTML('afterbegin', '<p class="lv-err">' + esc(e.message) + '</p>'); } }).then(function () { sending = false; poll(); });
+  }
+});
+
+var q = new URLSearchParams(location.search).get('pin') || '';
+try { if (!q) q = sessionStorage.getItem('ewtLivePin') || ''; } catch (e) {}
+if (/^\d{6}$/.test(q)) join(q); else joinScreen();
+})();
+</script>
+</body>
+</html>

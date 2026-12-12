@@ -1026,6 +1026,11 @@ module.exports = function registerWordGame(app, { db, requireAuth, requireRole, 
     require('./duel')(app, { db, requireAuth, now, getBank: () => bank, recordSession, vnDay, givenName, ITEM_BY_ID, LEVELS, notifyUser });
   } catch (e) { console.error('[duel] Không khởi động được:', e.message); }
 
+  // Live Quiz kiểu Kahoot (cả lớp thi đua bằng mã PIN)
+  try {
+    require('./live')(app, { db, requireAuth, requireRole, now, notifyUser, getBank: () => bank, givenName, ITEM_BY_ID, LEVELS, ai: require('./ai') });
+  } catch (e) { console.error('[live] Không khởi động được:', e.message); }
+
   // Dùng cho kiểm thử/tool nội bộ
   return { parseSeed, vnDay, addDays, levelOf };
 };
