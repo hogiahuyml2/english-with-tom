@@ -761,7 +761,7 @@ window.ewtInstallCard = function (mount) {
 };
 
 /* Giao diện Lụa Tím: gỡ emoji trang trí khỏi nhãn */
-(function () { var l = document.createElement('script'); l.src = 'js/lux.js?v=4'; document.head.appendChild(l); })();
+(function () { var l = document.createElement('script'); l.src = 'js/lux.js?v=5'; document.head.appendChild(l); })();
 
 /* Hiệu ứng galaxy/stars + bộ chọn bảng màu */
 (function () {

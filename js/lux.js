@@ -8,7 +8,7 @@
   var file = (location.pathname.split('/').pop() || 'index.html');
   // trang mà emoji là NỘI DUNG / hình ảnh chính: chỉ làm sạch tiêu đề + nút, bỏ qua quy tắc "dòng bắt đầu bằng emoji"
   // trang mà emoji là hình ảnh chính của trò chơi → không đụng vào
-  if (/^(garden|city|arcade|game-[a-z-]+|flashcard|stickers|avatar)\.html$/.test(file)) return;
+  if (/^(garden|city)\.html$/.test(file)) return;
   var ART = /^(garden|city|arcade|game-[a-z-]+|stickers|avatar|vocabulary|flashcard|flashcards|achievements|dictation|sentence-practice|practice-sentence-arrange|practice-quiz|reading-text|school-lesson|lesson-vocab|chat)\.html$/.test(file);
   var PICT = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*️?/gu;
   var HAS = /\p{Extended_Pictographic}/u;
