@@ -158,7 +158,7 @@ function init() {
 function renderIntro() {
   var st = S.status, bp = st.blueprint;
   var staffLink = (ME.role === 'teacher' || ME.role === 'admin') ? '<a class="pl-btn ghost sm" href="placement-admin.html" style="margin-left:8px;">📊 Xem kết quả học sinh &amp; ngân hàng đề</a>' : '';
-  var steps = bp.sections.map(function (s) { return '<div class="pl-step"><div class="ic">' + s.icon + '</div><b>' + esc(s.title) + '</b><span>' + (s.key === 'writing' ? '2 bài viết' : s.questions + ' câu') + ' · ' + s.minutes + '′</span></div>'; }).join('');
+  var steps = bp.sections.map(function (s) { return '<div class="pl-step"><div class="ic">' + (window.ewtIcon ? window.ewtIcon({grammar:'pencil',vocab:'book',vocabulary:'book',reading:'reading',listening:'headphones',writing:'pencil'}[s.key] || 'target', 26) : '') + '</div><b>' + esc(s.title) + '</b><span>' + (s.key === 'writing' ? '2 bài viết' : s.questions + ' câu') + ' · ' + s.minutes + '′</span></div>'; }).join('');
   var hist = (st.history || []).map(function (h) { return '<div class="pl-hist"><span class="pl-lv">' + esc(h.level || '?') + '</span><div style="flex:1;min-width:150px"><b>' + (h.score != null ? h.score + '/100' : '') + '</b> <span class="pl-muted pl-small">· khoảng ' + esc(h.range || '') + ' · ' + fmtDate(h.finishedAt) + '</span></div><button class="pl-btn sm ghost" data-view="' + h.id + '">Xem lại</button></div>'; }).join('');
   var cta;
   if (st.canStart) cta = '<button class="pl-btn big" id="plStart">🚀 Bắt đầu làm bài</button>';
