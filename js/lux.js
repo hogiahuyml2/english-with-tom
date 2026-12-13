@@ -4,6 +4,23 @@
    - Tự áp dụng cho nội dung vẽ động bằng MutationObserver. Tắt: localStorage.setItem('ewt-emoji','keep'). */
 (function () {
   'use strict';
+  // rời trang mượt cho trình duyệt chưa có "chuyển trang liền mạch" (Firefox, Safari cũ): mờ nội dung ~0,18 giây rồi mới chuyển
+  (function () {
+    if ('onpageswap' in window) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target || a.hasAttribute('download')) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+      if (!/\.html$|\/$/.test(u.pathname)) return;
+      e.preventDefault(); document.body.classList.add('ewt-leaving');
+      setTimeout(function () { location.href = u.href; }, 180);
+    });
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) document.body.classList.remove('ewt-leaving'); });
+  })();
+
   try { if (localStorage.getItem('ewt-emoji') === 'keep') return; } catch (e) {}
   var file = (location.pathname.split('/').pop() || 'index.html');
   // trang mà emoji là NỘI DUNG / hình ảnh chính: chỉ làm sạch tiêu đề + nút, bỏ qua quy tắc "dòng bắt đầu bằng emoji"

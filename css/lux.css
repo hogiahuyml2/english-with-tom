@@ -216,3 +216,38 @@ dialog, .ewt-dlg, .modal, .modal-box { border-radius: 20px; }
 /* máy yếu / trang quản lý: bỏ làm mờ */
 html.fx-lite * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 @media (prefers-reduced-motion: reduce) { .btn, .card, .sh-grid a { transition: none; } }
+
+/* ───────── Chuyển trang & chuyển động mượt ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Chrome/Edge/Safari mới: chuyển trang liền mạch, thanh menu đứng yên, nội dung trượt nhẹ + mờ dần */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: ewt-header; }
+  #ewtBar { view-transition-name: ewt-bar; }
+  ::view-transition-group(ewt-header), ::view-transition-group(ewt-bar) { animation-duration: 0s; }
+  ::view-transition-old(root) { animation: ewtOut .22s cubic-bezier(.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: ewtIn .42s cubic-bezier(.22, .8, .24, 1) .06s both; }
+  @keyframes ewtOut { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes ewtIn { from { opacity: 0; transform: translateY(16px); } }
+
+  /* nội dung hiện dần theo thứ tự khi vào trang */
+  main > *, .container > .section-head, .sh-wrap > *, .hx > * { animation: ewtRise .6s cubic-bezier(.22, .8, .24, 1) both; }
+  main > *:nth-child(2), .sh-wrap > *:nth-child(2) { animation-delay: .06s; }
+  main > *:nth-child(3), .sh-wrap > *:nth-child(3) { animation-delay: .12s; }
+  main > *:nth-child(4), .sh-wrap > *:nth-child(4) { animation-delay: .18s; }
+  main > *:nth-child(n+5), .sh-wrap > *:nth-child(n+5) { animation-delay: .24s; }
+  @keyframes ewtRise { from { opacity: 0; transform: translateY(14px); } }
+  /* thẻ/ô xếp lưới hiện lần lượt */
+  .course-card, .sh-grid a, .promo, .feature, .stat-card, .ar-game { animation: ewtRise .55s cubic-bezier(.22, .8, .24, 1) both; }
+  .course-card:nth-child(2), .sh-grid a:nth-child(2), .stat-card:nth-child(2), .ar-game:nth-child(2) { animation-delay: .06s; }
+  .course-card:nth-child(3), .sh-grid a:nth-child(3), .stat-card:nth-child(3), .ar-game:nth-child(3) { animation-delay: .12s; }
+  .course-card:nth-child(4), .sh-grid a:nth-child(4), .stat-card:nth-child(4), .ar-game:nth-child(4) { animation-delay: .18s; }
+  .course-card:nth-child(n+5), .sh-grid a:nth-child(n+5), .ar-game:nth-child(n+5) { animation-delay: .24s; }
+
+  /* tương tác: nhấn lún nhẹ, rê chuột nâng lên, chuyển tab/chip mượt */
+  .btn, .vt-tab, .fpill, .nav-links a, .hx-tabs button, .sh-go, .promo-go { transition: transform .22s cubic-bezier(.22, .8, .24, 1), box-shadow .25s, background-color .25s, color .25s, border-color .25s; }
+  .btn:active, .vt-tab:active, .fpill:active, .sh-go:active, .promo-go:active, .hx-tabs button:active { transform: scale(.96); }
+  .sh-grid a:active, .course-card:active, .ar-game:active { transform: scale(.985); }
+  .nav-dropdown-menu, .notif-panel { transition: opacity .2s, transform .25s cubic-bezier(.22, .8, .24, 1); }
+  /* rời trang (trình duyệt chưa hỗ trợ chuyển trang liền mạch) */
+  body.ewt-leaving main, body.ewt-leaving .site-footer { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease-in, transform .18s ease-in; }
+}
