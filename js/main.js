@@ -94,7 +94,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     { href: 'aptis.html', label: 'APTIS', key: 'aptis' },
     { href: 'school.html', label: 'Tiếng Anh phổ thông', key: 'school' },
     { href: 'speaking.html', label: window.ewtIcon('mic', 15) + ' Luyện Speaking', key: 'speaking' },
-    { href: 'reading.html', label: window.ewtIcon('reading', 15) + ' Đọc hiểu A1–C1', key: 'reading-x' },
+    { href: 'reading.html', label: window.ewtIcon('reading', 15) + ' Đọc hiểu A1–C1', key: 'reading-x' },    { href: 'guides.html', label: window.ewtIcon('book', 15) + ' Hướng dẫn kỹ năng', key: 'guides' },
   ];
   var navItemsAfter = [
     { href: 'word-hub.html', label: 'Luyện từ', key: 'vocab' },
@@ -156,7 +156,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
           '<p>Nền tảng luyện thi KET, PET, FCE, APTIS và IELTS với hệ thống chấm điểm tự động.</p>' +
         '</div>' +
         '<div><h4>Chương trình</h4>' +
-          '<a href="ket.html">KET</a><a href="pet.html">PET</a><a href="fce.html">FCE</a><a href="aptis.html">APTIS</a><a href="ielts.html">IELTS</a><a href="school.html">Tiếng Anh phổ thông</a>' +
+          '<a href="ket.html">KET</a><a href="pet.html">PET</a><a href="fce.html">FCE</a><a href="aptis.html">APTIS</a><a href="ielts.html">IELTS</a><a href="school.html">Tiếng Anh phổ thông</a><a href="guides.html">Hướng dẫn kỹ năng</a>' +
         '</div>' +
         '<div><h4>Tài khoản</h4>' +
           '<a href="login.html">Đăng nhập</a><a href="dashboard.html">Tiến trình học</a><a href="exercises.html">Ngân hàng đề</a><a href="assigned.html">Bài tập được giao</a>' +
