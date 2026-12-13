@@ -21,7 +21,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
 (function () {
   var saved = localStorage.getItem('ewt-theme');
   var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (saved === 'dark' || !saved) { // giao diện "Lụa Tím": mặc định nền tối (người dùng đã chọn sáng thì giữ nguyên)
+  if (saved === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
   // Bảng màu người dùng chọn (xem js/galaxy.js)
