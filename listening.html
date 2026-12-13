@@ -74,7 +74,7 @@ function home() {
   stopAudio(); L = null;
   var shown = LIST.filter(function (l) { return LV === 'all' || l.level === LV; });
   root.innerHTML = '<h1>🎧 Luyện Listening</h1><p class="ls-sub">Nghe, trả lời, được chấm ngay. Nộp bài xong mới xem lời thoại và nghe lại đúng đoạn có đáp án.</p>' +
-    '<div class="ls-chips">' + [['all', 'Tất cả'], ['A1', 'Mới học · A1'], ['A2', 'Dễ · A2'], ['B1', 'Vừa · B1'], ['B2', 'Khó · B2'], ['C1', 'Nâng cao · C1']].map(function (c) { return '<button data-lv="' + c[0] + '" class="' + (LV === c[0] ? 'on' : '') + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="ls-chips">' + [['all', 'Tất cả'], ['A1', 'Mới học · A1'], ['A2', 'Dễ · A2'], ['B1', 'Vừa · B1'], ['B2', 'Khó · B2'], ['C1', 'Nâng cao · C1']].filter(function (c) { return c[0] === 'all' || LIST.some(function (l) { return l.level === c[0]; }); }).map(function (c) { return '<button data-lv="' + c[0] + '" class="' + (LV === c[0] ? 'on' : '') + '">' + c[1] + '</button>'; }).join('') + '</div>' +
     '<div class="ls-list">' + (shown.map(function (l) {
       return '<button class="ls-card ls-item" data-open="' + esc(l.id) + '"><b>' + esc(l.title) + '</b><span class="ls-tag">' + esc(l.level) + '</span>' + (l.teacher ? '<span class="ls-tag">Thầy/cô soạn</span>' : '') +
         (l.best ? '<span class="ls-tag done">Cao nhất ' + l.best.pct + '%</span>' : '') + '<br><small>' + l.n + ' câu' + (l.dur ? ' · ' + mmss(l.dur) : '') + '</small></button>';
@@ -120,7 +120,7 @@ function questionHtml(q, i) {
 function lesson() {
   stopAudio();
   var head = '<p style="margin:0 0 6px"><a href="#" data-home>‹ Danh sách bài</a></p><h1 style="font-size:21px">' + esc(L.title) + '</h1><p class="ls-sub"><span class="ls-tag">' + esc(L.level) + '</span>' +
-    (L.source ? 'Nguồn: <a href="' + esc(L.source) + '" target="_blank" rel="noopener">VOA Learning English</a>' : (L.tts ? 'Bài tự soạn · giọng đọc tổng hợp' : '')) + '</p>';
+    (L.source ? 'Nguồn: <a href="' + esc(L.source) + '" target="_blank" rel="noopener">VOA Learning English</a>' : '') + '</p>';
   var modes = RES ? '' : '<div class="ls-chips"><button data-mode="exam" class="' + (MODE === 'exam' ? 'on' : '') + '">📝 Như đi thi (nghe 2 lần)</button><button data-mode="practice" class="' + (MODE === 'practice' ? 'on' : '') + '">🔁 Luyện tự do</button></div>';
   var score = RES ? '<div class="ls-card"><div class="ls-big">' + RES.score + '/' + RES.total + '</div><p class="ls-sub" style="text-align:center;margin:0">' + (RES.score === RES.total ? 'Tuyệt vời, đúng hết!' : 'Bấm “Nghe lại đoạn này” ở câu sai, vừa nghe vừa đọc lời thoại bên dưới nhé.') + '</p></div>' : '';
   var text = RES && RES.transcript.length ? '<div class="ls-card ls-text"><h3>📜 Lời thoại</h3>' + RES.transcript.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '';

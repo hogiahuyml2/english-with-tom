@@ -1,317 +1,5 @@
 [
  {
-  "id": "a1-new-friend",
-  "level": "A1",
-  "title": "Meeting a new friend",
-  "source": "",
-  "audio": "a1-new-friend.m4a",
-  "dur": 42,
-  "tts": true,
-  "transcript": [
-   "Mai: Hello! My name is Mai. What is your name?",
-   "Tom: Hi, Mai. I am Tom. Nice to meet you.",
-   "Mai: Nice to meet you too. Where are you from, Tom?",
-   "Tom: I am from England. I live in London. And you?",
-   "Mai: I am from Vietnam. I live in Hue.",
-   "Tom: Oh, Hue is a beautiful city. How old are you?",
-   "Mai: I am twelve years old. How old are you?",
-   "Tom: I am thirteen. I am a student at a big school.",
-   "Mai: Me too. I like my school. My favourite subject is English.",
-   "Tom: My favourite subject is music. I play the guitar."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "Where does Tom live?",
-    "why": "Tom nói: “I live in London.”",
-    "options": [
-     "In Hue",
-     "In London",
-     "In Vietnam"
-    ],
-    "answer": 1,
-    "from": 11.9,
-    "to": 17.6
-   },
-   {
-    "type": "mcq",
-    "q": "How old is Mai?",
-    "why": "Mai nói mình mười hai tuổi (twelve).",
-    "options": [
-     "Eleven",
-     "Twelve",
-     "Thirteen"
-    ],
-    "answer": 1,
-    "from": 23.8,
-    "to": 28.9
-   },
-   {
-    "type": "tf",
-    "q": "Tom is older than Mai.",
-    "why": "Tom mười ba tuổi, Mai mười hai tuổi, nên Tom lớn hơn.",
-    "answer": true,
-    "from": 23.8,
-    "to": 32.9
-   },
-   {
-    "type": "gap",
-    "q": "Mai’s favourite subject is ___.",
-    "why": "Môn yêu thích của Mai là tiếng Anh (English).",
-    "answer": [
-     "English"
-    ],
-    "from": 31.3,
-    "to": 38
-   },
-   {
-    "type": "mcq",
-    "q": "What does Tom play?",
-    "why": "Tom chơi guitar.",
-    "options": [
-     "The piano",
-     "Football",
-     "The guitar"
-    ],
-    "answer": 2,
-    "from": 36.3,
-    "to": 41.8
-   }
-  ]
- },
- {
-  "id": "a1-my-family",
-  "level": "A1",
-  "title": "My family",
-  "source": "",
-  "audio": "a1-my-family.m4a",
-  "dur": 40,
-  "tts": true,
-  "transcript": [
-   "Hello. My name is Lucy. I want to tell you about my family.",
-   "There are five people in my family: my mother, my father, my brother, my sister and me.",
-   "My father is a doctor. He works in a hospital. My mother is a teacher. She teaches children at a small school.",
-   "My brother is called Jack. He is sixteen. He likes football and he plays every weekend.",
-   "My sister is called Emma. She is seven. She has a little white cat. The cat’s name is Snow.",
-   "We have a small house with a garden. On Sundays, we eat lunch together in the garden. I love my family."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "How many people are in Lucy’s family?",
-    "why": "Có năm người: mẹ, bố, anh, em gái và Lucy.",
-    "options": [
-     "Four",
-     "Five",
-     "Six"
-    ],
-    "answer": 1,
-    "from": 4.2,
-    "to": 12.8
-   },
-   {
-    "type": "mcq",
-    "q": "What is Lucy’s mother’s job?",
-    "why": "Mẹ là giáo viên (teacher).",
-    "options": [
-     "A doctor",
-     "A teacher",
-     "A student"
-    ],
-    "answer": 1,
-    "from": 10.8,
-    "to": 20.6
-   },
-   {
-    "type": "tf",
-    "q": "Jack plays football at the weekend.",
-    "why": "Jack chơi bóng đá mỗi cuối tuần.",
-    "answer": true,
-    "from": 18.7,
-    "to": 27
-   },
-   {
-    "type": "gap",
-    "q": "Emma has a white ___.",
-    "why": "Emma có một con mèo trắng (cat).",
-    "answer": [
-     "cat"
-    ],
-    "from": 25.1,
-    "to": 33.7
-   },
-   {
-    "type": "mcq",
-    "q": "When does the family eat lunch in the garden?",
-    "why": "Họ ăn trưa ở vườn vào Chủ nhật.",
-    "options": [
-     "On Saturdays",
-     "On Sundays",
-     "Every day"
-    ],
-    "answer": 1,
-    "from": 31.8,
-    "to": 40.4
-   }
-  ]
- },
- {
-  "id": "a1-at-the-cafe",
-  "level": "A1",
-  "title": "At the café",
-  "source": "",
-  "audio": "a1-at-the-cafe.m4a",
-  "dur": 40,
-  "tts": true,
-  "transcript": [
-   "Waiter: Good morning. What would you like?",
-   "Anna: Good morning. A cup of tea, please.",
-   "Waiter: Would you like milk in your tea?",
-   "Anna: No, thank you. But I would like some sugar.",
-   "Waiter: Of course. Anything to eat?",
-   "Anna: Yes, a cheese sandwich, please. How much is it?",
-   "Waiter: The sandwich is three pounds and the tea is two pounds. That is five pounds in total.",
-   "Anna: Here you are. Five pounds.",
-   "Waiter: Thank you. Please sit down. I will bring your food in five minutes."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What does Anna want to drink?",
-    "why": "Anna gọi một tách trà (tea).",
-    "options": [
-     "Coffee",
-     "Tea",
-     "Orange juice"
-    ],
-    "answer": 1,
-    "from": 3.1,
-    "to": 8.3
-   },
-   {
-    "type": "tf",
-    "q": "Anna wants milk in her tea.",
-    "why": "Anna nói “No, thank you” với sữa, chỉ lấy đường.",
-    "answer": false,
-    "from": 6.7,
-    "to": 15.3
-   },
-   {
-    "type": "mcq",
-    "q": "What does Anna eat?",
-    "why": "Anna gọi bánh sandwich phô mai.",
-    "options": [
-     "A cheese sandwich",
-     "A chicken sandwich",
-     "A cake"
-    ],
-    "answer": 0,
-    "from": 17.4,
-    "to": 23.9
-   },
-   {
-    "type": "gap",
-    "q": "The tea costs ___ pounds.",
-    "why": "Trà giá hai bảng (two), bánh ba bảng, tổng năm bảng.",
-    "answer": [
-     "two",
-     "2"
-    ],
-    "from": 22.3,
-    "to": 31.3
-   },
-   {
-    "type": "mcq",
-    "q": "When will the waiter bring the food?",
-    "why": "Anh phục vụ nói sẽ mang đồ ăn trong năm phút.",
-    "options": [
-     "In two minutes",
-     "In five minutes",
-     "In ten minutes"
-    ],
-    "answer": 1,
-    "from": 32.7,
-    "to": 40.4
-   }
-  ]
- },
- {
-  "id": "a1-daily-routine",
-  "level": "A1",
-  "title": "A day in Ben’s life",
-  "source": "",
-  "audio": "a1-daily-routine.m4a",
-  "dur": 37,
-  "tts": true,
-  "transcript": [
-   "My name is Ben and I am a student. Let me tell you about my day.",
-   "I get up at half past six. I have a shower and then I have breakfast. I usually eat bread and an egg.",
-   "School starts at eight o’clock. I go to school by bike. It takes fifteen minutes.",
-   "I have lunch at school at twelve. After lunch, I have maths and art.",
-   "School finishes at three thirty. Then I play basketball with my friends in the park.",
-   "I get home at six o’clock. I do my homework, watch television and go to bed at ten."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What time does Ben get up?",
-    "why": "“Half past six” là 6:30.",
-    "options": [
-     "At six o’clock",
-     "At half past six",
-     "At seven o’clock"
-    ],
-    "answer": 1,
-    "from": 4.1,
-    "to": 13.5
-   },
-   {
-    "type": "mcq",
-    "q": "How does Ben go to school?",
-    "why": "Ben đi học bằng xe đạp (by bike).",
-    "options": [
-     "By bus",
-     "On foot",
-     "By bike"
-    ],
-    "answer": 2,
-    "from": 11.6,
-    "to": 19.7
-   },
-   {
-    "type": "gap",
-    "q": "After lunch, Ben has maths and ___.",
-    "why": "Sau bữa trưa là toán và mỹ thuật (art).",
-    "answer": [
-     "art"
-    ],
-    "from": 17.7,
-    "to": 25.1
-   },
-   {
-    "type": "tf",
-    "q": "Ben plays basketball after school.",
-    "why": "Sau giờ học Ben chơi bóng rổ ở công viên.",
-    "answer": true,
-    "from": 23.2,
-    "to": 31
-   },
-   {
-    "type": "mcq",
-    "q": "What time does Ben go to bed?",
-    "why": "Ben đi ngủ lúc mười giờ.",
-    "options": [
-     "At nine",
-     "At ten",
-     "At eleven"
-    ],
-    "answer": 1,
-    "from": 29.1,
-    "to": 37
-   }
-  ]
- },
- {
   "id": "a2-grass",
   "level": "A2",
   "title": "'Watching the Grass Grow' Is Not Fun",
@@ -873,325 +561,6 @@
      "sixty-seven",
      "sixty seven"
     ]
-   }
-  ]
- },
- {
-  "id": "a2-train-trip",
-  "level": "A2",
-  "title": "Planning a weekend trip",
-  "source": "",
-  "audio": "a2-train-trip.m4a",
-  "dur": 57,
-  "tts": true,
-  "transcript": [
-   "Sara: Mike, do you have any plans for the weekend?",
-   "Mike: Not yet. I was thinking about visiting my grandparents in Oxford.",
-   "Sara: That sounds nice. How are you going to get there?",
-   "Mike: By train. The journey takes about an hour and a half, and a ticket costs eighteen pounds.",
-   "Sara: Eighteen pounds! The coach is cheaper. It costs only nine pounds.",
-   "Mike: Yes, but the coach takes three hours, and it is often late. I prefer to be on time.",
-   "Sara: Fair enough. What time is your train on Saturday?",
-   "Mike: It leaves at ten past nine from platform four, so I must leave home at eight.",
-   "Sara: Take an umbrella. The weather forecast says it will rain in the afternoon.",
-   "Mike: Thanks for the warning. I will also bring a book for the journey."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "Where is Mike going this weekend?",
-    "why": "Mike đến Oxford để thăm ông bà.",
-    "options": [
-     "To London",
-     "To Oxford",
-     "To Cambridge"
-    ],
-    "answer": 1,
-    "from": 3,
-    "to": 10.9
-   },
-   {
-    "type": "mcq",
-    "q": "Why does Mike not take the coach?",
-    "why": "Xe khách mất ba giờ và hay trễ.",
-    "options": [
-     "It is too expensive",
-     "It is slow and often late",
-     "It is not comfortable"
-    ],
-    "answer": 1,
-    "from": 26.5,
-    "to": 36
-   },
-   {
-    "type": "gap",
-    "q": "The train leaves from platform ___.",
-    "why": "Tàu rời từ sân ga số bốn (four).",
-    "answer": [
-     "four",
-     "4"
-    ],
-    "from": 38.5,
-    "to": 46.9
-   },
-   {
-    "type": "tf",
-    "q": "Mike must leave home at nine o’clock.",
-    "why": "Mike phải rời nhà lúc tám giờ.",
-    "answer": false,
-    "from": 38.5,
-    "to": 46.9
-   },
-   {
-    "type": "mcq",
-    "q": "What does Sara tell Mike to take?",
-    "why": "Dự báo thời tiết có mưa nên Sara bảo mang ô.",
-    "options": [
-     "A coat",
-     "An umbrella",
-     "Some food"
-    ],
-    "answer": 1,
-    "from": 45.3,
-    "to": 51.9
-   }
-  ]
- },
- {
-  "id": "a2-lost-phone",
-  "level": "A2",
-  "title": "A lost phone",
-  "source": "",
-  "audio": "a2-lost-phone.m4a",
-  "dur": 53,
-  "tts": true,
-  "transcript": [
-   "Officer: Good afternoon. How can I help you?",
-   "Linh: Hello. I think I left my phone on the bus this morning.",
-   "Officer: Which bus was it, and what time did you get off?",
-   "Linh: It was the number twelve bus. I got off at about quarter to nine near the library.",
-   "Officer: Can you describe your phone?",
-   "Linh: It is a black phone with a blue case. There is a small crack in the corner of the screen.",
-   "Officer: Is there anything inside the case?",
-   "Linh: Yes, my student card and a photo of my dog.",
-   "Officer: Let me check our list. Ah, a driver handed in a black phone an hour ago.",
-   "Linh: That is wonderful! Can I collect it now?",
-   "Officer: Yes, but you need to show your student card. Please fill in this form first."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "Where did Linh lose her phone?",
-    "why": "Linh nghĩ mình để quên điện thoại trên xe buýt.",
-    "options": [
-     "In a shop",
-     "On a bus",
-     "At the library"
-    ],
-    "answer": 1,
-    "from": 3.5,
-    "to": 9.5
-   },
-   {
-    "type": "mcq",
-    "q": "What colour is the phone case?",
-    "why": "Điện thoại màu đen, ốp lưng màu xanh dương.",
-    "options": [
-     "Black",
-     "Red",
-     "Blue"
-    ],
-    "answer": 2,
-    "from": 21.1,
-    "to": 28.6
-   },
-   {
-    "type": "gap",
-    "q": "Linh’s phone has a small ___ in the corner of the screen.",
-    "why": "Màn hình có một vết nứt nhỏ (crack).",
-    "answer": [
-     "crack"
-    ],
-    "from": 21.1,
-    "to": 28.6
-   },
-   {
-    "type": "tf",
-    "q": "A bus driver gave the phone to the office.",
-    "why": "Một tài xế đã nộp lại chiếc điện thoại màu đen.",
-    "answer": true,
-    "from": 34.5,
-    "to": 42.9
-   },
-   {
-    "type": "mcq",
-    "q": "What must Linh show to get her phone back?",
-    "why": "Cô ấy cần xuất trình thẻ sinh viên.",
-    "options": [
-     "Her passport",
-     "Her student card",
-     "A photo of the phone"
-    ],
-    "answer": 1,
-    "from": 44.7,
-    "to": 52.9
-   }
-  ]
- },
- {
-  "id": "a2-school-club",
-  "level": "A2",
-  "title": "Joining a school club",
-  "source": "",
-  "audio": "a2-school-club.m4a",
-  "dur": 50,
-  "tts": true,
-  "transcript": [
-   "Welcome back, everyone. I have some news about the clubs at our school this term.",
-   "The drama club meets on Mondays after school, in the main hall. This term, the students will perform a short play about a lost dog.",
-   "The chess club is on Wednesdays at lunchtime in room twelve. It is free, and beginners are very welcome.",
-   "The cooking club is new this year. It meets on Thursdays and costs five pounds a month for the food. Please bring an apron.",
-   "If you want to join a club, write your name on the list outside the office before Friday.",
-   "Remember that you can only join two clubs, because we want you to have enough time for homework."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "When does the drama club meet?",
-    "why": "Câu lạc bộ kịch họp vào thứ Hai sau giờ học.",
-    "options": [
-     "On Mondays",
-     "On Wednesdays",
-     "On Thursdays"
-    ],
-    "answer": 0,
-    "from": 6.3,
-    "to": 18.6
-   },
-   {
-    "type": "mcq",
-    "q": "The chess club is…",
-    "why": "Câu lạc bộ cờ vua miễn phí và người mới rất được chào đón.",
-    "options": [
-     "only for good players",
-     "free for everyone",
-     "five pounds a month"
-    ],
-    "answer": 1,
-    "from": 16.6,
-    "to": 26.8
-   },
-   {
-    "type": "gap",
-    "q": "Students in the cooking club should bring an ___.",
-    "why": "Cần mang tạp dề (apron).",
-    "answer": [
-     "apron"
-    ],
-    "from": 24.8,
-    "to": 36.6
-   },
-   {
-    "type": "tf",
-    "q": "Students must write their name on the list before Friday.",
-    "why": "Hạn đăng ký là trước thứ Sáu.",
-    "answer": true,
-    "from": 34.6,
-    "to": 43.4
-   },
-   {
-    "type": "mcq",
-    "q": "How many clubs can a student join?",
-    "why": "Chỉ được tham gia tối đa hai câu lạc bộ.",
-    "options": [
-     "One",
-     "Two",
-     "Three"
-    ],
-    "answer": 1,
-    "from": 41.4,
-    "to": 50.3
-   }
-  ]
- },
- {
-  "id": "a2-hotel-booking",
-  "level": "A2",
-  "title": "Booking a hotel room",
-  "source": "",
-  "audio": "a2-hotel-booking.m4a",
-  "dur": 57,
-  "tts": true,
-  "transcript": [
-   "Receptionist: Sunrise Hotel, good morning. How can I help?",
-   "Mr Park: Hello. I would like to book a room for two nights, please.",
-   "Receptionist: Certainly. What dates would you like?",
-   "Mr Park: From the fourteenth of June to the sixteenth of June.",
-   "Receptionist: I have a double room with a sea view for seventy pounds a night, or a smaller room without a view for fifty-five.",
-   "Mr Park: The smaller room is fine. Is breakfast included?",
-   "Receptionist: Breakfast is not included, but you can add it for eight pounds a day.",
-   "Mr Park: Yes, please add it. Also, is there a car park?",
-   "Receptionist: Yes, it is free for hotel guests. Can I have your name and phone number?",
-   "Mr Park: It is Park, P-A-R-K, and my number is oh seven seven, four five six, two nine one."
-  ],
-  "questions": [
-   {
-    "type": "gap",
-    "q": "Mr Park wants a room for ___ nights.",
-    "why": "Ông muốn đặt phòng hai đêm (two).",
-    "answer": [
-     "two",
-     "2"
-    ],
-    "from": 3.9,
-    "to": 11.1
-   },
-   {
-    "type": "mcq",
-    "q": "Which room does Mr Park choose?",
-    "why": "Ông chọn phòng nhỏ hơn, không có view, giá 55 bảng.",
-    "options": [
-     "The double room with a sea view",
-     "The smaller room",
-     "A family room"
-    ],
-    "answer": 1,
-    "from": 25.3,
-    "to": 32
-   },
-   {
-    "type": "mcq",
-    "q": "How much is breakfast?",
-    "why": "Bữa sáng thêm tám bảng mỗi ngày.",
-    "options": [
-     "Five pounds a day",
-     "Eight pounds a day",
-     "It is free"
-    ],
-    "answer": 1,
-    "from": 30.4,
-    "to": 37.2
-   },
-   {
-    "type": "tf",
-    "q": "The hotel car park is free for guests.",
-    "why": "Bãi đỗ xe miễn phí cho khách.",
-    "answer": true,
-    "from": 41.1,
-    "to": 48.8
-   },
-   {
-    "type": "mcq",
-    "q": "What does the receptionist ask for at the end?",
-    "why": "Lễ tân hỏi tên và số điện thoại.",
-    "options": [
-     "His passport",
-     "His name and phone number",
-     "His credit card"
-    ],
-    "answer": 1,
-    "from": 41.1,
-    "to": 48.8
    }
   ]
  },
@@ -1770,409 +1139,6 @@
      "A lack of electricity"
     ],
     "answer": 1
-   }
-  ]
- },
- {
-  "id": "b1-volunteering",
-  "level": "B1",
-  "title": "Volunteering at an animal shelter",
-  "source": "",
-  "audio": "b1-volunteering.m4a",
-  "dur": 66,
-  "tts": true,
-  "transcript": [
-   "Presenter: Today we are talking to Hannah, a seventeen-year-old student who volunteers at an animal shelter. Hannah, how did you start?",
-   "Hannah: Well, my neighbour works there, and she said they always need extra help at weekends. I was a bit nervous at first because I had never looked after anything bigger than a goldfish.",
-   "Presenter: So what do you actually do?",
-   "Hannah: Mainly I clean the cages, feed the animals and take the dogs for walks. The best part is when a dog that nobody wanted finally finds a family.",
-   "Presenter: Is there anything you find difficult?",
-   "Hannah: Honestly, saying goodbye. Last month I looked after a small brown dog called Biscuit for six weeks. When he left, I cried all evening, although I was really happy for him.",
-   "Presenter: Would you recommend volunteering to other teenagers?",
-   "Hannah: Definitely. It has taught me to be more patient, and it looks good on my university application too. You do not need any experience. You only need to be reliable and kind.",
-   "Presenter: Thank you, Hannah. If you would like to help, the shelter is open to volunteers aged sixteen and over."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "How did Hannah find out about the shelter?",
-    "why": "Hàng xóm của Hannah làm ở đó và nói họ cần thêm người giúp.",
-    "options": [
-     "From a school poster",
-     "From her neighbour",
-     "From the internet"
-    ],
-    "answer": 1,
-    "from": 7.6,
-    "to": 19.6
-   },
-   {
-    "type": "mcq",
-    "q": "What does Hannah like best about the work?",
-    "why": "Cô thích nhất lúc một chú chó không ai nhận cuối cùng có gia đình.",
-    "options": [
-     "Walking the dogs",
-     "Cleaning the cages",
-     "Seeing animals find a family"
-    ],
-    "answer": 2,
-    "from": 20.5,
-    "to": 31.2
-   },
-   {
-    "type": "gap",
-    "q": "Hannah looked after a dog called ___ for six weeks.",
-    "why": "Chú chó tên Biscuit.",
-    "answer": [
-     "Biscuit"
-    ],
-    "from": 32.4,
-    "to": 45.5
-   },
-   {
-    "type": "tf",
-    "q": "Hannah thinks volunteers need to have experience.",
-    "why": "Cô nói không cần kinh nghiệm, chỉ cần đáng tin và tử tế.",
-    "answer": false,
-    "from": 47.3,
-    "to": 59.9
-   },
-   {
-    "type": "mcq",
-    "q": "What is the minimum age for volunteers?",
-    "why": "Tình nguyện viên từ mười sáu tuổi trở lên.",
-    "options": [
-     "Fourteen",
-     "Sixteen",
-     "Eighteen"
-    ],
-    "answer": 1,
-    "from": 58.3,
-    "to": 66.4
-   },
-   {
-    "type": "mcq",
-    "q": "Hannah says volunteering has helped her to become more…",
-    "why": "Cô nói việc này giúp cô kiên nhẫn hơn (patient).",
-    "options": [
-     "patient",
-     "confident",
-     "creative"
-    ],
-    "answer": 0,
-    "from": 47.3,
-    "to": 59.9
-   }
-  ]
- },
- {
-  "id": "b1-weather-report",
-  "level": "B1",
-  "title": "The weekend weather forecast",
-  "source": "",
-  "audio": "b1-weather-report.m4a",
-  "dur": 50,
-  "tts": true,
-  "transcript": [
-   "Good evening, and here is the weather forecast for the weekend.",
-   "Saturday will begin cold and foggy across most of the country, with temperatures only around three degrees at dawn. By mid-morning, the fog should clear and the sun will come out in the south.",
-   "In the north, however, expect heavy rain from lunchtime, and strong winds on the coast. If you are planning a day at the beach, I would stay at home.",
-   "Sunday will be much brighter everywhere. Temperatures will rise to twelve degrees in the afternoon, which is quite warm for this time of year.",
-   "Looking ahead to next week, a band of cloud is moving in from the west. Monday will be dry, but rain returns on Tuesday and we may even see some snow on high ground by Thursday.",
-   "So, if you are going for a walk in the hills this weekend, take warm clothes and a waterproof coat. That is all from me. Goodnight."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What will the weather be like on Saturday morning?",
-    "why": "Sáng thứ Bảy lạnh và có sương mù.",
-    "options": [
-     "Hot and sunny",
-     "Cold and foggy",
-     "Windy and rainy"
-    ],
-    "answer": 1,
-    "from": 2.9,
-    "to": 15.2
-   },
-   {
-    "type": "mcq",
-    "q": "Where will it rain heavily on Saturday?",
-    "why": "Mưa to ở miền Bắc từ trưa.",
-    "options": [
-     "In the south",
-     "On the east coast",
-     "In the north"
-    ],
-    "answer": 2,
-    "from": 13.3,
-    "to": 24.4
-   },
-   {
-    "type": "gap",
-    "q": "On Sunday the temperature will rise to ___ degrees.",
-    "why": "Chủ nhật nhiệt độ lên mười hai độ (twelve).",
-    "answer": [
-     "twelve",
-     "12"
-    ],
-    "from": 22.5,
-    "to": 32.3
-   },
-   {
-    "type": "tf",
-    "q": "It will rain on Monday.",
-    "why": "Thứ Hai khô ráo, mưa quay lại vào thứ Ba.",
-    "answer": false,
-    "from": 30.3,
-    "to": 42.8
-   },
-   {
-    "type": "mcq",
-    "q": "What does the forecaster advise people who go walking in the hills?",
-    "why": "Nên mang quần áo ấm và áo mưa.",
-    "options": [
-     "To stay at home",
-     "To take warm and waterproof clothes",
-     "To go in the afternoon"
-    ],
-    "answer": 1,
-    "from": 40.8,
-    "to": 50.3
-   }
-  ]
- },
- {
-  "id": "b1-job-interview",
-  "level": "B1",
-  "title": "A part-time job interview",
-  "source": "",
-  "audio": "b1-job-interview.m4a",
-  "dur": 65,
-  "tts": true,
-  "transcript": [
-   "Manager: Thanks for coming in, Daniel. You are applying for the Saturday job in our bookshop, is that right?",
-   "Daniel: Yes, that is right. I am sixteen and I am still at school, so weekends are the only time I am free.",
-   "Manager: Have you worked anywhere before?",
-   "Daniel: Not in a shop, but I delivered newspapers for a year before school every morning. I never missed a day.",
-   "Manager: That shows you are reliable. Why do you want to work with books?",
-   "Daniel: I read a lot, especially detective stories, and I enjoy recommending books to my friends.",
-   "Manager: Good. The job is from nine until five, with a one-hour lunch break. The pay is seven pounds fifty an hour. Does that suit you?",
-   "Daniel: Yes, that is fine. Will I have to use the till?",
-   "Manager: Yes, but we will show you how on your first day. You will also need to wear a black shirt. Can you start next Saturday?",
-   "Daniel: Yes, I can. Thank you very much."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "Why can Daniel only work at weekends?",
-    "why": "Cậu vẫn đang đi học nên chỉ rảnh cuối tuần.",
-    "options": [
-     "He has another job",
-     "He is still at school",
-     "He lives far away"
-    ],
-    "answer": 1,
-    "from": 6.2,
-    "to": 16.3
-   },
-   {
-    "type": "mcq",
-    "q": "What work experience does Daniel have?",
-    "why": "Cậu từng giao báo mỗi sáng trong một năm.",
-    "options": [
-     "Working in a café",
-     "Delivering newspapers",
-     "Looking after children"
-    ],
-    "answer": 1,
-    "from": 17.1,
-    "to": 26.8
-   },
-   {
-    "type": "gap",
-    "q": "The job pays seven pounds ___ an hour.",
-    "why": "Lương 7,50 bảng một giờ (fifty).",
-    "answer": [
-     "fifty",
-     "50"
-    ],
-    "from": 37.3,
-    "to": 47.7
-   },
-   {
-    "type": "tf",
-    "q": "Daniel already knows how to use the till.",
-    "why": "Quản lý nói sẽ chỉ cách dùng máy tính tiền vào ngày đầu.",
-    "answer": false,
-    "from": 46.1,
-    "to": 61
-   },
-   {
-    "type": "mcq",
-    "q": "What must Daniel wear?",
-    "why": "Cậu cần mặc áo sơ mi đen.",
-    "options": [
-     "A black shirt",
-     "A white apron",
-     "A name badge"
-    ],
-    "answer": 0,
-    "from": 50.9,
-    "to": 61
-   }
-  ]
- },
- {
-  "id": "b1-recycling-talk",
-  "level": "B1",
-  "title": "A talk about recycling at school",
-  "source": "",
-  "audio": "b1-recycling-talk.m4a",
-  "dur": 63,
-  "tts": true,
-  "transcript": [
-   "Good morning, everyone. Today I would like to talk to you about what we do with our rubbish at school.",
-   "Last year, our school produced about forty tonnes of waste. Surprisingly, almost half of that was paper, and a lot of it had been used only once.",
-   "To improve this, the student council has decided to introduce three coloured bins in every classroom. The blue bin is for paper, the green bin is for plastic bottles, and the black bin is for everything else.",
-   "We have also stopped selling drinks in plastic cups in the canteen. Instead, you can buy a reusable bottle for two pounds and fill it with water for free.",
-   "Our target is to cut the amount of waste by thirty per cent before the end of the year. The class that recycles the most will win a trip to the science museum.",
-   "Thank you for listening, and please remember: the planet is the only home we have."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What made up almost half of the school’s waste?",
-    "why": "Gần một nửa rác thải là giấy.",
-    "options": [
-     "Plastic",
-     "Paper",
-     "Food"
-    ],
-    "answer": 1,
-    "from": 6.7,
-    "to": 19.8
-   },
-   {
-    "type": "mcq",
-    "q": "What goes in the green bin?",
-    "why": "Thùng xanh lá dành cho chai nhựa.",
-    "options": [
-     "Paper",
-     "Plastic bottles",
-     "Food waste"
-    ],
-    "answer": 1,
-    "from": 17.8,
-    "to": 34.5
-   },
-   {
-    "type": "gap",
-    "q": "A reusable bottle in the canteen costs ___ pounds.",
-    "why": "Chai dùng lại giá hai bảng (two).",
-    "answer": [
-     "two",
-     "2"
-    ],
-    "from": 32.5,
-    "to": 45.6
-   },
-   {
-    "type": "tf",
-    "q": "The school wants to reduce waste by half.",
-    "why": "Mục tiêu là giảm ba mươi phần trăm, không phải một nửa.",
-    "answer": false,
-    "from": 43.6,
-    "to": 56.7
-   },
-   {
-    "type": "mcq",
-    "q": "What is the prize for the best class?",
-    "why": "Lớp tái chế nhiều nhất được đi bảo tàng khoa học.",
-    "options": [
-     "A party",
-     "A trip to the science museum",
-     "A day off school"
-    ],
-    "answer": 1,
-    "from": 43.6,
-    "to": 56.7
-   }
-  ]
- },
- {
-  "id": "b1-museum-guide",
-  "level": "B1",
-  "title": "A visit to the city museum",
-  "source": "",
-  "audio": "b1-museum-guide.m4a",
-  "dur": 51,
-  "tts": true,
-  "transcript": [
-   "Welcome to the City Museum. My name is Rachel, and I will be your guide this morning.",
-   "The museum was built in eighteen sixty-two as a library, but it became a museum after the Second World War. We have over twelve thousand objects, but only about a tenth are on show at one time.",
-   "We will start on the ground floor with the Roman gallery. Here you can see coins, pots and a beautiful floor made from tiny coloured stones. It was found by builders in a local garden in nineteen seventy.",
-   "Then we will go upstairs to the toy collection, which is very popular with children. It includes a wooden horse more than a hundred and fifty years old.",
-   "Please do not touch the objects, and you may take photographs, but without a flash. The café is on the first floor and it closes at four.",
-   "The tour will take about an hour. If you have any questions, please ask me at any time."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What was the museum building originally?",
-    "why": "Toà nhà được xây năm 1862 làm thư viện.",
-    "options": [
-     "A school",
-     "A library",
-     "A hospital"
-    ],
-    "answer": 1,
-    "from": 4.3,
-    "to": 17.3
-   },
-   {
-    "type": "mcq",
-    "q": "What will the group see first?",
-    "why": "Họ bắt đầu ở tầng trệt với phòng trưng bày La Mã.",
-    "options": [
-     "The Roman gallery",
-     "The toy collection",
-     "The café"
-    ],
-    "answer": 0,
-    "from": 15.3,
-    "to": 29
-   },
-   {
-    "type": "gap",
-    "q": "The Roman floor was found by ___ in a garden.",
-    "why": "Sàn khảm được thợ xây (builders) tìm thấy trong một khu vườn.",
-    "answer": [
-     "builders"
-    ],
-    "from": 15.3,
-    "to": 29
-   },
-   {
-    "type": "tf",
-    "q": "Visitors may take photographs with a flash.",
-    "why": "Được chụp ảnh nhưng không dùng đèn flash.",
-    "answer": false,
-    "from": 35.6,
-    "to": 46
-   },
-   {
-    "type": "mcq",
-    "q": "How long will the tour last?",
-    "why": "Chuyến tham quan kéo dài khoảng một giờ.",
-    "options": [
-     "About thirty minutes",
-     "About an hour",
-     "About two hours"
-    ],
-    "answer": 1,
-    "from": 44.1,
-    "to": 50.9
    }
   ]
  },
@@ -2789,790 +1755,669 @@
   ]
  },
  {
-  "id": "b2-remote-work",
-  "level": "B2",
-  "title": "Working from home: pros and cons",
-  "source": "",
-  "audio": "b2-remote-work.m4a",
-  "dur": 77,
-  "tts": true,
+  "id": "a2-holiday",
+  "level": "A2",
+  "title": "Talking about the holidays",
+  "source": "https://learningenglish.voanews.com/a/questions-answers-about-holiday-activities/6904240.html",
+  "audio": "a2-holiday.m4a",
+  "dur": 286,
   "transcript": [
-   "Host: Since the pandemic, millions of people have started working from home. Dr Evans, a researcher in workplace psychology, joins us to discuss whether this is really a good thing.",
-   "Dr Evans: Thanks for having me. I would say the answer is: it depends. Many employees tell us they are more productive at home, mainly because there are fewer interruptions and no tiring commute.",
-   "Host: So the benefits are clear.",
-   "Dr Evans: Up to a point. The problem is that the boundary between work and private life becomes blurred. People answer emails at ten at night and find it hard to switch off. In our survey, almost forty per cent said they worked longer hours at home than in the office.",
-   "Host: What about the social side?",
-   "Dr Evans: That is the biggest drawback, especially for younger staff. They miss the casual conversations by the coffee machine, which is where people often learn the unwritten rules of a job and build friendships.",
-   "Host: Is there a solution?",
-   "Dr Evans: Most experts now recommend a hybrid model: two or three days at home, the rest in the office. That way, people keep the flexibility without losing contact with their colleagues.",
-   "Host: Dr Evans, thank you very much."
+   "Imagine you are talking to an American. You are curious to know about what they did during the holidays of Christmas and New Year’s. How can you ask about these or other holidays? How can you build a discussion about the holiday season?",
+   "In this Everyday Grammar, we will explore how you can form common questions and answers about the holidays.",
+   "Let’s start with some important terms and ideas.",
+   "Holidays",
+   "The Christmas and New Year’s holidays are important in the United States. Common good wishes during the season include “Merry Christmas” and “Happy New Year!”",
+   "But how do you build a discussion around the subject of such holidays?",
+   "You can start with yes or no questions, which involve the helping verb “do.” The structure is generally:",
+   "Do+ subject + celebrate + the holiday.",
+   "For example, you might ask",
+   "Do you celebrate Christmas?",
+   "Or",
+   "Do you celebrate New Year’s Eve?",
+   "The person you ask these questions to might answer with a yes or a no.",
+   "Both answers can lead to interesting discussions. But for the sake of today’s report, let’s assume the answer is “yes.”",
+   "Open-ended questions",
+   "You can follow up with more detailed questions about what the person did for Christmas and New Year’s.",
+   "You might need to ask open-ended questions – questions that are not asking for a yes or no answer.",
+   "The word “what” is often commonly used to ask open-ended questions about basic actions. We combine “what” with the helping verb “do” to form the following structure:",
+   "What + do + subject + do + rest of the sentence",
+   "Notice that the verb “do” appears twice in the structure. Here is how one might use this structure to ask about holiday activities:",
+   "What did you do for Christmas?",
+   "or",
+   "What did you do on New Year’s Eve?",
+   "Note that the first example of “do” is in its past tense form – “what did...” This is because we are asking about an event in the past.",
+   "Answers",
+   "You could hear answers that go in a few different directions. One of the most common answers will involve the simple past forms of the verbs go, see, or visit.",
+   "For example, a person might say “I went to my grandparent’s house,” or “We saw our cousins,” or “We visited my brother.”",
+   "Note that the person could be speaking for themselves and use the subject pronoun “I,” or they could be speaking for their family and use the subject pronoun “we.”",
+   "Practice",
+   "Now let’s work with these ideas.",
+   "Ask a yes or no question about the holiday Hanukkah. It is a Jewish holiday around the end of the year.",
+   "Pause the audio to consider your answer.",
+   "Here is one possible answer:",
+   "Do you celebrate Hanukkah?",
+   "For this next question, imagine that you celebrated New Year’s Eve in New York City’s Times Square. How would you use the verb “see” if someone asked you about what you did?",
+   "Pause the audio to consider your answer.",
+   "Here are a few possible answers:",
+   "I saw crowds and decorations.",
+   "Or,",
+   "I saw the ball drop.",
+   "There are, of course, other answers. What is important is that you use the past form “saw,” as in “I saw...”",
+   "The next time you hear Americans discuss the holiday season, pay careful attention to the kinds of questions and answers that they give. Such questions and answers are not only useful for talking about holidays but for many other activities as well!",
+   "I’m John Russell.",
+   "John Russell wrote this lesson for VOA Learning English."
   ],
   "questions": [
    {
     "type": "mcq",
-    "q": "According to Dr Evans, why are many people more productive at home?",
-    "why": "Ít bị gián đoạn và không phải đi lại mệt mỏi.",
+    "q": "Which helping verb is used in a yes/no question about celebrating a holiday?",
     "options": [
-     "They work longer hours",
-     "There are fewer interruptions",
-     "They have better equipment"
+     "Do",
+     "Be",
+     "Have"
     ],
-    "answer": 1,
-    "from": 12.2,
-    "to": 25.8
+    "answer": 0,
+    "why": "Cấu trúc: Do + subject + celebrate + the holiday.",
+    "from": 49.3,
+    "to": 79.5
    },
    {
     "type": "mcq",
-    "q": "What is the problem with working from home mentioned in the survey?",
-    "why": "Gần 40% nói họ làm nhiều giờ hơn ở nhà so với ở văn phòng.",
+    "q": "Which question asks about something in the past?",
     "options": [
-     "People sleep too much",
-     "People often work longer hours",
-     "People spend too much money"
+     "What did you do for Christmas?",
+     "Do you celebrate Christmas?",
+     "What you do at Christmas?"
     ],
-    "answer": 1,
-    "from": 26.9,
-    "to": 44
+    "answer": 0,
+    "why": "“did” là quá khứ của “do”.",
+    "from": 126.30000000000001,
+    "to": 162.3
    },
    {
     "type": "tf",
-    "q": "Dr Evans thinks the social side is the least serious drawback.",
-    "why": "Ông gọi đó là nhược điểm lớn nhất.",
+    "q": "A “no” answer cannot lead to an interesting discussion.",
     "answer": false,
-    "from": 45.4,
-    "to": 59.4
+    "why": "Cả “yes” và “no” đều có thể mở ra cuộc trò chuyện thú vị.",
+    "from": 73.5,
+    "to": 95.4
+   },
+   {
+    "type": "mcq",
+    "q": "Which verbs are common in past-tense answers about the holidays?",
+    "options": [
+     "go, see, visit",
+     "eat, drink, sleep",
+     "buy, sell, pay"
+    ],
+    "answer": 0,
+    "why": "Ví dụ: I went to…, We saw…, We visited….",
+    "from": 158.1,
+    "to": 186.3
    },
    {
     "type": "gap",
-    "q": "Younger staff miss the casual conversations by the coffee ___.",
-    "why": "Những cuộc trò chuyện bên máy pha cà phê (machine).",
+    "q": "If you were in Times Square, you could say: “I ___ the ball drop.”",
     "answer": [
-     "machine"
+     "saw"
     ],
-    "from": 45.4,
-    "to": 59.4
-   },
-   {
-    "type": "mcq",
-    "q": "What do most experts recommend?",
-    "why": "Mô hình kết hợp: vài ngày ở nhà, còn lại ở văn phòng.",
-    "options": [
-     "Working only at home",
-     "A hybrid model",
-     "Returning to the office full time"
-    ],
-    "answer": 1,
-    "from": 60.3,
-    "to": 73.5
-   },
-   {
-    "type": "mcq",
-    "q": "What does “switch off” mean in this context?",
-    "why": "“Switch off” ở đây là ngừng nghĩ về công việc để nghỉ ngơi.",
-    "options": [
-     "Turn off the computer",
-     "Stop thinking about work",
-     "Leave the house"
-    ],
-    "answer": 1,
-    "from": 26.9,
-    "to": 44
+    "why": "Dạng quá khứ của see là saw.",
+    "from": 243.9,
+    "to": 261.5
    }
   ]
  },
  {
-  "id": "b2-sleep-science",
-  "level": "B2",
-  "title": "Why teenagers need more sleep",
-  "source": "",
-  "audio": "b2-sleep-science.m4a",
-  "dur": 65,
-  "tts": true,
+  "id": "b1-spread-thin",
+  "level": "B1",
+  "title": "“Spread ourselves too thin”",
+  "source": "https://learningenglish.voanews.com/a/sometimes-we-spread-ourself-too-thin-/7940837.html",
+  "audio": "b1-spread-thin.m4a",
+  "dur": 209,
   "transcript": [
-   "Most parents know that teenagers love sleeping late. What fewer people realise is that this is not laziness. It is biology.",
-   "During adolescence, the body clock shifts. The hormone melatonin, which makes us feel sleepy, is released about two hours later than in children or adults. A teenager who is wide awake at midnight is behaving quite naturally.",
-   "The trouble is that school usually starts early. Researchers estimate that teenagers need between eight and ten hours of sleep each night, but the average is closer to seven.",
-   "Lack of sleep does not only make you tired. It affects memory, concentration and mood, and it has even been linked to a greater risk of accidents.",
-   "Several schools in the United States have experimented with starting lessons an hour later. In one district, exam results improved and the number of car accidents involving teenage drivers fell.",
-   "In the meantime, experts advise teenagers to avoid screens for an hour before bed, because the light from a phone can delay the release of melatonin even further."
+   "And now, Words and Their Stories, from VOA Learning English.",
+   "Today we talk about our busy lives. Many people have family and work responsibilities. We might have religious or community activities. Taking care of our health is also important. And let’s not forget about our personal projects, our interests, and our friendships.",
+   "With everything on our plate, it is easy to feel overwhelmed, overextended, and overcommitted.",
+   "However, if we try to do too much, we may spread ourselves too thin. This expression means we have taken on too much. We are pushed to the limit.",
+   "People who are spread too thin, take on too many jobs, projects, or goals. The heavy load requires more energy or attention than they possess.",
+   "If we work on many projects simultaneously, or at the same time, it is possible that none will get done well, if they get done at all. And it is possible such multitasking could stress us out.",
+   "Being spread too thin can also be described as biting off more than we can chew. When we bite off more than we can chew, we attempt to do more than is possible.",
+   "Here is a VOA Learning English English in a Minute video explaining the idiom \"to bite off more than you can chew.\"",
+   "Now, let’s hear these some of these terms and expressions used in a conversation.",
+   "A: So, how are your classes going?",
+   "B: Not great. Many of my best students are failing my course. They all missed an important deadline for a project.",
+   "A: That's strange. What else do they have going on?",
+   "B: A lot! They are all performing in the same play. So, they have had rehearsals every night for the past month. And many have part-time jobs as well.",
+   "A: Sounds like they’ve spread themselves too thin. They’ve got too much going on.",
+   "B: I think you’re right.",
+   "A: So, what are you going to do?",
+   "B: Well, first I’ll extend the deadline. And then I’m going to warn them about biting off more than they can chew.",
+   "And that’s all the time we have for this Words and Their Stories.",
+   "Until next time, I’m Anna Matteo.",
+   "Anna Matteo wrote this story for VOA Learning English."
   ],
   "questions": [
    {
     "type": "mcq",
-    "q": "Why do teenagers often stay awake late?",
-    "why": "Đồng hồ sinh học thay đổi: melatonin tiết ra muộn hơn khoảng hai giờ.",
+    "q": "What does “spread ourselves too thin” mean?",
     "options": [
-     "They are lazy",
-     "Their body clock changes",
-     "They have too much homework"
+     "We have lost weight",
+     "We have taken on too much",
+     "We have too little to do"
     ],
     "answer": 1,
-    "from": 7.4,
-    "to": 23.8
-   },
-   {
-    "type": "gap",
-    "q": "Teenagers actually get an average of about ___ hours of sleep.",
-    "why": "Trung bình khoảng bảy giờ, trong khi cần 8–10 giờ.",
-    "answer": [
-     "seven",
-     "7"
-    ],
-    "from": 21.9,
-    "to": 34.1
+    "why": "Nghĩa: ôm đồm quá nhiều việc.",
+    "from": 38.9,
+    "to": 73.1
    },
    {
     "type": "mcq",
-    "q": "Which of these is NOT mentioned as an effect of lack of sleep?",
-    "why": "Bài nhắc trí nhớ, tập trung, tâm trạng và tai nạn, không nhắc cân nặng.",
+    "q": "Which expression means almost the same thing?",
     "options": [
-     "Poor memory",
-     "Weight loss",
-     "Bad mood"
+     "Take a rain check",
+     "Bite off more than we can chew",
+     "Put all our eggs in one basket"
     ],
     "answer": 1,
-    "from": 32.1,
-    "to": 43.4
+    "why": "“bite off more than we can chew” = cố làm nhiều hơn khả năng.",
+    "from": 85.3,
+    "to": 106.9
    },
    {
     "type": "tf",
-    "q": "In one US district, car accidents involving teenage drivers decreased after lessons started later.",
-    "why": "Số vụ tai nạn của tài xế tuổi teen đã giảm.",
-    "answer": true,
-    "from": 41.4,
-    "to": 55.3
-   },
-   {
-    "type": "mcq",
-    "q": "Why should teenagers avoid screens before bed?",
-    "why": "Ánh sáng từ điện thoại có thể làm melatonin tiết ra muộn hơn.",
-    "options": [
-     "Screens damage the eyes",
-     "Light can delay melatonin",
-     "Screens cost too much"
-    ],
-    "answer": 1,
-    "from": 53.4,
-    "to": 64.7
-   }
-  ]
- },
- {
-  "id": "b2-city-bikes",
-  "level": "B2",
-  "title": "A new bike-sharing scheme",
-  "source": "",
-  "audio": "b2-city-bikes.m4a",
-  "dur": 69,
-  "tts": true,
-  "transcript": [
-   "Presenter: The city council has announced a new bike-sharing scheme. Councillor Reid, how will it work?",
-   "Councillor Reid: Residents download an app, unlock a bike with their phone and pay by the minute. There will be two thousand bikes at three hundred stations by next spring.",
-   "Presenter: Critics say it is a waste of money. How much is the project costing?",
-   "Councillor Reid: The initial investment is four million pounds, but a private company is paying about half. We expect the scheme to pay for itself within six years, mainly through fares and advertising.",
-   "Presenter: What about safety? Our roads are already crowded.",
-   "Councillor Reid: That is a fair point. We are building twenty kilometres of protected bike lanes this year, and helmets will be available for a small fee at every station.",
-   "Presenter: Some bike-sharing schemes elsewhere have failed because of vandalism and theft.",
-   "Councillor Reid: Indeed, and we have learned from them. Every bike has a GPS tracker, so we can find it quickly, and users who damage a bike will be charged.",
-   "Presenter: Councillor Reid, thank you."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "How do users unlock the bikes?",
-    "why": "Họ mở khoá bằng điện thoại thông qua ứng dụng.",
-    "options": [
-     "With a card",
-     "With a phone app",
-     "With a key from the council"
-    ],
-    "answer": 1,
-    "from": 5.4,
-    "to": 17.7
-   },
-   {
-    "type": "gap",
-    "q": "The council expects the scheme to pay for itself within ___ years.",
-    "why": "Hội đồng dự kiến hoàn vốn trong sáu năm (six).",
-    "answer": [
-     "six",
-     "6"
-    ],
-    "from": 20.9,
-    "to": 35.9
-   },
-   {
-    "type": "mcq",
-    "q": "Who is paying part of the cost?",
-    "why": "Một công ty tư nhân trả khoảng một nửa.",
-    "options": [
-     "The government",
-     "A private company",
-     "The users"
-    ],
-    "answer": 1,
-    "from": 20.9,
-    "to": 35.9
-   },
-   {
-    "type": "tf",
-    "q": "Helmets will be provided free at every station.",
-    "why": "Mũ bảo hiểm có sẵn nhưng phải trả một khoản phí nhỏ.",
+    "q": "If we work on many projects at the same time, they will certainly all be done well.",
     "answer": false,
-    "from": 38.1,
-    "to": 50.8
+    "why": "Bài nói có thể không việc nào được làm tốt.",
+    "from": 67.1,
+    "to": 91.3
    },
    {
     "type": "mcq",
-    "q": "How will the council reduce the problem of stolen bikes?",
-    "why": "Mỗi xe có thiết bị định vị GPS để tìm lại nhanh.",
+    "q": "What keeps the students in the conversation so busy?",
     "options": [
-     "By using security guards",
-     "By fitting GPS trackers",
-     "By locking stations at night"
+     "A play and part-time jobs",
+     "A sports team and a trip",
+     "Exams and a new teacher"
     ],
-    "answer": 1,
-    "from": 54.1,
-    "to": 66.7
-   }
-  ]
- },
- {
-  "id": "b2-language-learning",
-  "level": "B2",
-  "title": "Learning a language as an adult",
-  "source": "",
-  "audio": "b2-language-learning.m4a",
-  "dur": 71,
-  "tts": true,
-  "transcript": [
-   "People often say that children learn languages more easily than adults, and in one sense that is true: young children tend to pick up pronunciation almost perfectly.",
-   "However, adults have important advantages. They already understand how language works, they can use grammar rules consciously, and they are better at planning their studies.",
-   "Research suggests that the biggest obstacle for adults is not ability but time and confidence. Many give up after a few weeks because they feel embarrassed about making mistakes.",
-   "One effective strategy is to study for short periods every day rather than for several hours once a week. Fifteen minutes daily is far more useful than a long weekend session.",
-   "Another is to find a real reason to use the language: writing to a pen friend, watching series without subtitles, or joining a conversation group.",
-   "Finally, be patient. Reaching an upper-intermediate level typically takes between five hundred and seven hundred hours of study, so progress will not be instant."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "In what way do children have an advantage?",
-    "why": "Trẻ nhỏ thường bắt chước phát âm gần như hoàn hảo.",
-    "options": [
-     "Grammar",
-     "Pronunciation",
-     "Vocabulary"
-    ],
-    "answer": 1,
-    "from": 0,
-    "to": 12.8
+    "answer": 0,
+    "why": "Họ diễn chung một vở kịch và có việc làm thêm.",
+    "from": 125.9,
+    "to": 172.9
    },
    {
     "type": "mcq",
-    "q": "What does the speaker say is the biggest obstacle for adults?",
-    "why": "Trở ngại lớn nhất là thời gian và sự tự tin.",
+    "q": "What will the teacher do first?",
     "options": [
-     "Lack of ability",
-     "Lack of time and confidence",
-     "Lack of teachers"
-    ],
-    "answer": 1,
-    "from": 22.9,
-    "to": 37.1
-   },
-   {
-    "type": "gap",
-    "q": "Fifteen minutes ___ is more useful than a long weekend session.",
-    "why": "Học mười lăm phút mỗi ngày (daily) hiệu quả hơn một buổi dài cuối tuần.",
-    "answer": [
-     "daily",
-     "every day"
-    ],
-    "from": 35.1,
-    "to": 49.3
-   },
-   {
-    "type": "tf",
-    "q": "The speaker recommends watching series with subtitles all the time.",
-    "why": "Người nói gợi ý xem phim không phụ đề.",
-    "answer": false,
-    "from": 47.3,
-    "to": 60.2
-   },
-   {
-    "type": "mcq",
-    "q": "How many hours does it usually take to reach upper-intermediate level?",
-    "why": "Khoảng 500 đến 700 giờ học.",
-    "options": [
-     "100–200",
-     "300–400",
-     "500–700"
+     "Give the students a test",
+     "Cancel the course",
+     "Extend the deadline"
     ],
     "answer": 2,
-    "from": 58.2,
-    "to": 71.3
+    "why": "First I’ll extend the deadline.",
+    "from": 175.2,
+    "to": 192.7
    }
   ]
  },
  {
-  "id": "b2-festival-review",
+  "id": "b1-green",
+  "level": "B1",
+  "title": "Green means spring and other things",
+  "source": "https://learningenglish.voanews.com/a/words-and-their-stories-green-idioim-expressions-garden-jealousy/2688277.html",
+  "audio": "b1-green.m4a",
+  "dur": 314,
+  "transcript": [
+   "Now, the VOA Learning English program Words and Their Stories.",
+   "Today we talk about a color found all throughout nature – green!",
+   "Green is also very common in American English. Let’s hear Warren Scheer read a story about these colorful expressions!",
+   "Green is an important color in nature. It is the color of grass and the leaves on trees. It is also the color of most growing plants.",
+   "Sometimes, the word green means young, fresh and growing. Sometimes, it describes something that is not yet ripe or finished.",
+   "For example, a greenhorn is someone who has no experience, who is new to a situation. In the fifteenth century, a greenhorn was a young cow or ox whose horns had not yet developed. A century or so later, a greenhorn was a soldier who had not yet had any experience in battle. By the eighteenth century, a greenhorn had the meaning it has today - a person who is new in a job.",
+   "About one hundred years ago, greenhorn was a popular expression in the American west. Old-timers used it to describe a man who had just arrived from one of the big cities back east. The greenhorn lacked the skills he would need to live in the hard, rough country.",
+   "Someone who has the ability to grow plants well is said to have a green thumb. The expression comes from the early 1900s.",
+   "A person with a green thumb seems to have a magic touch that makes plants grow quickly and well. You might say that the woman next door has a green thumb if her garden continues to grow long after your plants have died.",
+   "The Green Revolution is the name given some years ago to the development of new kinds of rice and other grains. The new plants produced much larger crops. The Green Revolution was the result of hard work by agricultural scientists who had green thumbs.",
+   "Green is also the color used to describe the powerful emotion, jealousy. The green-eyed monster is not a frightening creature from outer space. It is an expression used about four hundred years ago by British writer William Shakespeare in his play \"Othello.\"",
+   "It describes the unpleasant feeling a person has when someone has something he wants. A young man may suffer from the green-eyed monster if his girlfriend begins going out with someone else. Or, that green-eyed monster may affect your friend if you get a pay raise and she does not.",
+   "In most places in the world, a green light is a sign to move ahead. A green light on a traffic signal means your car can continue on. In everyday speech, a green light means approval to continue with a project. We want you to know we have a green light to continue this series next week.",
+   "And that's all the time we have for this Words and Their Stories.",
+   "Don't forget to tune in again for another story about American English expressions.",
+   "Until next time!",
+   "I'm Anna Matteo.",
+   "Marilyn Christiano wrote this program. Warren Scheer and Anna Matteo narrated."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "In the fifteenth century, what was a “greenhorn”?",
+    "options": [
+     "A kind of plant",
+     "A young cow or ox",
+     "An old soldier"
+    ],
+    "answer": 1,
+    "why": "Greenhorn ban đầu là con bò/bê còn non, sừng chưa mọc.",
+    "from": 56.7,
+    "to": 101.6
+   },
+   {
+    "type": "gap",
+    "q": "A person who grows plants well is said to have a green ___.",
+    "answer": [
+     "thumb"
+    ],
+    "why": "green thumb = có tay trồng cây.",
+    "from": 123.4,
+    "to": 166.8
+   },
+   {
+    "type": "tf",
+    "q": "The expression “green-eyed monster” appears in a play by William Shakespeare.",
+    "answer": true,
+    "why": "Shakespeare dùng trong vở Othello.",
+    "from": 187.5,
+    "to": 220.9
+   },
+   {
+    "type": "mcq",
+    "q": "What does the “green-eyed monster” describe?",
+    "options": [
+     "Hunger",
+     "Jealousy",
+     "Fear of space"
+    ],
+    "answer": 1,
+    "why": "Cảm giác ghen tị.",
+    "from": 187.5,
+    "to": 250.6
+   },
+   {
+    "type": "mcq",
+    "q": "In everyday speech, a “green light” for a project means",
+    "options": [
+     "approval to continue",
+     "a change of colour",
+     "a warning to stop"
+    ],
+    "answer": 0,
+    "why": "Green light = đồng ý cho tiếp tục.",
+    "from": 244.6,
+    "to": 280.8
+   }
+  ]
+ },
+ {
+  "id": "b1-still-say",
+  "level": "B1",
+  "title": "Do people still say that?",
+  "source": "https://learningenglish.voanews.com/a/do-people-still-say-that-/7908917.html",
+  "audio": "b1-still-say.m4a",
+  "dur": 312,
+  "transcript": [
+   "Hello! This week on Ask a Teacher, we answer a question from Emmanuel in France about how to know if an expression is still popular in English.",
+   "Question",
+   "Dear Teacher,",
+   "Sometimes when I am reading or watching the older films, I find some interesting expressions. But I do not know if the people are speaking them nowadays. How can I figure this out?",
+   "Thank you,",
+   "Emmanuel",
+   "Answer",
+   "I’m happy to answer this question, Emmanuel.",
+   "It can sometimes be very difficult for learners of English to know if a word or expression sounds like it belongs to an earlier time.",
+   "For example, if you watch an older American film from the 1930s, you might hear the expression:",
+   "Gee, that’s swell!",
+   "The expression “that’s swell” means that something is good, and that the speaker is pleased. But nowadays people do not commonly say that. And if they do say it, they are probably saying it in a joking way because they know the expression is rare and not currently used.",
+   "Here are some ways to help you find out if an expression belongs to an earlier time:",
+   "Language exchange partners",
+   "Find a native English language partner. Then you can ask him or her if expressions are no longer used very much. Our VOA Learning English article “Five Tips for Great Language Exchanges” gives advice on how you can do a language exchange.",
+   "Note, however, that native English speakers can have different opinions about what expressions are still popular. That is because people in different age groups use different expressions. For example, a 20-year-old person might not even know a few of the expressions that older people still use. And some older people do not know expressions that young people, such as teenagers, use. Also, some older people might not even know that expressions they use are becoming less popular over time.",
+   "Using a corpus and dictionaries",
+   "You can also use technology to get more information about expressions.",
+   "Language researchers have collected over one billion words in the Corpus of Contemporary American English (COCA). The examples come from American printed writing, video, and sound recordings.",
+   "You can use COCA to get information about how often an expression is used. It will not tell you if an expression sounds out-of-date. But an expression might rarely be used because it sounds old.",
+   "This VOA Learning English Education Tips article gives information on how to use COCA.",
+   "Lastly, dictionaries will show if a word belongs to an earlier time by putting the word “archaic” before its definition.",
+   "Remember that it is more important to understand idiomatic expressions than to be able to use them. That’s because you can always express your ideas without using idioms in simple language.",
+   "For our readers and listeners, what are your questions about American English? We want to hear from you! Send us an email at learningenglish@voanews.com. And please let us know where you are from, too.",
+   "And that’s Ask a Teacher.",
+   "I’m Andrew Smith.",
+   "Andrew Smith wrote this lesson for VOA Learning English."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which older expression does the teacher give as an example?",
+    "options": [
+     "“That’s cool!”",
+     "“Gee, that’s swell!”",
+     "“No problem!”"
+    ],
+    "answer": 1,
+    "why": "Ví dụ từ phim Mỹ thập niên 1930.",
+    "from": 62.099999999999994,
+    "to": 107.5
+   },
+   {
+    "type": "tf",
+    "q": "Native speakers of all ages always agree about which expressions are still popular.",
+    "answer": false,
+    "why": "Mỗi nhóm tuổi dùng biểu đạt khác nhau.",
+    "from": 137.8,
+    "to": 189.3
+   },
+   {
+    "type": "mcq",
+    "q": "What is the Corpus of Contemporary American English (COCA)?",
+    "options": [
+     "A very large collection of American English examples",
+     "A language exchange website",
+     "A dictionary of old words"
+    ],
+    "answer": 0,
+    "why": "Hơn một tỷ từ từ văn bản, video và ghi âm.",
+    "from": 195.9,
+    "to": 220.7
+   },
+   {
+    "type": "gap",
+    "q": "A dictionary shows an old-fashioned word by putting the word “___” before the definition.",
+    "answer": [
+     "archaic"
+    ],
+    "why": "archaic = cổ, lỗi thời.",
+    "from": 243.2,
+    "to": 261.6
+   },
+   {
+    "type": "mcq",
+    "q": "According to the teacher, what is more important for learners?",
+    "options": [
+     "Using idioms",
+     "Avoiding old films",
+     "Understanding idioms"
+    ],
+    "answer": 2,
+    "why": "Hiểu thành ngữ quan trọng hơn dùng chúng.",
+    "from": 255.60000000000002,
+    "to": 280.3
+   }
+  ]
+ },
+ {
+  "id": "b2-accountability",
   "level": "B2",
-  "title": "A review of a music festival",
-  "source": "",
-  "audio": "b2-festival-review.m4a",
-  "dur": 63,
-  "tts": true,
+  "title": "Accountability, responsibility, liability",
+  "source": "https://learningenglish.voanews.com/a/accountability-responsibility-liability/7955472.html",
+  "audio": "b2-accountability.m4a",
+  "dur": 326,
   "transcript": [
-   "Chloe: So, Jamie, you went to the Riverside Festival last weekend. Was it worth the money?",
-   "Jamie: Mostly, yes. The tickets were expensive, a hundred and twenty pounds for three days, but the line-up was brilliant. The Saturday night headliner was easily the best concert I have ever seen.",
-   "Chloe: What about the organisation? I read that there were long queues.",
-   "Jamie: Unfortunately, that was true on Friday. It took almost two hours to get in because they only opened two gates. By Saturday they had fixed it.",
-   "Chloe: And the food?",
-   "Jamie: Overpriced, to be honest. A burger was nine pounds. But there were plenty of vegetarian options, which my sister appreciated.",
-   "Chloe: Where did you sleep?",
-   "Jamie: In a tent. It rained heavily on Sunday morning and our tent leaked, so we were pretty miserable until lunchtime. Still, I would go again next year, as long as I bring a better tent."
-  ],
-  "questions": [
-   {
-    "type": "gap",
-    "q": "A ticket for three days cost ___ pounds.",
-    "why": "Vé ba ngày giá 120 bảng.",
-    "answer": [
-     "120",
-     "a hundred and twenty",
-     "one hundred and twenty"
-    ],
-    "from": 5.3,
-    "to": 20.9
-   },
-   {
-    "type": "mcq",
-    "q": "What was the problem on Friday?",
-    "why": "Hàng chờ rất dài vì chỉ mở hai cổng.",
-    "options": [
-     "The music was too loud",
-     "A long queue at the entrance",
-     "The headliner cancelled"
-    ],
-    "answer": 1,
-    "from": 23.5,
-    "to": 36.2
-   },
-   {
-    "type": "mcq",
-    "q": "What does Jamie say about the food?",
-    "why": "Đồ ăn đắt nhưng có nhiều món chay.",
-    "options": [
-     "It was cheap but boring",
-     "It was expensive but there were vegetarian options",
-     "It was free"
-    ],
-    "answer": 1,
-    "from": 36,
-    "to": 48.2
-   },
-   {
-    "type": "tf",
-    "q": "It rained on Sunday morning and Jamie’s tent leaked.",
-    "why": "Sáng Chủ nhật mưa to và lều bị dột.",
-    "answer": true,
-    "from": 48.4,
-    "to": 62.7
-   },
-   {
-    "type": "mcq",
-    "q": "What will Jamie do next year?",
-    "why": "Cậu sẽ đi lại, miễn là mang lều tốt hơn.",
-    "options": [
-     "Not go again",
-     "Go again with a better tent",
-     "Buy a more expensive ticket"
-    ],
-    "answer": 1,
-    "from": 48.4,
-    "to": 62.7
-   }
-  ]
- },
- {
-  "id": "c1-attention-economy",
-  "level": "C1",
-  "title": "The attention economy",
-  "source": "",
-  "audio": "c1-attention-economy.m4a",
-  "dur": 71,
-  "tts": true,
-  "transcript": [
-   "We often hear that data is the new oil, but I would argue that the scarcest resource today is not information. It is attention.",
-   "When content is practically unlimited, what becomes valuable is the finite number of hours in a day that a person can devote to it. Companies have understood this, and they compete fiercely for every minute we spend on our screens.",
-   "Consider the design of many popular apps. Features such as endless scrolling and automatic video playback are not accidents. They are engineered to remove natural stopping points, so that leaving requires an active decision rather than a passive one.",
-   "The consequences are subtle. Studies suggest that our capacity for sustained concentration has declined, as we grow accustomed to switching tasks every few seconds. It is not that people have become less intelligent, rather that deep reading and reflection demand a kind of patience we are no longer practising.",
-   "Some technologists now advocate what they call humane design: tools that respect a user’s time, rather than exploit its weaknesses. Whether this can succeed in a market driven by advertising revenue remains, at best, an open question."
+   "This week on Ask a Teacher, we answer a question from Saeed in Iran about words that can express the idea of duty.",
+   "Here is Saeed’s question:",
+   "Dear teacher,",
+   "What is the difference between accountability, responsibility, and liability?",
+   "Especially from the point of view of law.",
+   "Sincerely, Saeed",
+   "I’m happy to answer this question, Saeed.",
+   "All three of the words you ask about express the idea of duty. A duty is what a person must do because it is right and just.",
+   "Let’s begin with the noun “responsibility.” It is the most common word of the three, and we use it in everyday speech. However, when we talk about responsibility in legal terms, we are more likely to use the noun “duty.”",
+   "We often refer to a task when we use the word “responsibility” or its adjective form, “responsible.” The following examples show this:",
+   "It is a pilot’s responsibility to safely fly the airplane.",
+   "A pilot is responsible for safely flying the airplane.",
+   "When we want to say that only one person or subject is responsible for something, we can use the adjective “sole,” spelled s-o-l-e, or the adverb “solely,” as in these examples:",
+   "Any mistakes are the sole responsibility of the writer.",
+   "The writer is solely responsible for what he or she posts on social media.",
+   "To express the idea that someone should agree to having a duty, we can use the expression “take responsibility for,” as in the following example:",
+   "People must take responsibility for their own actions.",
+   "Accountability and liability",
+   "We usually use the noun “accountability” to refer to possible penalties or bad results people may face if they do not do their duty. To do this, we use the verb “hold” before the adjective “accountable,” as in this example:",
+   "The problem was that no one in the office was held accountable for their actions.",
+   "We often use the noun “accountability” when discussing organizations. For example, if a business has a “system of accountability,” that means the company’s leaders and workers likely face a penalty if they do not carry out their duties.",
+   "“Liability” is the most specific term of the three nouns. If someone or some group has legal liability, that means they have a duty that can be judged in a court of law. We use the adjective form, “liable,” to say that a person or group can face legal penalties because they were not as careful as they should have been. The following example shows this usage:",
+   "The company was held liable for failure to warn about the danger of its product.",
+   "Notice that we use the verb “hold” before the adjective “liable,” just like we do before the adjective “accountable.”",
+   "There is also a common use of the noun “liability” in everyday speech that is not linked to legal issues. We can say that something or someone is “a liability” if they make bad results more likely. The following example shows this usage:",
+   "That football player is getting old and is too slow. He has become a liability for the team.",
+   "For our readers and listeners, what are your questions about American English? We want to hear from you! Send us an email at learningenglish@voanews.com. And please let us know where you are from, too.",
+   "And that’s Ask a Teacher.",
+   "I’m Andrew Smith.",
+   "Andrew Smith wrote this lesson for VOA Learning English."
   ],
   "questions": [
    {
     "type": "mcq",
-    "q": "What does the speaker consider to be the scarcest resource today?",
-    "why": "Người nói cho rằng thứ khan hiếm nhất là sự chú ý (attention), không phải thông tin.",
+    "q": "Which of the three words is the most common in everyday speech?",
     "options": [
-     "Information",
-     "Attention",
-     "Money"
+     "Liability",
+     "Accountability",
+     "Responsibility"
     ],
-    "answer": 1,
-    "from": 0,
-    "to": 8.9
-   },
-   {
-    "type": "mcq",
-    "q": "Why does the speaker mention endless scrolling?",
-    "why": "Ông dùng nó làm ví dụ về thiết kế loại bỏ các điểm dừng tự nhiên.",
-    "options": [
-     "It is a recent invention",
-     "It is designed to remove natural stopping points",
-     "It makes apps easier to learn"
-    ],
-    "answer": 1,
-    "from": 20.5,
-    "to": 37.2
-   },
-   {
-    "type": "tf",
-    "q": "The speaker claims that people have become less intelligent.",
-    "why": "Ông nói rõ không phải con người kém thông minh hơn, mà là thiếu kiên nhẫn cho việc đọc sâu.",
-    "answer": false,
-    "from": 35.3,
-    "to": 56.2
+    "answer": 2,
+    "why": "Responsibility là từ thông dụng nhất.",
+    "from": 50,
+    "to": 76.7
    },
    {
     "type": "gap",
-    "q": "Deep reading requires a kind of ___ that we no longer practise.",
-    "why": "Đọc sâu đòi hỏi sự kiên nhẫn (patience).",
+    "q": "A writer is ___ responsible for what he or she posts on social media. (one word)",
     "answer": [
-     "patience"
+     "solely"
     ],
-    "from": 35.3,
-    "to": 56.2
+    "why": "solely = chỉ một mình chịu trách nhiệm.",
+    "from": 97,
+    "to": 134.4
    },
    {
     "type": "mcq",
-    "q": "What is the speaker’s attitude to humane design?",
-    "why": "Ông cho rằng việc thành công trong thị trường dựa vào quảng cáo vẫn là câu hỏi bỏ ngỏ.",
+    "q": "Which noun usually refers to penalties people may face if they do not do their duty?",
     "options": [
-     "Certain that it will succeed",
-     "Doubtful about its chances",
-     "Strongly opposed to it"
-    ],
-    "answer": 1,
-    "from": 54.2,
-    "to": 70.8
-   }
-  ]
- },
- {
-  "id": "c1-urban-planning",
-  "level": "C1",
-  "title": "Rethinking the car-free city",
-  "source": "",
-  "audio": "c1-urban-planning.m4a",
-  "dur": 76,
-  "tts": true,
-  "transcript": [
-   "Interviewer: Professor Okafor, several European cities are banning cars from their centres. Is this the future of urban planning?",
-   "Professor Okafor: In part, yes, but I would caution against treating it as a universal remedy. What works in a compact, historic city with excellent public transport may fail elsewhere.",
-   "Interviewer: What are the clearest benefits so far?",
-   "Professor Okafor: Air quality improves almost immediately, and noise levels drop significantly. Perhaps more surprisingly, retailers who initially feared losing customers have often found that people on foot spend more time, and ultimately more money, in the area.",
-   "Interviewer: And the drawbacks?",
-   "Professor Okafor: The principal one is equity. If a ban is introduced without affordable alternatives, it penalises those who live on the outskirts and depend on cars to reach work. Disabled residents, too, can find themselves excluded unless the scheme is carefully designed.",
-   "Interviewer: So how should a city proceed?",
-   "Professor Okafor: Gradually, and in consultation with residents. The most successful projects began with a trial period on one street, evaluated the results honestly, and expanded only when the evidence justified it."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What is Professor Okafor’s view of car-free centres?",
-    "why": "Ông ủng hộ một phần nhưng cảnh báo không nên coi là giải pháp chung cho mọi nơi.",
-    "options": [
-     "They work everywhere",
-     "They are useful but not a universal remedy",
-     "They have no real benefits"
-    ],
-    "answer": 1,
-    "from": 6.7,
-    "to": 20.4
-   },
-   {
-    "type": "mcq",
-    "q": "What has surprised some shop owners?",
-    "why": "Khách đi bộ ở lại lâu hơn và cuối cùng chi nhiều tiền hơn.",
-    "options": [
-     "Fewer customers came",
-     "Pedestrians spent more money",
-     "Delivery costs fell"
-    ],
-    "answer": 1,
-    "from": 21.6,
-    "to": 40.2
-   },
-   {
-    "type": "gap",
-    "q": "The principal drawback is a lack of ___.",
-    "why": "Vấn đề chính là sự công bằng (equity).",
-    "answer": [
-     "equity",
-     "fairness"
-    ],
-    "from": 40.4,
-    "to": 59.9
-   },
-   {
-    "type": "tf",
-    "q": "People who live on the outskirts may be penalised by a ban.",
-    "why": "Họ phụ thuộc vào xe để đi làm nên bị thiệt nếu không có phương án thay thế.",
-    "answer": true,
-    "from": 40.4,
-    "to": 59.9
-   },
-   {
-    "type": "mcq",
-    "q": "How do the most successful projects begin?",
-    "why": "Họ bắt đầu bằng thời gian thử nghiệm trên một con phố.",
-    "options": [
-     "With a nationwide law",
-     "With a trial on one street",
-     "With a vote in parliament"
-    ],
-    "answer": 1,
-    "from": 60.8,
-    "to": 76.2
-   }
-  ]
- },
- {
-  "id": "c1-memory-research",
-  "level": "C1",
-  "title": "How memory really works",
-  "source": "",
-  "audio": "c1-memory-research.m4a",
-  "dur": 74,
-  "tts": true,
-  "transcript": [
-   "Many of us picture memory as a kind of recording device, storing events faithfully so that we can replay them later. Decades of research have shown that this picture is misleading.",
-   "In reality, remembering is an act of reconstruction. Each time we recall an event, the brain pieces it together from fragments, and in doing so it can subtly alter the details. This is why two witnesses to the same incident often give conflicting accounts, and both may sincerely believe they are right.",
-   "Psychologists have even shown that false memories can be implanted. In one famous experiment, participants were told about a childhood event that never happened, and within a few interviews a surprising proportion began to recall it in vivid detail.",
-   "None of this means that memory is useless. The system evolved to help us make sense of the present and plan for the future, not to archive the past. Accuracy is sacrificed when flexibility is more valuable.",
-   "For students, the practical lesson is that repetition alone is a poor strategy. Testing yourself, spacing your revision over several days, and explaining ideas in your own words all strengthen the pathways that make recall reliable."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What does the speaker say about the common view of memory?",
-    "why": "Hình dung trí nhớ như máy ghi hình là sai lệch.",
-    "options": [
-     "It is mostly correct",
-     "It is misleading",
-     "It is outdated only in part"
-    ],
-    "answer": 1,
-    "from": 0,
-    "to": 12.4
-   },
-   {
-    "type": "mcq",
-    "q": "Why do witnesses to the same event give different accounts?",
-    "why": "Mỗi lần nhớ lại, não tái dựng và có thể thay đổi chi tiết.",
-    "options": [
-     "They are lying",
-     "Remembering involves reconstruction",
-     "They were standing too far away"
-    ],
-    "answer": 1,
-    "from": 10.5,
-    "to": 31.2
-   },
-   {
-    "type": "gap",
-    "q": "In the experiment, people began to recall an event that never ___.",
-    "why": "Sự kiện chưa bao giờ xảy ra (happened).",
-    "answer": [
-     "happened"
-    ],
-    "from": 29.2,
-    "to": 46.8
-   },
-   {
-    "type": "tf",
-    "q": "The speaker says memory evolved mainly to archive the past accurately.",
-    "why": "Bà nói trí nhớ tiến hoá để hiểu hiện tại và lập kế hoạch tương lai, không phải để lưu trữ quá khứ.",
-    "answer": false,
-    "from": 44.8,
-    "to": 59.7
-   },
-   {
-    "type": "mcq",
-    "q": "Which study method does the speaker NOT recommend?",
-    "why": "Chỉ lặp lại đơn thuần là chiến lược kém.",
-    "options": [
-     "Testing yourself",
-     "Simple repetition",
-     "Spacing out revision"
-    ],
-    "answer": 1,
-    "from": 57.7,
-    "to": 73.7
-   }
-  ]
- },
- {
-  "id": "c1-microplastics",
-  "level": "C1",
-  "title": "The problem of microplastics",
-  "source": "",
-  "audio": "c1-microplastics.m4a",
-  "dur": 72,
-  "tts": true,
-  "transcript": [
-   "Presenter: Dr Lin, microplastics have now been found in the deepest oceans and even in human blood. How worried should we be?",
-   "Dr Lin: The honest answer is that we do not yet know the full extent of the harm. What we can say is that these particles, which are smaller than five millimetres, are now essentially everywhere, and they do not break down for hundreds of years.",
-   "Presenter: Where do they come from?",
-   "Dr Lin: A surprising amount comes not from bottles or bags but from synthetic clothing. Every wash releases thousands of tiny fibres, which pass straight through most wastewater treatment plants.",
-   "Presenter: Is there anything individuals can do?",
-   "Dr Lin: Individual choices matter, but they will not be enough. Washing clothes less often and at lower temperatures helps, as does fitting a filter to your washing machine. However, the real change must come from regulation and from manufacturers redesigning their products.",
-   "Presenter: Are you optimistic?",
-   "Dr Lin: Cautiously. Several countries have already banned microbeads from cosmetics, which shows that firm legislation can work quickly when the political will exists."
-  ],
-  "questions": [
-   {
-    "type": "mcq",
-    "q": "What does Dr Lin say about the effects of microplastics on health?",
-    "why": "Bà nói chưa biết hết mức độ gây hại.",
-    "options": [
-     "They are definitely harmless",
-     "The full extent of harm is not yet known",
-     "They are only dangerous in oceans"
-    ],
-    "answer": 1,
-    "from": 6.8,
-    "to": 23.3
-   },
-   {
-    "type": "mcq",
-    "q": "What is a surprising source of microplastics?",
-    "why": "Quần áo làm từ sợi tổng hợp thải ra hàng nghìn sợi nhỏ mỗi lần giặt.",
-    "options": [
-     "Plastic bottles",
-     "Synthetic clothing",
-     "Car tyres"
-    ],
-    "answer": 1,
-    "from": 23.8,
-    "to": 38.3
-   },
-   {
-    "type": "gap",
-    "q": "Fibres pass through most wastewater ___ plants.",
-    "why": "Chúng đi xuyên qua các nhà máy xử lý (treatment) nước thải.",
-    "answer": [
-     "treatment"
-    ],
-    "from": 23.8,
-    "to": 38.3
-   },
-   {
-    "type": "tf",
-    "q": "Dr Lin believes that individual action alone will solve the problem.",
-    "why": "Bà nói lựa chọn cá nhân có ích nhưng không đủ.",
-    "answer": false,
-    "from": 39.5,
-    "to": 58.9
-   },
-   {
-    "type": "mcq",
-    "q": "What example does Dr Lin give to justify her cautious optimism?",
-    "why": "Một số nước đã cấm hạt vi nhựa trong mỹ phẩm.",
-    "options": [
-     "A ban on microbeads in cosmetics",
-     "A new type of washing machine",
-     "A fall in plastic production"
+     "Accountability",
+     "Duty",
+     "Responsibility"
     ],
     "answer": 0,
-    "from": 59.2,
-    "to": 71.6
+    "why": "Accountability gắn với hậu quả/hình phạt khi không làm tròn bổn phận.",
+    "from": 153.1,
+    "to": 188.7
+   },
+   {
+    "type": "mcq",
+    "q": "Which of the three nouns is the most specific and can be judged in a court of law?",
+    "options": [
+     "Responsibility",
+     "Accountability",
+     "Liability"
+    ],
+    "answer": 2,
+    "why": "Legal liability = trách nhiệm pháp lý.",
+    "from": 204.7,
+    "to": 243.3
+   },
+   {
+    "type": "tf",
+    "q": "In everyday speech, “a liability” can mean someone who makes bad results more likely.",
+    "answer": true,
+    "why": "Ví dụ: cầu thủ già, chậm là a liability cho đội.",
+    "from": 257.7,
+    "to": 295.4
    }
   ]
  },
  {
-  "id": "c1-art-forgery",
-  "level": "C1",
-  "title": "The art of forgery",
-  "source": "",
-  "audio": "c1-art-forgery.m4a",
-  "dur": 78,
-  "tts": true,
+  "id": "b2-dialed-in",
+  "level": "B2",
+  "title": "The importance of being “dialed in”",
+  "source": "https://learningenglish.voanews.com/a/the-importance-of-being-dialed-in-/7979814.html",
+  "audio": "b2-dialed-in.m4a",
+  "dur": 241,
   "transcript": [
-   "Art forgery is as old as the art market itself, but modern technology has made the game considerably more sophisticated, for both forgers and those who try to catch them.",
-   "One of the most notorious cases involved a Dutch painter who, in the nineteen forties, sold fake paintings attributed to a seventeenth-century master. He fooled leading experts because he had studied the original techniques so meticulously, even grinding his own pigments.",
-   "Today, authentication relies on a combination of approaches. Scientists analyse the chemical composition of paint, looking for materials that did not exist at the time the work was supposedly created. A single anachronistic pigment can expose a fraud.",
-   "Yet science alone is not decisive. Provenance, the documented history of a work’s ownership, is equally important, and forgers have been known to fabricate that, too, inserting false records into archives.",
-   "The most unsettling lesson, perhaps, is that experts are often deceived not because the forgery is flawless, but because they want the discovery to be genuine. Enthusiasm, it seems, can be as misleading as ignorance."
+   "And now, Words and Their Stories, from VOA Learning English.",
+   "Technology is always progressing. Today, many modern devices can be controlled by touch or voice. This has led to some traditional electronic controls – such as dials and switches – being replaced with new technologies.",
+   "Digital displays have also become increasingly common. For example, digital number readouts have long replaced the hands on many clocks.",
+   "Many other devices also now operate purely with digital tools instead of mechanical systems.",
+   "But some expressions and idioms used by English speakers still describe older technologies.",
+   "First, let’s talk about dials. These controls are used for changing settings on a piece of equipment, like a radio or old television. We use the dial to tune in to a specific channel.",
+   "That’s where the expressions dialed in and tuned in come from. If we are dialed in or tuned in to a radio or television program, we can hear it clearly. There is no noise or static.",
+   "The same can be said when using these terms in personal conversations. For example, if you are dialed in to a project or problem, you know exactly what needs to be done. You are thinking clearly about it and remain very focused.",
+   "And when you are tuned in, you understand clearly what is going on around you.",
+   "“Don’t touch that dial” and “stay tuned” are two ways to tell someone to keep watching or listening to a program.",
+   "Now, let’s talk about switches.",
+   "These are built to either be off or on. There are no in-between settings like with a dial. So, when we flip the switch, we make something happen quickly and easily. It can also mean that we suddenly change something.",
+   "Let’s listen to an example.",
+   "The restaurant’s change to all organic food happened slowly over time. It wasn’t a matter of flipping a switch.",
+   "Now, for our last expression -- to move the needle.",
+   "Needles on measuring devices like a scale move to show a desired level has been reached. So, when something moves the needle, it causes a noticeable change in something, usually for the good.",
+   "And that’s all the time we have for this Words and Their Stories. Don't forget to tune in again for another story about American English expressions.",
+   "Until next time, I’m Anna Matteo.",
+   "Anna Matteo wrote this story for VOA Learning English."
   ],
   "questions": [
    {
     "type": "mcq",
-    "q": "Why did the Dutch painter manage to deceive experts?",
-    "why": "Ông đã nghiên cứu kỹ kỹ thuật gốc, thậm chí tự nghiền màu.",
+    "q": "The expression “dialed in” comes from",
     "options": [
-     "He copied paintings exactly",
-     "He studied original techniques very carefully",
-     "He bribed the experts"
-    ],
-    "answer": 1,
-    "from": 10.8,
-    "to": 31.1
-   },
-   {
-    "type": "mcq",
-    "q": "How can a scientist expose a forgery?",
-    "why": "Chỉ cần một loại bột màu không thể tồn tại vào thời đó cũng làm lộ giả mạo.",
-    "options": [
-     "By finding an anachronistic pigment",
-     "By measuring the size of the canvas",
-     "By asking the artist"
+     "tuning a radio or television with a dial",
+     "measuring weight with a scale",
+     "making a telephone call"
     ],
     "answer": 0,
-    "from": 29.1,
-    "to": 48.8
-   },
-   {
-    "type": "gap",
-    "q": "The documented history of a work’s ownership is called ___.",
-    "why": "Lịch sử sở hữu được ghi chép là provenance.",
-    "answer": [
-     "provenance"
-    ],
-    "from": 46.9,
-    "to": 63.1
-   },
-   {
-    "type": "tf",
-    "q": "The speaker says provenance can never be faked.",
-    "why": "Bà nói kẻ làm giả cũng từng làm giả cả hồ sơ.",
-    "answer": false,
-    "from": 46.9,
-    "to": 63.1
-   },
-   {
-    "type": "mcq",
-    "q": "What is “the most unsettling lesson”?",
-    "why": "Chuyên gia bị lừa vì họ muốn phát hiện đó là thật.",
-    "options": [
-     "Forgeries are always perfect",
-     "Experts may be fooled by their own enthusiasm",
-     "Science cannot test paint"
-    ],
-    "answer": 1,
+    "why": "Dial dùng để dò kênh radio/TV.",
     "from": 61.2,
-    "to": 77.8
+    "to": 104.1
+   },
+   {
+    "type": "mcq",
+    "q": "If you are dialed in to a project, you",
+    "options": [
+     "know exactly what needs to be done and stay focused",
+     "are bored with it",
+     "have just started it"
+    ],
+    "answer": 0,
+    "why": "Dialed in = tập trung và hiểu rõ việc cần làm.",
+    "from": 98.1,
+    "to": 126.7
+   },
+   {
+    "type": "tf",
+    "q": "A switch has many in-between settings, like a dial.",
+    "answer": false,
+    "why": "Công tắc chỉ có bật hoặc tắt.",
+    "from": 146.5,
+    "to": 174
+   },
+   {
+    "type": "mcq",
+    "q": "In the restaurant example, the change to all organic food happened",
+    "options": [
+     "overnight",
+     "never",
+     "slowly over time"
+    ],
+    "answer": 2,
+    "why": "It wasn’t a matter of flipping a switch.",
+    "from": 172.3,
+    "to": 190.2
+   },
+   {
+    "type": "mcq",
+    "q": "When something “moves the needle,” it",
+    "options": [
+     "makes a loud noise",
+     "stops working",
+     "causes a noticeable change, usually good"
+    ],
+    "answer": 2,
+    "why": "Move the needle = tạo thay đổi đáng kể.",
+    "from": 190.7,
+    "to": 216
+   }
+  ]
+ },
+ {
+  "id": "b2-microcredentials",
+  "level": "B2",
+  "title": "Learn new skills with microcredentials",
+  "source": "https://learningenglish.voanews.com/a/learn-new-skills-with-microcredentials-/7908673.html",
+  "audio": "b2-microcredentials.m4a",
+  "dur": 286,
+  "transcript": [
+   "In today’s workplace, what you learned in the usual college courses may not be very useful later in life.",
+   "For example, in the field of information technology, workers might never use BASIC, the computer language that was taught in the 1990s. But they might need to know Python or SQL.",
+   "The answer for students or workers is a professional certificate program, or what is called microcredential.",
+   "What is microcredential?",
+   "UNESCO, the world’s education agency, defines microcredential as professional certification that centers on a set of learning outcomes in a narrow field. It is completed over a shorter time than a traditional university program, from a week to a month.",
+   "The most popular fields in which microcredentials appear are data analytics, information technology support and cybersecurity. The courses are often developed by technology businesses like Google, Salesforce, Meta, Intuit and IBM. The businesses provide a certificate when a student finishes the course.",
+   "Coursera, an online educational service, recently released a report on how microcredentials are preparing students for jobs and affecting higher education schools. It says that 51 percent of colleges in the United States that offer microcredentials also provide school credit and more plan to do so in the next few years.",
+   "Some colleges include one or more courses leading to microcredentials as part of their usual programs. At Hawaii Pacific University, school leaders say including professional certifications in its business program has sharply increased the number of interested students.",
+   "How to find the right microcredential?",
+   "For students, Credential Finder offers a way to search for the right microcredential offerings by field of study or industry.",
+   "For example, if you are studying information science, you may take Google Data Analytics or an IBM Data Analyst course. If you are working toward a degree in business administration, you may take a Google Project Management course. Your university program’s advisors should be helpful in identifying the best certificate programs for your area of study.",
+   "Be sure to check with your country’s government for more information on special training programs. One example is Ukraine, which is aiming to meet its shortage of skilled workers with its ReSkill UA initiative. It provides help with finding training and employment.",
+   "How much do microcredentials cost?",
+   "Many of the course providers permit learners to use the materials for free, but to earn a certification, payment is required.",
+   "Coursera has a monthly fee of $59 or a yearly fee of $399 for its Coursera Plus membership. For courses that universities offer for credit, the payment will depend on the price set by the school.",
+   "The languages available in Coursera are English, German, Spanish, French, Russian and Portuguese (Brazilian). Other available languages include Japanese, Korean, Chinese (traditional and simplified) and Arabic.",
+   "The online education service also provides automatic translation of course materials in Swedish, Greek, Polish, Bahasa Indonesian, Italian, Turkish, Thai and Kazakh.",
+   "I’m John Russell.",
+   "Jill Robbins wrote this story for Learning English using materials from Coursera, UNESCO and university sources."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "How long does a microcredential usually take?",
+    "options": [
+     "Four years",
+     "From a week to a month",
+     "About one year"
+    ],
+    "answer": 1,
+    "why": "Ngắn hơn chương trình đại học truyền thống.",
+    "from": 36.8,
+    "to": 64.5
+   },
+   {
+    "type": "mcq",
+    "q": "Which fields are the most popular for microcredentials?",
+    "options": [
+     "Medicine, law and farming",
+     "Data analytics, IT support and cybersecurity",
+     "Music, sport and art"
+    ],
+    "answer": 1,
+    "why": "Ba lĩnh vực phổ biến nhất.",
+    "from": 58.5,
+    "to": 90.1
+   },
+   {
+    "type": "gap",
+    "q": "51 percent of US colleges that offer microcredentials also provide school ___.",
+    "answer": [
+     "credit",
+     "credits"
+    ],
+    "why": "provide school credit.",
+    "from": 84.1,
+    "to": 117.2
+   },
+   {
+    "type": "mcq",
+    "q": "What does Credential Finder help students do?",
+    "options": [
+     "Translate course materials",
+     "Pay for courses",
+     "Search for microcredentials by field of study or industry"
+    ],
+    "answer": 2,
+    "why": "Công cụ tìm chứng chỉ theo ngành.",
+    "from": 138.9,
+    "to": 156.4
+   },
+   {
+    "type": "tf",
+    "q": "Learners may use many course materials for free, but must pay to earn a certification.",
+    "answer": true,
+    "why": "Nhiều nhà cung cấp cho học miễn phí, nhưng lấy chứng nhận phải trả phí.",
+    "from": 207,
+    "to": 224.5
    }
   ]
  }
