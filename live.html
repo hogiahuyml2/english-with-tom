@@ -13,8 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="English With Tom">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/lux.css?v=11">
 <style>
 .lv { max-width: 640px; margin: 0 auto; padding: 14px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
 .lv h1 { font-size: 26px; margin: 4px 0 6px; } .lv-sub { color: var(--text-muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 14px; }
@@ -28,11 +29,12 @@
 .lv-top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px; }
 .lv-bar { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 10px; } .lv-bar i { display: block; height: 100%; width: 100%; background: var(--gradient); transition: width .25s linear; }
 .lv-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.lv-opt { border: 0; border-radius: 14px; min-height: 92px; padding: 10px; color: #fff; font: 700 17px/1.35 inherit; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; word-break: break-word; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.lv-opt { border-radius: 20px; min-height: 92px; padding: 10px; color: #fff; font: 700 17px/1.35 inherit; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; word-break: break-word; }
 .lv-opt b { font-size: 22px; flex: none; }
 .lv-opt:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
 .lv-opt:disabled { cursor: default; }
-.c0 { background: #e21b3c; } .c1 { background: #1368ce; } .c2 { background: #d89e00; } .c3 { background: #26890c; }
+.c0 { background: linear-gradient(145deg, #e8346a, #a1103f); } .c1 { background: linear-gradient(145deg, #4a78f2, #2340a6); } .c2 { background: linear-gradient(145deg, #e8b23a, #a56f14); } .c3 { background: linear-gradient(145deg, #1fb383, #0a6a4a); }
+.lv-opt, .hp-opt { border: 1px solid rgba(255,255,255,.22); box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 10px 26px -10px rgba(0,0,0,.6); }
 .lv-opt.dim { opacity: .35; } .lv-opt.right { outline: 4px solid #16a34a; outline-offset: 2px; } .lv-opt.mine { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--text); }
 .lv-res { border-radius: 16px; padding: 16px; margin-bottom: 12px; color: #fff; text-align: center; }
 .lv-res.ok { background: #16a34a; } .lv-res.no { background: #dc2626; } .lv-res.skip { background: #6b7280; }
@@ -53,7 +55,7 @@
 <main class="lv" id="root"><p class="lv-sub">⏳ Đang tải…</p></main>
 <div id="site-footer"></div>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=62"></script>
+<script src="js/main.js?v=63"></script>
 <script>
 (function () {
 'use strict';

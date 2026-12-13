@@ -9,7 +9,7 @@
   var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
   var PALETTES = [
-    { k: '', n: 'Tím mới', c: ['#6D28D9', '#B97CF5'], scene: 'stars' },
+    { k: '', n: 'Tím Lụa (mặc định)', c: ['#6D28D9', '#B97CF5'], scene: 'stars' },
     { k: 'pastel', n: 'Tím pastel (cũ)', c: ['#6F58EE', '#4F8BF0'], scene: 'stars' },
     { k: 'galaxy', n: 'Thiên hà', c: ['#5B3FE0', '#E04BC8'], scene: 'stars' },
     { k: 'aurora', n: 'Cực quang', c: ['#0E9F7E', '#4C86EE'], scene: 'aurora' },
@@ -38,6 +38,10 @@
   if (!fx.v || fx.v < 2) { // v2: mỗi bảng màu có nền động nhỏ, hợp tông (sóng / lá thu / tia lửa / xương rồng…)
     var cp = get('ewt-palette', ''), pp = PALETTES.filter(function (x) { return x.k === cp; })[0]; fx.scene = pp ? pp.scene : 'stars'; fx.v = 2;
     set('ewt-fx', JSON.stringify(fx));
+  }
+  if (fx.v < 3) { // v3 "Lụa Tím": bảng mặc định dùng dải sóng ánh sáng — tắt sao lấp lánh & vệt con trỏ (người dùng bật lại được trong bảng chọn)
+    if (get('ewt-palette', '') === '') { fx.stars = false; fx.trail = false; }
+    fx.v = 3; set('ewt-fx', JSON.stringify(fx));
   }
   /* Chế độ MƯỢT: trang quản lý (nhiều bảng dữ liệu) và máy yếu sẽ giảm nền động — tránh giật khi bấm các tab nặng. Người dùng có thể tự bật/tắt trong bảng "Giao diện" (fx.lite). */
   var HEAVY_PAGE = /\/(teacher[a-z-]*|admin|access|school-admin|placement-admin|school-merge|garden)\.html$/.test(location.pathname);

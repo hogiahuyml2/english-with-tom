@@ -21,7 +21,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
 (function () {
   var saved = localStorage.getItem('ewt-theme');
   var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (saved === 'dark' || (!saved && prefersDark)) {
+  if (saved === 'dark' || !saved) { // giao diện "Lụa Tím": mặc định nền tối (người dùng đã chọn sáng thì giữ nguyên)
     document.documentElement.setAttribute('data-theme', 'dark');
   }
   // Bảng màu người dùng chọn (xem js/galaxy.js)
@@ -107,8 +107,8 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
     { href: 'arcade.html', label: window.ewtIcon('game', 16) + 'Trò chơi', pages: ['arcade'] },
     { href: 'practice.html', label: window.ewtIcon('pencil', 16) + 'Luyện câu', pages: ['practice'] },
     { href: 'listening.html', label: window.ewtIcon('headphones', 16) + 'Listening', pages: ['listening'] },
-    { href: 'live.html', label: window.ewtIcon('bolt', 16) + 'Live Quiz', pages: ['live'] },
-    { href: 'tutor.html', label: window.ewtIcon('user', 16) + 'Gia sư AI', pages: ['tutor'] },
+    { href: 'live.html', label: window.ewtIcon('target', 16) + 'Live Quiz', pages: ['live'] },
+    { href: 'tutor.html', label: window.ewtIcon('chat', 16) + 'Gia sư AI', pages: ['tutor'] },
     { href: 'dictation.html', label: window.ewtIcon('headphones', 16) + 'Chép chính tả', pages: ['dictation'] },
     { href: 'reading.html', label: window.ewtIcon('reading', 16) + 'Đọc hiểu', pages: ['reading', 'reading-text'] },
     { href: 'lesson-vocab.html', label: window.ewtIcon('box', 16) + 'Bộ từ được giao', pages: ['lesson-vocab'] },
@@ -297,7 +297,7 @@ if (!window.EWTDialog) { var _dl = document.createElement('script'); _dl.src = '
   function loadShell(user) {
     try { if (user && user.role === 'student') localStorage.setItem('ewt-role', 'student'); else localStorage.removeItem('ewt-role'); } catch (e) {}
     if (!user) { document.documentElement.classList.remove('stu-home'); return; }
-    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=6'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'js/appshell.js?v=7'; sc.onload = function () { window.ewtShell(user); }; document.head.appendChild(sc);
   }
 
   /* ===== Lời nhắc chọn lớp (học sinh chưa chọn lớp / chưa xác nhận là người dùng tự do) ===== */
@@ -760,10 +760,13 @@ window.ewtInstallCard = function (mount) {
   document.addEventListener('ewt-install-ready', render); document.addEventListener('ewt-installed', render);
 };
 
+/* Giao diện Lụa Tím: gỡ emoji trang trí khỏi nhãn */
+(function () { var l = document.createElement('script'); l.src = 'js/lux.js?v=4'; document.head.appendChild(l); })();
+
 /* Hiệu ứng galaxy/stars + bộ chọn bảng màu */
 (function () {
   var s = document.createElement('script');
-  s.src = 'js/galaxy.js?v=10';
+  s.src = 'js/galaxy.js?v=11';
   s.async = true;
   document.head.appendChild(s);
 })();

@@ -1,11 +1,12 @@
 // Service Worker — English With Tom (PWA + Push Notifications)
 
-var CACHE = 'ewt-v3';
+var CACHE = 'ewt-v4';
 var API_CACHE = 'ewt-api-v1';   // dữ liệu học từ vựng để học OFFLINE (xoá khi đăng nhập / đăng xuất để không lẫn tài khoản)
 var API_OFFLINE = ['/api/words', '/api/word-game/me', '/api/me', '/api/word-sets/mine', '/api/word-dialogues'];
 var SHELL = [
   '/offline.html',
   '/css/style.css',
+  '/css/lux.css',
   '/js/main.js',
   '/images/logo-icon.png',
   '/images/logo-seal.png',

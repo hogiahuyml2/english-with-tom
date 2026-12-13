@@ -13,8 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="English With Tom">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/lux.css?v=11">
 <style>
 /* ═══════════ Góc Từ Vựng ═══════════ */
 .wh-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
@@ -336,7 +337,7 @@ select.dg-sel.bad { border-color: #ef4444; background: rgba(239,68,68,.12); colo
 
 <div id="site-footer"></div>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=62"></script>
+<script src="js/main.js?v=63"></script>
 <script src="js/vocab-conflict.js?v=1"></script>
 <script>
 (function () {
@@ -424,11 +425,11 @@ function renderStats() {
       '<div class="wh-xp"><div class="wh-xp-top"><span>' + esc(m.name || 'Bạn') + '</span><span>' + m.xp + ' / ' + m.xpNext + ' XP</span></div>' +
         '<div class="wh-bar"><i style="width:' + pct + '%"></i></div></div>' +
       '<div class="wh-chips">' +
-        '<span class="wh-chip fire static' + (m.streak ? '' : ' off') + '" title="Chuỗi ngày học liên tiếp">🔥 ' + m.streak + ' ngày</span>' +
-        '<button class="wh-chip coin" id="bShop" title="Cửa hàng">🪙 ' + m.coins + (m.freezes ? ' · 🧊' + m.freezes : '') + '</button>' +
-        '<button class="wh-chip" id="bBadges">🏅 ' + gotN + '/' + m.badges.length + '</button>' +
-        '<button class="wh-chip" id="bBoard">🏆 Xếp hạng</button>' +
-        '<button class="wh-chip" id="bSound" title="Bật/tắt âm thanh">' + (soundOn ? '🔊' : '🔇') + '</button>' +
+        '<span class="wh-chip fire static' + (m.streak ? '' : ' off') + '" title="Chuỗi ngày học liên tiếp">Chuỗi ' + m.streak + ' ngày</span>' +
+        '<button class="wh-chip coin" id="bShop" title="Cửa hàng">Xu ' + m.coins + (m.freezes ? ' · Khiên ' + m.freezes : '') + '</button>' +
+        '<button class="wh-chip" id="bBadges">Huy hiệu ' + gotN + '/' + m.badges.length + '</button>' +
+        '<button class="wh-chip" id="bBoard">Xếp hạng</button>' +
+        '<button class="wh-chip" id="bSound" title="Bật/tắt âm thanh">' + (soundOn ? 'Âm thanh: bật' : 'Âm thanh: tắt') + '</button>' +
       '</div>' +
     '</div>';
   $('bShop').onclick = openShop; $('bBadges').onclick = openBadges; $('bBoard').onclick = openBoard;

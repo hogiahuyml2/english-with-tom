@@ -13,8 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="English With Tom">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/lux.css?v=11">
 <style>
 .tl { max-width: 900px; margin: 0 auto; padding: 14px 16px calc(100px + env(safe-area-inset-bottom, 0px)); }
 .tl.host { max-width: 1100px; }
@@ -37,7 +38,8 @@
 .hp-opt { position: relative; border-radius: 16px; padding: 18px 16px; color: #fff; font-size: clamp(18px, 3vw, 32px); font-weight: 700; display: flex; align-items: center; gap: 12px; text-align: left; min-height: 84px; overflow: hidden; word-break: break-word; }
 .hp-opt .n { margin-left: auto; font-size: 1.3em; font-weight: 900; } .hp-opt.dim { opacity: .3; } .hp-opt.right { outline: 6px solid #16a34a; outline-offset: 3px; }
 .hp-opt i { position: absolute; left: 0; bottom: 0; height: 7px; background: rgba(255,255,255,.7); }
-.c0 { background: #e21b3c; } .c1 { background: #1368ce; } .c2 { background: #d89e00; } .c3 { background: #26890c; }
+.c0 { background: linear-gradient(145deg, #e8346a, #a1103f); } .c1 { background: linear-gradient(145deg, #4a78f2, #2340a6); } .c2 { background: linear-gradient(145deg, #e8b23a, #a56f14); } .c3 { background: linear-gradient(145deg, #1fb383, #0a6a4a); }
+.lv-opt, .hp-opt { border: 1px solid rgba(255,255,255,.22); box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 10px 26px -10px rgba(0,0,0,.6); }
 .hp-names { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; } .hp-names span { background: var(--primary-soft); color: var(--primary); border-radius: 99px; padding: 6px 15px; font-size: clamp(14px, 2vw, 20px); font-weight: 700; }
 .hp-board { max-width: 640px; margin: 14px auto 0; text-align: left; } .hp-board div { display: flex; gap: 12px; padding: 10px 6px; border-top: 1px solid var(--border); font-size: clamp(16px, 2.4vw, 24px); } .hp-board em { font-style: normal; width: 36px; font-weight: 900; color: var(--text-muted); } .hp-board span { flex: 1; } .hp-board strong { font-variant-numeric: tabular-nums; }
 .hp-bar { height: 12px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 8px 0; } .hp-bar i { display: block; height: 100%; width: 100%; background: var(--gradient); transition: width .25s linear; }
@@ -51,7 +53,7 @@
 <main class="tl" id="root">⏳ Đang tải…</main>
 <div id="site-footer"></div>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/main.js?v=62"></script>
+<script src="js/main.js?v=63"></script>
 <script>
 (function () {
 'use strict';

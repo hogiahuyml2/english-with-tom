@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -195,6 +195,23 @@ body {
   a { padding-top: 4px; padding-bottom: 4px; }
   button { min-height: 44px; }
 }
+
+/* ===== Lụa Tím: nền đen tím + dải sóng ánh sáng, bỏ hành tinh/sao băng ===== */
+body { background: #07050f; }
+body::before { content: ''; position: fixed; inset: -8% -6%; z-index: 0; pointer-events: none; background: url('images/lux-waves-dark.svg') center / cover no-repeat; opacity: .9; animation: luxDrift 46s ease-in-out infinite alternate; will-change: transform; }
+@keyframes luxDrift { 0% { transform: translate3d(-1.6%, .6%, 0) scale(1.02); } 100% { transform: translate3d(1.8%, -1.2%, 0) scale(1.07); } }
+.starfield, .shoot, .planet { display: none !important; }
+.card { background: rgba(14, 9, 32, .62); backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5); border: 1px solid rgba(255, 255, 255, .12); border-radius: 30px; padding: 40px 34px 30px; box-shadow: 0 40px 100px rgba(4, 0, 24, .65), 0 1px 0 rgba(255, 255, 255, .1) inset; }
+.card-brand h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 600; letter-spacing: 0; color: #fff; line-height: 1.05; }
+.card-brand small { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+.g-tabs { border-radius: 999px; padding: 4px; }
+.g-tab { border-radius: 999px; }
+.g-tab.active { background: linear-gradient(135deg, #6b3df5, #9266ff 60%, #c4a6ff); box-shadow: 0 6px 22px -6px rgba(130, 80, 255, .9), 0 1px 0 rgba(255, 255, 255, .35) inset; }
+.g-input { border-radius: 14px; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .13); }
+.g-input:focus { border-color: rgba(196, 166, 255, .7); background: rgba(150, 110, 255, .08); box-shadow: 0 0 0 4px rgba(150, 110, 255, .18); }
+.g-btn { border-radius: 999px; background: linear-gradient(135deg, #6b3df5 0%, #9266ff 60%, #c4a6ff 100%); border: 1px solid rgba(255, 255, 255, .25); box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 14px 40px -12px rgba(130, 80, 255, .95); letter-spacing: .03em; }
+.g-btn:hover:not(:disabled) { box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 20px 50px -12px rgba(150, 100, 255, 1); }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 </style>
 </head>
 <body>
