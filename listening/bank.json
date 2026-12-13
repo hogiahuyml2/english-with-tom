@@ -1,5 +1,317 @@
 [
  {
+  "id": "a1-new-friend",
+  "level": "A1",
+  "title": "Meeting a new friend",
+  "source": "",
+  "audio": "a1-new-friend.m4a",
+  "dur": 42,
+  "tts": true,
+  "transcript": [
+   "Mai: Hello! My name is Mai. What is your name?",
+   "Tom: Hi, Mai. I am Tom. Nice to meet you.",
+   "Mai: Nice to meet you too. Where are you from, Tom?",
+   "Tom: I am from England. I live in London. And you?",
+   "Mai: I am from Vietnam. I live in Hue.",
+   "Tom: Oh, Hue is a beautiful city. How old are you?",
+   "Mai: I am twelve years old. How old are you?",
+   "Tom: I am thirteen. I am a student at a big school.",
+   "Mai: Me too. I like my school. My favourite subject is English.",
+   "Tom: My favourite subject is music. I play the guitar."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Where does Tom live?",
+    "why": "Tom nói: “I live in London.”",
+    "options": [
+     "In Hue",
+     "In London",
+     "In Vietnam"
+    ],
+    "answer": 1,
+    "from": 11.9,
+    "to": 17.6
+   },
+   {
+    "type": "mcq",
+    "q": "How old is Mai?",
+    "why": "Mai nói mình mười hai tuổi (twelve).",
+    "options": [
+     "Eleven",
+     "Twelve",
+     "Thirteen"
+    ],
+    "answer": 1,
+    "from": 23.8,
+    "to": 28.9
+   },
+   {
+    "type": "tf",
+    "q": "Tom is older than Mai.",
+    "why": "Tom mười ba tuổi, Mai mười hai tuổi, nên Tom lớn hơn.",
+    "answer": true,
+    "from": 23.8,
+    "to": 32.9
+   },
+   {
+    "type": "gap",
+    "q": "Mai’s favourite subject is ___.",
+    "why": "Môn yêu thích của Mai là tiếng Anh (English).",
+    "answer": [
+     "English"
+    ],
+    "from": 31.3,
+    "to": 38
+   },
+   {
+    "type": "mcq",
+    "q": "What does Tom play?",
+    "why": "Tom chơi guitar.",
+    "options": [
+     "The piano",
+     "Football",
+     "The guitar"
+    ],
+    "answer": 2,
+    "from": 36.3,
+    "to": 41.8
+   }
+  ]
+ },
+ {
+  "id": "a1-my-family",
+  "level": "A1",
+  "title": "My family",
+  "source": "",
+  "audio": "a1-my-family.m4a",
+  "dur": 40,
+  "tts": true,
+  "transcript": [
+   "Hello. My name is Lucy. I want to tell you about my family.",
+   "There are five people in my family: my mother, my father, my brother, my sister and me.",
+   "My father is a doctor. He works in a hospital. My mother is a teacher. She teaches children at a small school.",
+   "My brother is called Jack. He is sixteen. He likes football and he plays every weekend.",
+   "My sister is called Emma. She is seven. She has a little white cat. The cat’s name is Snow.",
+   "We have a small house with a garden. On Sundays, we eat lunch together in the garden. I love my family."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "How many people are in Lucy’s family?",
+    "why": "Có năm người: mẹ, bố, anh, em gái và Lucy.",
+    "options": [
+     "Four",
+     "Five",
+     "Six"
+    ],
+    "answer": 1,
+    "from": 4.2,
+    "to": 12.8
+   },
+   {
+    "type": "mcq",
+    "q": "What is Lucy’s mother’s job?",
+    "why": "Mẹ là giáo viên (teacher).",
+    "options": [
+     "A doctor",
+     "A teacher",
+     "A student"
+    ],
+    "answer": 1,
+    "from": 10.8,
+    "to": 20.6
+   },
+   {
+    "type": "tf",
+    "q": "Jack plays football at the weekend.",
+    "why": "Jack chơi bóng đá mỗi cuối tuần.",
+    "answer": true,
+    "from": 18.7,
+    "to": 27
+   },
+   {
+    "type": "gap",
+    "q": "Emma has a white ___.",
+    "why": "Emma có một con mèo trắng (cat).",
+    "answer": [
+     "cat"
+    ],
+    "from": 25.1,
+    "to": 33.7
+   },
+   {
+    "type": "mcq",
+    "q": "When does the family eat lunch in the garden?",
+    "why": "Họ ăn trưa ở vườn vào Chủ nhật.",
+    "options": [
+     "On Saturdays",
+     "On Sundays",
+     "Every day"
+    ],
+    "answer": 1,
+    "from": 31.8,
+    "to": 40.4
+   }
+  ]
+ },
+ {
+  "id": "a1-at-the-cafe",
+  "level": "A1",
+  "title": "At the café",
+  "source": "",
+  "audio": "a1-at-the-cafe.m4a",
+  "dur": 40,
+  "tts": true,
+  "transcript": [
+   "Waiter: Good morning. What would you like?",
+   "Anna: Good morning. A cup of tea, please.",
+   "Waiter: Would you like milk in your tea?",
+   "Anna: No, thank you. But I would like some sugar.",
+   "Waiter: Of course. Anything to eat?",
+   "Anna: Yes, a cheese sandwich, please. How much is it?",
+   "Waiter: The sandwich is three pounds and the tea is two pounds. That is five pounds in total.",
+   "Anna: Here you are. Five pounds.",
+   "Waiter: Thank you. Please sit down. I will bring your food in five minutes."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What does Anna want to drink?",
+    "why": "Anna gọi một tách trà (tea).",
+    "options": [
+     "Coffee",
+     "Tea",
+     "Orange juice"
+    ],
+    "answer": 1,
+    "from": 3.1,
+    "to": 8.3
+   },
+   {
+    "type": "tf",
+    "q": "Anna wants milk in her tea.",
+    "why": "Anna nói “No, thank you” với sữa, chỉ lấy đường.",
+    "answer": false,
+    "from": 6.7,
+    "to": 15.3
+   },
+   {
+    "type": "mcq",
+    "q": "What does Anna eat?",
+    "why": "Anna gọi bánh sandwich phô mai.",
+    "options": [
+     "A cheese sandwich",
+     "A chicken sandwich",
+     "A cake"
+    ],
+    "answer": 0,
+    "from": 17.4,
+    "to": 23.9
+   },
+   {
+    "type": "gap",
+    "q": "The tea costs ___ pounds.",
+    "why": "Trà giá hai bảng (two), bánh ba bảng, tổng năm bảng.",
+    "answer": [
+     "two",
+     "2"
+    ],
+    "from": 22.3,
+    "to": 31.3
+   },
+   {
+    "type": "mcq",
+    "q": "When will the waiter bring the food?",
+    "why": "Anh phục vụ nói sẽ mang đồ ăn trong năm phút.",
+    "options": [
+     "In two minutes",
+     "In five minutes",
+     "In ten minutes"
+    ],
+    "answer": 1,
+    "from": 32.7,
+    "to": 40.4
+   }
+  ]
+ },
+ {
+  "id": "a1-daily-routine",
+  "level": "A1",
+  "title": "A day in Ben’s life",
+  "source": "",
+  "audio": "a1-daily-routine.m4a",
+  "dur": 37,
+  "tts": true,
+  "transcript": [
+   "My name is Ben and I am a student. Let me tell you about my day.",
+   "I get up at half past six. I have a shower and then I have breakfast. I usually eat bread and an egg.",
+   "School starts at eight o’clock. I go to school by bike. It takes fifteen minutes.",
+   "I have lunch at school at twelve. After lunch, I have maths and art.",
+   "School finishes at three thirty. Then I play basketball with my friends in the park.",
+   "I get home at six o’clock. I do my homework, watch television and go to bed at ten."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What time does Ben get up?",
+    "why": "“Half past six” là 6:30.",
+    "options": [
+     "At six o’clock",
+     "At half past six",
+     "At seven o’clock"
+    ],
+    "answer": 1,
+    "from": 4.1,
+    "to": 13.5
+   },
+   {
+    "type": "mcq",
+    "q": "How does Ben go to school?",
+    "why": "Ben đi học bằng xe đạp (by bike).",
+    "options": [
+     "By bus",
+     "On foot",
+     "By bike"
+    ],
+    "answer": 2,
+    "from": 11.6,
+    "to": 19.7
+   },
+   {
+    "type": "gap",
+    "q": "After lunch, Ben has maths and ___.",
+    "why": "Sau bữa trưa là toán và mỹ thuật (art).",
+    "answer": [
+     "art"
+    ],
+    "from": 17.7,
+    "to": 25.1
+   },
+   {
+    "type": "tf",
+    "q": "Ben plays basketball after school.",
+    "why": "Sau giờ học Ben chơi bóng rổ ở công viên.",
+    "answer": true,
+    "from": 23.2,
+    "to": 31
+   },
+   {
+    "type": "mcq",
+    "q": "What time does Ben go to bed?",
+    "why": "Ben đi ngủ lúc mười giờ.",
+    "options": [
+     "At nine",
+     "At ten",
+     "At eleven"
+    ],
+    "answer": 1,
+    "from": 29.1,
+    "to": 37
+   }
+  ]
+ },
+ {
   "id": "a2-grass",
   "level": "A2",
   "title": "'Watching the Grass Grow' Is Not Fun",
@@ -41,7 +353,7 @@
     "q": "Another word for something that is very boring is ___.",
     "why": "tedious = tẻ nhạt.",
     "from": 81.7,
-    "to": 90.0,
+    "to": 90,
     "answer": [
      "tedious"
     ]
@@ -64,7 +376,7 @@
     "q": "The speaker enjoys watching long sports games.",
     "why": "Người nói bảo rằng không thích xem các trận đấu dài.",
     "from": 110.2,
-    "to": 117.0,
+    "to": 117,
     "answer": false
    },
    {
@@ -85,7 +397,7 @@
     "q": "The woman in the example has been travelling non-stop for over a ___.",
     "why": "“for over a year” = hơn một năm.",
     "from": 166.4,
-    "to": 175.0,
+    "to": 175,
     "answer": [
      "year"
     ]
@@ -181,7 +493,7 @@
     "q": "People who \"can dish it out but can't take it\" are happy to be criticised.",
     "why": "Họ chê người khác được nhưng không chịu bị chê lại.",
     "from": 179.9,
-    "to": 188.0,
+    "to": 188,
     "answer": false
    }
   ]
@@ -239,8 +551,8 @@
     "type": "tf",
     "q": "Sewing can only be done with a machine.",
     "why": "Có thể khâu tay bằng kim chỉ.",
-    "from": 93.0,
-    "to": 106.0,
+    "from": 93,
+    "to": 106,
     "answer": false
    },
    {
@@ -422,7 +734,7 @@
     "type": "gap",
     "q": "At the age of sixteen, Edison worked as a telegraph ___.",
     "why": "operator = nhân viên điện báo.",
-    "from": 46.0,
+    "from": 46,
     "to": 65.3,
     "answer": [
      "operator"
@@ -497,7 +809,7 @@
     "type": "mcq",
     "q": "What was Washington before he became president?",
     "why": "Ông là vị tướng nổi tiếng.",
-    "from": 11.0,
+    "from": 11,
     "to": 20.3,
     "options": [
      "A well-known general",
@@ -542,7 +854,7 @@
     "q": "What did historian Joseph Ellis praise?",
     "why": "Biết từ bỏ quyền lực.",
     "from": 98.5,
-    "to": 110.0,
+    "to": 110,
     "options": [
      "His skill at making speeches",
      "His knowledge of money",
@@ -561,6 +873,325 @@
      "sixty-seven",
      "sixty seven"
     ]
+   }
+  ]
+ },
+ {
+  "id": "a2-train-trip",
+  "level": "A2",
+  "title": "Planning a weekend trip",
+  "source": "",
+  "audio": "a2-train-trip.m4a",
+  "dur": 57,
+  "tts": true,
+  "transcript": [
+   "Sara: Mike, do you have any plans for the weekend?",
+   "Mike: Not yet. I was thinking about visiting my grandparents in Oxford.",
+   "Sara: That sounds nice. How are you going to get there?",
+   "Mike: By train. The journey takes about an hour and a half, and a ticket costs eighteen pounds.",
+   "Sara: Eighteen pounds! The coach is cheaper. It costs only nine pounds.",
+   "Mike: Yes, but the coach takes three hours, and it is often late. I prefer to be on time.",
+   "Sara: Fair enough. What time is your train on Saturday?",
+   "Mike: It leaves at ten past nine from platform four, so I must leave home at eight.",
+   "Sara: Take an umbrella. The weather forecast says it will rain in the afternoon.",
+   "Mike: Thanks for the warning. I will also bring a book for the journey."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Where is Mike going this weekend?",
+    "why": "Mike đến Oxford để thăm ông bà.",
+    "options": [
+     "To London",
+     "To Oxford",
+     "To Cambridge"
+    ],
+    "answer": 1,
+    "from": 3,
+    "to": 10.9
+   },
+   {
+    "type": "mcq",
+    "q": "Why does Mike not take the coach?",
+    "why": "Xe khách mất ba giờ và hay trễ.",
+    "options": [
+     "It is too expensive",
+     "It is slow and often late",
+     "It is not comfortable"
+    ],
+    "answer": 1,
+    "from": 26.5,
+    "to": 36
+   },
+   {
+    "type": "gap",
+    "q": "The train leaves from platform ___.",
+    "why": "Tàu rời từ sân ga số bốn (four).",
+    "answer": [
+     "four",
+     "4"
+    ],
+    "from": 38.5,
+    "to": 46.9
+   },
+   {
+    "type": "tf",
+    "q": "Mike must leave home at nine o’clock.",
+    "why": "Mike phải rời nhà lúc tám giờ.",
+    "answer": false,
+    "from": 38.5,
+    "to": 46.9
+   },
+   {
+    "type": "mcq",
+    "q": "What does Sara tell Mike to take?",
+    "why": "Dự báo thời tiết có mưa nên Sara bảo mang ô.",
+    "options": [
+     "A coat",
+     "An umbrella",
+     "Some food"
+    ],
+    "answer": 1,
+    "from": 45.3,
+    "to": 51.9
+   }
+  ]
+ },
+ {
+  "id": "a2-lost-phone",
+  "level": "A2",
+  "title": "A lost phone",
+  "source": "",
+  "audio": "a2-lost-phone.m4a",
+  "dur": 53,
+  "tts": true,
+  "transcript": [
+   "Officer: Good afternoon. How can I help you?",
+   "Linh: Hello. I think I left my phone on the bus this morning.",
+   "Officer: Which bus was it, and what time did you get off?",
+   "Linh: It was the number twelve bus. I got off at about quarter to nine near the library.",
+   "Officer: Can you describe your phone?",
+   "Linh: It is a black phone with a blue case. There is a small crack in the corner of the screen.",
+   "Officer: Is there anything inside the case?",
+   "Linh: Yes, my student card and a photo of my dog.",
+   "Officer: Let me check our list. Ah, a driver handed in a black phone an hour ago.",
+   "Linh: That is wonderful! Can I collect it now?",
+   "Officer: Yes, but you need to show your student card. Please fill in this form first."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Where did Linh lose her phone?",
+    "why": "Linh nghĩ mình để quên điện thoại trên xe buýt.",
+    "options": [
+     "In a shop",
+     "On a bus",
+     "At the library"
+    ],
+    "answer": 1,
+    "from": 3.5,
+    "to": 9.5
+   },
+   {
+    "type": "mcq",
+    "q": "What colour is the phone case?",
+    "why": "Điện thoại màu đen, ốp lưng màu xanh dương.",
+    "options": [
+     "Black",
+     "Red",
+     "Blue"
+    ],
+    "answer": 2,
+    "from": 21.1,
+    "to": 28.6
+   },
+   {
+    "type": "gap",
+    "q": "Linh’s phone has a small ___ in the corner of the screen.",
+    "why": "Màn hình có một vết nứt nhỏ (crack).",
+    "answer": [
+     "crack"
+    ],
+    "from": 21.1,
+    "to": 28.6
+   },
+   {
+    "type": "tf",
+    "q": "A bus driver gave the phone to the office.",
+    "why": "Một tài xế đã nộp lại chiếc điện thoại màu đen.",
+    "answer": true,
+    "from": 34.5,
+    "to": 42.9
+   },
+   {
+    "type": "mcq",
+    "q": "What must Linh show to get her phone back?",
+    "why": "Cô ấy cần xuất trình thẻ sinh viên.",
+    "options": [
+     "Her passport",
+     "Her student card",
+     "A photo of the phone"
+    ],
+    "answer": 1,
+    "from": 44.7,
+    "to": 52.9
+   }
+  ]
+ },
+ {
+  "id": "a2-school-club",
+  "level": "A2",
+  "title": "Joining a school club",
+  "source": "",
+  "audio": "a2-school-club.m4a",
+  "dur": 50,
+  "tts": true,
+  "transcript": [
+   "Welcome back, everyone. I have some news about the clubs at our school this term.",
+   "The drama club meets on Mondays after school, in the main hall. This term, the students will perform a short play about a lost dog.",
+   "The chess club is on Wednesdays at lunchtime in room twelve. It is free, and beginners are very welcome.",
+   "The cooking club is new this year. It meets on Thursdays and costs five pounds a month for the food. Please bring an apron.",
+   "If you want to join a club, write your name on the list outside the office before Friday.",
+   "Remember that you can only join two clubs, because we want you to have enough time for homework."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "When does the drama club meet?",
+    "why": "Câu lạc bộ kịch họp vào thứ Hai sau giờ học.",
+    "options": [
+     "On Mondays",
+     "On Wednesdays",
+     "On Thursdays"
+    ],
+    "answer": 0,
+    "from": 6.3,
+    "to": 18.6
+   },
+   {
+    "type": "mcq",
+    "q": "The chess club is…",
+    "why": "Câu lạc bộ cờ vua miễn phí và người mới rất được chào đón.",
+    "options": [
+     "only for good players",
+     "free for everyone",
+     "five pounds a month"
+    ],
+    "answer": 1,
+    "from": 16.6,
+    "to": 26.8
+   },
+   {
+    "type": "gap",
+    "q": "Students in the cooking club should bring an ___.",
+    "why": "Cần mang tạp dề (apron).",
+    "answer": [
+     "apron"
+    ],
+    "from": 24.8,
+    "to": 36.6
+   },
+   {
+    "type": "tf",
+    "q": "Students must write their name on the list before Friday.",
+    "why": "Hạn đăng ký là trước thứ Sáu.",
+    "answer": true,
+    "from": 34.6,
+    "to": 43.4
+   },
+   {
+    "type": "mcq",
+    "q": "How many clubs can a student join?",
+    "why": "Chỉ được tham gia tối đa hai câu lạc bộ.",
+    "options": [
+     "One",
+     "Two",
+     "Three"
+    ],
+    "answer": 1,
+    "from": 41.4,
+    "to": 50.3
+   }
+  ]
+ },
+ {
+  "id": "a2-hotel-booking",
+  "level": "A2",
+  "title": "Booking a hotel room",
+  "source": "",
+  "audio": "a2-hotel-booking.m4a",
+  "dur": 57,
+  "tts": true,
+  "transcript": [
+   "Receptionist: Sunrise Hotel, good morning. How can I help?",
+   "Mr Park: Hello. I would like to book a room for two nights, please.",
+   "Receptionist: Certainly. What dates would you like?",
+   "Mr Park: From the fourteenth of June to the sixteenth of June.",
+   "Receptionist: I have a double room with a sea view for seventy pounds a night, or a smaller room without a view for fifty-five.",
+   "Mr Park: The smaller room is fine. Is breakfast included?",
+   "Receptionist: Breakfast is not included, but you can add it for eight pounds a day.",
+   "Mr Park: Yes, please add it. Also, is there a car park?",
+   "Receptionist: Yes, it is free for hotel guests. Can I have your name and phone number?",
+   "Mr Park: It is Park, P-A-R-K, and my number is oh seven seven, four five six, two nine one."
+  ],
+  "questions": [
+   {
+    "type": "gap",
+    "q": "Mr Park wants a room for ___ nights.",
+    "why": "Ông muốn đặt phòng hai đêm (two).",
+    "answer": [
+     "two",
+     "2"
+    ],
+    "from": 3.9,
+    "to": 11.1
+   },
+   {
+    "type": "mcq",
+    "q": "Which room does Mr Park choose?",
+    "why": "Ông chọn phòng nhỏ hơn, không có view, giá 55 bảng.",
+    "options": [
+     "The double room with a sea view",
+     "The smaller room",
+     "A family room"
+    ],
+    "answer": 1,
+    "from": 25.3,
+    "to": 32
+   },
+   {
+    "type": "mcq",
+    "q": "How much is breakfast?",
+    "why": "Bữa sáng thêm tám bảng mỗi ngày.",
+    "options": [
+     "Five pounds a day",
+     "Eight pounds a day",
+     "It is free"
+    ],
+    "answer": 1,
+    "from": 30.4,
+    "to": 37.2
+   },
+   {
+    "type": "tf",
+    "q": "The hotel car park is free for guests.",
+    "why": "Bãi đỗ xe miễn phí cho khách.",
+    "answer": true,
+    "from": 41.1,
+    "to": 48.8
+   },
+   {
+    "type": "mcq",
+    "q": "What does the receptionist ask for at the end?",
+    "why": "Lễ tân hỏi tên và số điện thoại.",
+    "options": [
+     "His passport",
+     "His name and phone number",
+     "His credit card"
+    ],
+    "answer": 1,
+    "from": 41.1,
+    "to": 48.8
    }
   ]
  },
@@ -644,7 +1275,7 @@
     "q": "The coast of California is over 1,___ kilometers long.",
     "why": "over 1,300 km.",
     "from": 150.1,
-    "to": 162.0,
+    "to": 162,
     "answer": [
      "300",
      "three hundred"
@@ -702,7 +1333,7 @@
     "q": "Yellowstone National Park was established in ___.",
     "why": "Thành lập năm 1872.",
     "from": 9.5,
-    "to": 23.0,
+    "to": 23,
     "answer": [
      "1872"
     ]
@@ -712,7 +1343,7 @@
     "q": "Most of the park is in the state of Wyoming.",
     "why": "Phần lớn nằm ở bang Wyoming.",
     "from": 40.5,
-    "to": 50.0,
+    "to": 50,
     "answer": true
    },
    {
@@ -720,7 +1351,7 @@
     "q": "What makes the park unusual?",
     "why": "Công viên nằm trên một siêu núi lửa.",
     "from": 53.5,
-    "to": 64.0,
+    "to": 64,
     "options": [
      "It has no rivers or lakes",
      "It is completely flat",
@@ -733,7 +1364,7 @@
     "q": "Why is the geyser called Old Faithful famous?",
     "why": "Phun đều khoảng 90 phút một lần.",
     "from": 104.5,
-    "to": 118.0,
+    "to": 118,
     "options": [
      "It shoots out cold water",
      "It erupts at regular times",
@@ -746,7 +1377,7 @@
     "q": "The whole park is closed to visitors in winter.",
     "why": "Một số khu vực mở quanh năm.",
     "from": 139.5,
-    "to": 150.0,
+    "to": 150,
     "answer": false
    },
    {
@@ -754,7 +1385,7 @@
     "q": "In 2024 there were about 4,500 ___ in the park.",
     "why": "bison = bò rừng bizon.",
     "from": 210.5,
-    "to": 223.0,
+    "to": 223,
     "answer": [
      "bison"
     ]
@@ -792,7 +1423,7 @@
     "q": "Gettysburg is a small town in the state of ___.",
     "why": "Thuộc bang Pennsylvania.",
     "from": 0,
-    "to": 16.0,
+    "to": 16,
     "answer": [
      "pennsylvania"
     ]
@@ -836,7 +1467,7 @@
     "q": "What is special about the Cyclorama painting?",
     "why": "Tranh bao quanh người xem.",
     "from": 132.3,
-    "to": 144.0,
+    "to": 144,
     "options": [
      "It was painted by a soldier",
      "It goes all the way around the viewers",
@@ -931,7 +1562,7 @@
     "type": "mcq",
     "q": "In The Good Earth, what do Wang Lung and Olan save money to buy?",
     "why": "Mua đất làm nông.",
-    "from": 135.0,
+    "from": 135,
     "to": 157.6,
     "options": [
      "Land for a farm",
@@ -991,7 +1622,7 @@
     "type": "gap",
     "q": "In 1926 he launched the world's first ___ fuel rocket.",
     "why": "Tên lửa nhiên liệu lỏng.",
-    "from": 84.0,
+    "from": 84,
     "to": 105.9,
     "answer": [
      "liquid"
@@ -1143,6 +1774,409 @@
   ]
  },
  {
+  "id": "b1-volunteering",
+  "level": "B1",
+  "title": "Volunteering at an animal shelter",
+  "source": "",
+  "audio": "b1-volunteering.m4a",
+  "dur": 66,
+  "tts": true,
+  "transcript": [
+   "Presenter: Today we are talking to Hannah, a seventeen-year-old student who volunteers at an animal shelter. Hannah, how did you start?",
+   "Hannah: Well, my neighbour works there, and she said they always need extra help at weekends. I was a bit nervous at first because I had never looked after anything bigger than a goldfish.",
+   "Presenter: So what do you actually do?",
+   "Hannah: Mainly I clean the cages, feed the animals and take the dogs for walks. The best part is when a dog that nobody wanted finally finds a family.",
+   "Presenter: Is there anything you find difficult?",
+   "Hannah: Honestly, saying goodbye. Last month I looked after a small brown dog called Biscuit for six weeks. When he left, I cried all evening, although I was really happy for him.",
+   "Presenter: Would you recommend volunteering to other teenagers?",
+   "Hannah: Definitely. It has taught me to be more patient, and it looks good on my university application too. You do not need any experience. You only need to be reliable and kind.",
+   "Presenter: Thank you, Hannah. If you would like to help, the shelter is open to volunteers aged sixteen and over."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "How did Hannah find out about the shelter?",
+    "why": "Hàng xóm của Hannah làm ở đó và nói họ cần thêm người giúp.",
+    "options": [
+     "From a school poster",
+     "From her neighbour",
+     "From the internet"
+    ],
+    "answer": 1,
+    "from": 7.6,
+    "to": 19.6
+   },
+   {
+    "type": "mcq",
+    "q": "What does Hannah like best about the work?",
+    "why": "Cô thích nhất lúc một chú chó không ai nhận cuối cùng có gia đình.",
+    "options": [
+     "Walking the dogs",
+     "Cleaning the cages",
+     "Seeing animals find a family"
+    ],
+    "answer": 2,
+    "from": 20.5,
+    "to": 31.2
+   },
+   {
+    "type": "gap",
+    "q": "Hannah looked after a dog called ___ for six weeks.",
+    "why": "Chú chó tên Biscuit.",
+    "answer": [
+     "Biscuit"
+    ],
+    "from": 32.4,
+    "to": 45.5
+   },
+   {
+    "type": "tf",
+    "q": "Hannah thinks volunteers need to have experience.",
+    "why": "Cô nói không cần kinh nghiệm, chỉ cần đáng tin và tử tế.",
+    "answer": false,
+    "from": 47.3,
+    "to": 59.9
+   },
+   {
+    "type": "mcq",
+    "q": "What is the minimum age for volunteers?",
+    "why": "Tình nguyện viên từ mười sáu tuổi trở lên.",
+    "options": [
+     "Fourteen",
+     "Sixteen",
+     "Eighteen"
+    ],
+    "answer": 1,
+    "from": 58.3,
+    "to": 66.4
+   },
+   {
+    "type": "mcq",
+    "q": "Hannah says volunteering has helped her to become more…",
+    "why": "Cô nói việc này giúp cô kiên nhẫn hơn (patient).",
+    "options": [
+     "patient",
+     "confident",
+     "creative"
+    ],
+    "answer": 0,
+    "from": 47.3,
+    "to": 59.9
+   }
+  ]
+ },
+ {
+  "id": "b1-weather-report",
+  "level": "B1",
+  "title": "The weekend weather forecast",
+  "source": "",
+  "audio": "b1-weather-report.m4a",
+  "dur": 50,
+  "tts": true,
+  "transcript": [
+   "Good evening, and here is the weather forecast for the weekend.",
+   "Saturday will begin cold and foggy across most of the country, with temperatures only around three degrees at dawn. By mid-morning, the fog should clear and the sun will come out in the south.",
+   "In the north, however, expect heavy rain from lunchtime, and strong winds on the coast. If you are planning a day at the beach, I would stay at home.",
+   "Sunday will be much brighter everywhere. Temperatures will rise to twelve degrees in the afternoon, which is quite warm for this time of year.",
+   "Looking ahead to next week, a band of cloud is moving in from the west. Monday will be dry, but rain returns on Tuesday and we may even see some snow on high ground by Thursday.",
+   "So, if you are going for a walk in the hills this weekend, take warm clothes and a waterproof coat. That is all from me. Goodnight."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What will the weather be like on Saturday morning?",
+    "why": "Sáng thứ Bảy lạnh và có sương mù.",
+    "options": [
+     "Hot and sunny",
+     "Cold and foggy",
+     "Windy and rainy"
+    ],
+    "answer": 1,
+    "from": 2.9,
+    "to": 15.2
+   },
+   {
+    "type": "mcq",
+    "q": "Where will it rain heavily on Saturday?",
+    "why": "Mưa to ở miền Bắc từ trưa.",
+    "options": [
+     "In the south",
+     "On the east coast",
+     "In the north"
+    ],
+    "answer": 2,
+    "from": 13.3,
+    "to": 24.4
+   },
+   {
+    "type": "gap",
+    "q": "On Sunday the temperature will rise to ___ degrees.",
+    "why": "Chủ nhật nhiệt độ lên mười hai độ (twelve).",
+    "answer": [
+     "twelve",
+     "12"
+    ],
+    "from": 22.5,
+    "to": 32.3
+   },
+   {
+    "type": "tf",
+    "q": "It will rain on Monday.",
+    "why": "Thứ Hai khô ráo, mưa quay lại vào thứ Ba.",
+    "answer": false,
+    "from": 30.3,
+    "to": 42.8
+   },
+   {
+    "type": "mcq",
+    "q": "What does the forecaster advise people who go walking in the hills?",
+    "why": "Nên mang quần áo ấm và áo mưa.",
+    "options": [
+     "To stay at home",
+     "To take warm and waterproof clothes",
+     "To go in the afternoon"
+    ],
+    "answer": 1,
+    "from": 40.8,
+    "to": 50.3
+   }
+  ]
+ },
+ {
+  "id": "b1-job-interview",
+  "level": "B1",
+  "title": "A part-time job interview",
+  "source": "",
+  "audio": "b1-job-interview.m4a",
+  "dur": 65,
+  "tts": true,
+  "transcript": [
+   "Manager: Thanks for coming in, Daniel. You are applying for the Saturday job in our bookshop, is that right?",
+   "Daniel: Yes, that is right. I am sixteen and I am still at school, so weekends are the only time I am free.",
+   "Manager: Have you worked anywhere before?",
+   "Daniel: Not in a shop, but I delivered newspapers for a year before school every morning. I never missed a day.",
+   "Manager: That shows you are reliable. Why do you want to work with books?",
+   "Daniel: I read a lot, especially detective stories, and I enjoy recommending books to my friends.",
+   "Manager: Good. The job is from nine until five, with a one-hour lunch break. The pay is seven pounds fifty an hour. Does that suit you?",
+   "Daniel: Yes, that is fine. Will I have to use the till?",
+   "Manager: Yes, but we will show you how on your first day. You will also need to wear a black shirt. Can you start next Saturday?",
+   "Daniel: Yes, I can. Thank you very much."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Why can Daniel only work at weekends?",
+    "why": "Cậu vẫn đang đi học nên chỉ rảnh cuối tuần.",
+    "options": [
+     "He has another job",
+     "He is still at school",
+     "He lives far away"
+    ],
+    "answer": 1,
+    "from": 6.2,
+    "to": 16.3
+   },
+   {
+    "type": "mcq",
+    "q": "What work experience does Daniel have?",
+    "why": "Cậu từng giao báo mỗi sáng trong một năm.",
+    "options": [
+     "Working in a café",
+     "Delivering newspapers",
+     "Looking after children"
+    ],
+    "answer": 1,
+    "from": 17.1,
+    "to": 26.8
+   },
+   {
+    "type": "gap",
+    "q": "The job pays seven pounds ___ an hour.",
+    "why": "Lương 7,50 bảng một giờ (fifty).",
+    "answer": [
+     "fifty",
+     "50"
+    ],
+    "from": 37.3,
+    "to": 47.7
+   },
+   {
+    "type": "tf",
+    "q": "Daniel already knows how to use the till.",
+    "why": "Quản lý nói sẽ chỉ cách dùng máy tính tiền vào ngày đầu.",
+    "answer": false,
+    "from": 46.1,
+    "to": 61
+   },
+   {
+    "type": "mcq",
+    "q": "What must Daniel wear?",
+    "why": "Cậu cần mặc áo sơ mi đen.",
+    "options": [
+     "A black shirt",
+     "A white apron",
+     "A name badge"
+    ],
+    "answer": 0,
+    "from": 50.9,
+    "to": 61
+   }
+  ]
+ },
+ {
+  "id": "b1-recycling-talk",
+  "level": "B1",
+  "title": "A talk about recycling at school",
+  "source": "",
+  "audio": "b1-recycling-talk.m4a",
+  "dur": 63,
+  "tts": true,
+  "transcript": [
+   "Good morning, everyone. Today I would like to talk to you about what we do with our rubbish at school.",
+   "Last year, our school produced about forty tonnes of waste. Surprisingly, almost half of that was paper, and a lot of it had been used only once.",
+   "To improve this, the student council has decided to introduce three coloured bins in every classroom. The blue bin is for paper, the green bin is for plastic bottles, and the black bin is for everything else.",
+   "We have also stopped selling drinks in plastic cups in the canteen. Instead, you can buy a reusable bottle for two pounds and fill it with water for free.",
+   "Our target is to cut the amount of waste by thirty per cent before the end of the year. The class that recycles the most will win a trip to the science museum.",
+   "Thank you for listening, and please remember: the planet is the only home we have."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What made up almost half of the school’s waste?",
+    "why": "Gần một nửa rác thải là giấy.",
+    "options": [
+     "Plastic",
+     "Paper",
+     "Food"
+    ],
+    "answer": 1,
+    "from": 6.7,
+    "to": 19.8
+   },
+   {
+    "type": "mcq",
+    "q": "What goes in the green bin?",
+    "why": "Thùng xanh lá dành cho chai nhựa.",
+    "options": [
+     "Paper",
+     "Plastic bottles",
+     "Food waste"
+    ],
+    "answer": 1,
+    "from": 17.8,
+    "to": 34.5
+   },
+   {
+    "type": "gap",
+    "q": "A reusable bottle in the canteen costs ___ pounds.",
+    "why": "Chai dùng lại giá hai bảng (two).",
+    "answer": [
+     "two",
+     "2"
+    ],
+    "from": 32.5,
+    "to": 45.6
+   },
+   {
+    "type": "tf",
+    "q": "The school wants to reduce waste by half.",
+    "why": "Mục tiêu là giảm ba mươi phần trăm, không phải một nửa.",
+    "answer": false,
+    "from": 43.6,
+    "to": 56.7
+   },
+   {
+    "type": "mcq",
+    "q": "What is the prize for the best class?",
+    "why": "Lớp tái chế nhiều nhất được đi bảo tàng khoa học.",
+    "options": [
+     "A party",
+     "A trip to the science museum",
+     "A day off school"
+    ],
+    "answer": 1,
+    "from": 43.6,
+    "to": 56.7
+   }
+  ]
+ },
+ {
+  "id": "b1-museum-guide",
+  "level": "B1",
+  "title": "A visit to the city museum",
+  "source": "",
+  "audio": "b1-museum-guide.m4a",
+  "dur": 51,
+  "tts": true,
+  "transcript": [
+   "Welcome to the City Museum. My name is Rachel, and I will be your guide this morning.",
+   "The museum was built in eighteen sixty-two as a library, but it became a museum after the Second World War. We have over twelve thousand objects, but only about a tenth are on show at one time.",
+   "We will start on the ground floor with the Roman gallery. Here you can see coins, pots and a beautiful floor made from tiny coloured stones. It was found by builders in a local garden in nineteen seventy.",
+   "Then we will go upstairs to the toy collection, which is very popular with children. It includes a wooden horse more than a hundred and fifty years old.",
+   "Please do not touch the objects, and you may take photographs, but without a flash. The café is on the first floor and it closes at four.",
+   "The tour will take about an hour. If you have any questions, please ask me at any time."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What was the museum building originally?",
+    "why": "Toà nhà được xây năm 1862 làm thư viện.",
+    "options": [
+     "A school",
+     "A library",
+     "A hospital"
+    ],
+    "answer": 1,
+    "from": 4.3,
+    "to": 17.3
+   },
+   {
+    "type": "mcq",
+    "q": "What will the group see first?",
+    "why": "Họ bắt đầu ở tầng trệt với phòng trưng bày La Mã.",
+    "options": [
+     "The Roman gallery",
+     "The toy collection",
+     "The café"
+    ],
+    "answer": 0,
+    "from": 15.3,
+    "to": 29
+   },
+   {
+    "type": "gap",
+    "q": "The Roman floor was found by ___ in a garden.",
+    "why": "Sàn khảm được thợ xây (builders) tìm thấy trong một khu vườn.",
+    "answer": [
+     "builders"
+    ],
+    "from": 15.3,
+    "to": 29
+   },
+   {
+    "type": "tf",
+    "q": "Visitors may take photographs with a flash.",
+    "why": "Được chụp ảnh nhưng không dùng đèn flash.",
+    "answer": false,
+    "from": 35.6,
+    "to": 46
+   },
+   {
+    "type": "mcq",
+    "q": "How long will the tour last?",
+    "why": "Chuyến tham quan kéo dài khoảng một giờ.",
+    "options": [
+     "About thirty minutes",
+     "About an hour",
+     "About two hours"
+    ],
+    "answer": 1,
+    "from": 44.1,
+    "to": 50.9
+   }
+  ]
+ },
+ {
   "id": "b2-wright",
   "level": "B2",
   "title": "Wilbur and Orville Wright: The First Airplane",
@@ -1171,7 +2205,7 @@
     "q": "What did the Wright brothers show was possible?",
     "why": "Bay mà không cần khí cầu.",
     "from": 8.5,
-    "to": 19.0,
+    "to": 19,
     "options": [
      "Flying with no engine at all",
      "Flying without balloons full of gas",
@@ -1184,7 +2218,7 @@
     "q": "Why did they choose the land near Kitty Hawk?",
     "why": "Điều kiện gió tốt nhất.",
     "from": 62.5,
-    "to": 78.0,
+    "to": 78,
     "options": [
      "The government gave it to them",
      "It was close to their home",
@@ -1197,7 +2231,7 @@
     "q": "On the first flight, Orville stayed in the air for ___ seconds.",
     "why": "12 giây.",
     "from": 133.5,
-    "to": 140.0,
+    "to": 140,
     "answer": [
      "12",
      "twelve"
@@ -1208,7 +2242,7 @@
     "q": "Newspapers immediately made the brothers famous.",
     "why": "Gần 5 năm sau họ mới nổi tiếng.",
     "from": 149.5,
-    "to": 157.0,
+    "to": 157,
     "answer": false
    },
    {
@@ -1216,7 +2250,7 @@
     "q": "Where was Wilbur while Orville flew successfully in the United States?",
     "why": "Wilbur đang ở Pháp.",
     "from": 178.5,
-    "to": 189.0,
+    "to": 189,
     "options": [
      "In France",
      "In England",
@@ -1229,7 +2263,7 @@
     "q": "Wilbur Wright died of ___ fever in 1912.",
     "why": "typhoid fever = sốt thương hàn.",
     "from": 210.5,
-    "to": 219.0,
+    "to": 219,
     "answer": [
      "typhoid"
     ]
@@ -1287,7 +2321,7 @@
     "q": "What did most earlier studies suggest was the cause?",
     "why": "Trước đây người ta nghĩ là hematite.",
     "from": 106.6,
-    "to": 117.0,
+    "to": 117,
     "options": [
      "Sunlight",
      "Ice",
@@ -1369,7 +2403,7 @@
     "q": "How do bees sense the chemicals around them?",
     "why": "antennae = râu.",
     "from": 14.5,
-    "to": 29.0,
+    "to": 29,
     "options": [
      "With structures on their heads",
      "With hairs on their legs",
@@ -1382,7 +2416,7 @@
     "q": "The study said honeybees could detect lung cancer from a person's breath.",
     "why": "Ong ngửi ra ung thư phổi qua hơi thở.",
     "from": 26.5,
-    "to": 40.0,
+    "to": 40,
     "answer": true
    },
    {
@@ -1390,7 +2424,7 @@
     "q": "The bees could tell the difference ___ percent of the time.",
     "why": "93%.",
     "from": 105.5,
-    "to": 121.0,
+    "to": 121,
     "answer": [
      "93",
      "ninety-three",
@@ -1402,7 +2436,7 @@
     "q": "Why is finding cancer by smell useful, according to Saha?",
     "why": "Hơi thở thay đổi từ rất sớm.",
     "from": 155.5,
-    "to": 166.0,
+    "to": 166,
     "options": [
      "The breath changes at a very early stage",
      "It costs patients nothing at all",
@@ -1415,7 +2449,7 @@
     "q": "What does Cindy Otto say makes dogs especially good at this work?",
     "why": "Chó hợp tác và truyền đạt được cho người.",
     "from": 220.5,
-    "to": 235.0,
+    "to": 235,
     "options": [
      "They are cheaper to keep than bees",
      "They never become tired or bored",
@@ -1428,7 +2462,7 @@
     "q": "Every dog is able to do this kind of work.",
     "why": "Không phải con chó nào cũng làm được.",
     "from": 239.5,
-    "to": 246.0,
+    "to": 246,
     "answer": false
    }
   ]
@@ -1504,7 +2538,7 @@
     "q": "Rereading gives students a sense of ___ that makes them think they know the material.",
     "why": "fluency = cảm giác trôi chảy.",
     "from": 134.5,
-    "to": 145.0,
+    "to": 145,
     "answer": [
      "fluency"
     ]
@@ -1521,7 +2555,7 @@
     "type": "mcq",
     "q": "Which alternative is suggested?",
     "why": "Tự kiểm tra bằng flashcard, đề luyện.",
-    "from": 181.0,
+    "from": 181,
     "to": 191.5,
     "options": [
      "Testing yourself with flashcards",
@@ -1622,7 +2656,7 @@
     "type": "mcq",
     "q": "The 2013 study found deeper understanding in people who",
     "why": "Thực sự dạy mới hiểu sâu hơn.",
-    "from": 140.0,
+    "from": 140,
     "to": 150.1,
     "options": [
      "read the lesson twice",
@@ -1744,13 +2778,801 @@
     "q": "What did the speaker later learn?",
     "why": "Có gấu nguy hiểm xuất hiện gần đó.",
     "from": 253.1,
-    "to": 263.0,
+    "to": 263,
     "options": [
      "The view was not worth seeing",
      "A dangerous bear had been seen nearby",
      "A storm had destroyed the path"
     ],
     "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-remote-work",
+  "level": "B2",
+  "title": "Working from home: pros and cons",
+  "source": "",
+  "audio": "b2-remote-work.m4a",
+  "dur": 77,
+  "tts": true,
+  "transcript": [
+   "Host: Since the pandemic, millions of people have started working from home. Dr Evans, a researcher in workplace psychology, joins us to discuss whether this is really a good thing.",
+   "Dr Evans: Thanks for having me. I would say the answer is: it depends. Many employees tell us they are more productive at home, mainly because there are fewer interruptions and no tiring commute.",
+   "Host: So the benefits are clear.",
+   "Dr Evans: Up to a point. The problem is that the boundary between work and private life becomes blurred. People answer emails at ten at night and find it hard to switch off. In our survey, almost forty per cent said they worked longer hours at home than in the office.",
+   "Host: What about the social side?",
+   "Dr Evans: That is the biggest drawback, especially for younger staff. They miss the casual conversations by the coffee machine, which is where people often learn the unwritten rules of a job and build friendships.",
+   "Host: Is there a solution?",
+   "Dr Evans: Most experts now recommend a hybrid model: two or three days at home, the rest in the office. That way, people keep the flexibility without losing contact with their colleagues.",
+   "Host: Dr Evans, thank you very much."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "According to Dr Evans, why are many people more productive at home?",
+    "why": "Ít bị gián đoạn và không phải đi lại mệt mỏi.",
+    "options": [
+     "They work longer hours",
+     "There are fewer interruptions",
+     "They have better equipment"
+    ],
+    "answer": 1,
+    "from": 12.2,
+    "to": 25.8
+   },
+   {
+    "type": "mcq",
+    "q": "What is the problem with working from home mentioned in the survey?",
+    "why": "Gần 40% nói họ làm nhiều giờ hơn ở nhà so với ở văn phòng.",
+    "options": [
+     "People sleep too much",
+     "People often work longer hours",
+     "People spend too much money"
+    ],
+    "answer": 1,
+    "from": 26.9,
+    "to": 44
+   },
+   {
+    "type": "tf",
+    "q": "Dr Evans thinks the social side is the least serious drawback.",
+    "why": "Ông gọi đó là nhược điểm lớn nhất.",
+    "answer": false,
+    "from": 45.4,
+    "to": 59.4
+   },
+   {
+    "type": "gap",
+    "q": "Younger staff miss the casual conversations by the coffee ___.",
+    "why": "Những cuộc trò chuyện bên máy pha cà phê (machine).",
+    "answer": [
+     "machine"
+    ],
+    "from": 45.4,
+    "to": 59.4
+   },
+   {
+    "type": "mcq",
+    "q": "What do most experts recommend?",
+    "why": "Mô hình kết hợp: vài ngày ở nhà, còn lại ở văn phòng.",
+    "options": [
+     "Working only at home",
+     "A hybrid model",
+     "Returning to the office full time"
+    ],
+    "answer": 1,
+    "from": 60.3,
+    "to": 73.5
+   },
+   {
+    "type": "mcq",
+    "q": "What does “switch off” mean in this context?",
+    "why": "“Switch off” ở đây là ngừng nghĩ về công việc để nghỉ ngơi.",
+    "options": [
+     "Turn off the computer",
+     "Stop thinking about work",
+     "Leave the house"
+    ],
+    "answer": 1,
+    "from": 26.9,
+    "to": 44
+   }
+  ]
+ },
+ {
+  "id": "b2-sleep-science",
+  "level": "B2",
+  "title": "Why teenagers need more sleep",
+  "source": "",
+  "audio": "b2-sleep-science.m4a",
+  "dur": 65,
+  "tts": true,
+  "transcript": [
+   "Most parents know that teenagers love sleeping late. What fewer people realise is that this is not laziness. It is biology.",
+   "During adolescence, the body clock shifts. The hormone melatonin, which makes us feel sleepy, is released about two hours later than in children or adults. A teenager who is wide awake at midnight is behaving quite naturally.",
+   "The trouble is that school usually starts early. Researchers estimate that teenagers need between eight and ten hours of sleep each night, but the average is closer to seven.",
+   "Lack of sleep does not only make you tired. It affects memory, concentration and mood, and it has even been linked to a greater risk of accidents.",
+   "Several schools in the United States have experimented with starting lessons an hour later. In one district, exam results improved and the number of car accidents involving teenage drivers fell.",
+   "In the meantime, experts advise teenagers to avoid screens for an hour before bed, because the light from a phone can delay the release of melatonin even further."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Why do teenagers often stay awake late?",
+    "why": "Đồng hồ sinh học thay đổi: melatonin tiết ra muộn hơn khoảng hai giờ.",
+    "options": [
+     "They are lazy",
+     "Their body clock changes",
+     "They have too much homework"
+    ],
+    "answer": 1,
+    "from": 7.4,
+    "to": 23.8
+   },
+   {
+    "type": "gap",
+    "q": "Teenagers actually get an average of about ___ hours of sleep.",
+    "why": "Trung bình khoảng bảy giờ, trong khi cần 8–10 giờ.",
+    "answer": [
+     "seven",
+     "7"
+    ],
+    "from": 21.9,
+    "to": 34.1
+   },
+   {
+    "type": "mcq",
+    "q": "Which of these is NOT mentioned as an effect of lack of sleep?",
+    "why": "Bài nhắc trí nhớ, tập trung, tâm trạng và tai nạn, không nhắc cân nặng.",
+    "options": [
+     "Poor memory",
+     "Weight loss",
+     "Bad mood"
+    ],
+    "answer": 1,
+    "from": 32.1,
+    "to": 43.4
+   },
+   {
+    "type": "tf",
+    "q": "In one US district, car accidents involving teenage drivers decreased after lessons started later.",
+    "why": "Số vụ tai nạn của tài xế tuổi teen đã giảm.",
+    "answer": true,
+    "from": 41.4,
+    "to": 55.3
+   },
+   {
+    "type": "mcq",
+    "q": "Why should teenagers avoid screens before bed?",
+    "why": "Ánh sáng từ điện thoại có thể làm melatonin tiết ra muộn hơn.",
+    "options": [
+     "Screens damage the eyes",
+     "Light can delay melatonin",
+     "Screens cost too much"
+    ],
+    "answer": 1,
+    "from": 53.4,
+    "to": 64.7
+   }
+  ]
+ },
+ {
+  "id": "b2-city-bikes",
+  "level": "B2",
+  "title": "A new bike-sharing scheme",
+  "source": "",
+  "audio": "b2-city-bikes.m4a",
+  "dur": 69,
+  "tts": true,
+  "transcript": [
+   "Presenter: The city council has announced a new bike-sharing scheme. Councillor Reid, how will it work?",
+   "Councillor Reid: Residents download an app, unlock a bike with their phone and pay by the minute. There will be two thousand bikes at three hundred stations by next spring.",
+   "Presenter: Critics say it is a waste of money. How much is the project costing?",
+   "Councillor Reid: The initial investment is four million pounds, but a private company is paying about half. We expect the scheme to pay for itself within six years, mainly through fares and advertising.",
+   "Presenter: What about safety? Our roads are already crowded.",
+   "Councillor Reid: That is a fair point. We are building twenty kilometres of protected bike lanes this year, and helmets will be available for a small fee at every station.",
+   "Presenter: Some bike-sharing schemes elsewhere have failed because of vandalism and theft.",
+   "Councillor Reid: Indeed, and we have learned from them. Every bike has a GPS tracker, so we can find it quickly, and users who damage a bike will be charged.",
+   "Presenter: Councillor Reid, thank you."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "How do users unlock the bikes?",
+    "why": "Họ mở khoá bằng điện thoại thông qua ứng dụng.",
+    "options": [
+     "With a card",
+     "With a phone app",
+     "With a key from the council"
+    ],
+    "answer": 1,
+    "from": 5.4,
+    "to": 17.7
+   },
+   {
+    "type": "gap",
+    "q": "The council expects the scheme to pay for itself within ___ years.",
+    "why": "Hội đồng dự kiến hoàn vốn trong sáu năm (six).",
+    "answer": [
+     "six",
+     "6"
+    ],
+    "from": 20.9,
+    "to": 35.9
+   },
+   {
+    "type": "mcq",
+    "q": "Who is paying part of the cost?",
+    "why": "Một công ty tư nhân trả khoảng một nửa.",
+    "options": [
+     "The government",
+     "A private company",
+     "The users"
+    ],
+    "answer": 1,
+    "from": 20.9,
+    "to": 35.9
+   },
+   {
+    "type": "tf",
+    "q": "Helmets will be provided free at every station.",
+    "why": "Mũ bảo hiểm có sẵn nhưng phải trả một khoản phí nhỏ.",
+    "answer": false,
+    "from": 38.1,
+    "to": 50.8
+   },
+   {
+    "type": "mcq",
+    "q": "How will the council reduce the problem of stolen bikes?",
+    "why": "Mỗi xe có thiết bị định vị GPS để tìm lại nhanh.",
+    "options": [
+     "By using security guards",
+     "By fitting GPS trackers",
+     "By locking stations at night"
+    ],
+    "answer": 1,
+    "from": 54.1,
+    "to": 66.7
+   }
+  ]
+ },
+ {
+  "id": "b2-language-learning",
+  "level": "B2",
+  "title": "Learning a language as an adult",
+  "source": "",
+  "audio": "b2-language-learning.m4a",
+  "dur": 71,
+  "tts": true,
+  "transcript": [
+   "People often say that children learn languages more easily than adults, and in one sense that is true: young children tend to pick up pronunciation almost perfectly.",
+   "However, adults have important advantages. They already understand how language works, they can use grammar rules consciously, and they are better at planning their studies.",
+   "Research suggests that the biggest obstacle for adults is not ability but time and confidence. Many give up after a few weeks because they feel embarrassed about making mistakes.",
+   "One effective strategy is to study for short periods every day rather than for several hours once a week. Fifteen minutes daily is far more useful than a long weekend session.",
+   "Another is to find a real reason to use the language: writing to a pen friend, watching series without subtitles, or joining a conversation group.",
+   "Finally, be patient. Reaching an upper-intermediate level typically takes between five hundred and seven hundred hours of study, so progress will not be instant."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "In what way do children have an advantage?",
+    "why": "Trẻ nhỏ thường bắt chước phát âm gần như hoàn hảo.",
+    "options": [
+     "Grammar",
+     "Pronunciation",
+     "Vocabulary"
+    ],
+    "answer": 1,
+    "from": 0,
+    "to": 12.8
+   },
+   {
+    "type": "mcq",
+    "q": "What does the speaker say is the biggest obstacle for adults?",
+    "why": "Trở ngại lớn nhất là thời gian và sự tự tin.",
+    "options": [
+     "Lack of ability",
+     "Lack of time and confidence",
+     "Lack of teachers"
+    ],
+    "answer": 1,
+    "from": 22.9,
+    "to": 37.1
+   },
+   {
+    "type": "gap",
+    "q": "Fifteen minutes ___ is more useful than a long weekend session.",
+    "why": "Học mười lăm phút mỗi ngày (daily) hiệu quả hơn một buổi dài cuối tuần.",
+    "answer": [
+     "daily",
+     "every day"
+    ],
+    "from": 35.1,
+    "to": 49.3
+   },
+   {
+    "type": "tf",
+    "q": "The speaker recommends watching series with subtitles all the time.",
+    "why": "Người nói gợi ý xem phim không phụ đề.",
+    "answer": false,
+    "from": 47.3,
+    "to": 60.2
+   },
+   {
+    "type": "mcq",
+    "q": "How many hours does it usually take to reach upper-intermediate level?",
+    "why": "Khoảng 500 đến 700 giờ học.",
+    "options": [
+     "100–200",
+     "300–400",
+     "500–700"
+    ],
+    "answer": 2,
+    "from": 58.2,
+    "to": 71.3
+   }
+  ]
+ },
+ {
+  "id": "b2-festival-review",
+  "level": "B2",
+  "title": "A review of a music festival",
+  "source": "",
+  "audio": "b2-festival-review.m4a",
+  "dur": 63,
+  "tts": true,
+  "transcript": [
+   "Chloe: So, Jamie, you went to the Riverside Festival last weekend. Was it worth the money?",
+   "Jamie: Mostly, yes. The tickets were expensive, a hundred and twenty pounds for three days, but the line-up was brilliant. The Saturday night headliner was easily the best concert I have ever seen.",
+   "Chloe: What about the organisation? I read that there were long queues.",
+   "Jamie: Unfortunately, that was true on Friday. It took almost two hours to get in because they only opened two gates. By Saturday they had fixed it.",
+   "Chloe: And the food?",
+   "Jamie: Overpriced, to be honest. A burger was nine pounds. But there were plenty of vegetarian options, which my sister appreciated.",
+   "Chloe: Where did you sleep?",
+   "Jamie: In a tent. It rained heavily on Sunday morning and our tent leaked, so we were pretty miserable until lunchtime. Still, I would go again next year, as long as I bring a better tent."
+  ],
+  "questions": [
+   {
+    "type": "gap",
+    "q": "A ticket for three days cost ___ pounds.",
+    "why": "Vé ba ngày giá 120 bảng.",
+    "answer": [
+     "120",
+     "a hundred and twenty",
+     "one hundred and twenty"
+    ],
+    "from": 5.3,
+    "to": 20.9
+   },
+   {
+    "type": "mcq",
+    "q": "What was the problem on Friday?",
+    "why": "Hàng chờ rất dài vì chỉ mở hai cổng.",
+    "options": [
+     "The music was too loud",
+     "A long queue at the entrance",
+     "The headliner cancelled"
+    ],
+    "answer": 1,
+    "from": 23.5,
+    "to": 36.2
+   },
+   {
+    "type": "mcq",
+    "q": "What does Jamie say about the food?",
+    "why": "Đồ ăn đắt nhưng có nhiều món chay.",
+    "options": [
+     "It was cheap but boring",
+     "It was expensive but there were vegetarian options",
+     "It was free"
+    ],
+    "answer": 1,
+    "from": 36,
+    "to": 48.2
+   },
+   {
+    "type": "tf",
+    "q": "It rained on Sunday morning and Jamie’s tent leaked.",
+    "why": "Sáng Chủ nhật mưa to và lều bị dột.",
+    "answer": true,
+    "from": 48.4,
+    "to": 62.7
+   },
+   {
+    "type": "mcq",
+    "q": "What will Jamie do next year?",
+    "why": "Cậu sẽ đi lại, miễn là mang lều tốt hơn.",
+    "options": [
+     "Not go again",
+     "Go again with a better tent",
+     "Buy a more expensive ticket"
+    ],
+    "answer": 1,
+    "from": 48.4,
+    "to": 62.7
+   }
+  ]
+ },
+ {
+  "id": "c1-attention-economy",
+  "level": "C1",
+  "title": "The attention economy",
+  "source": "",
+  "audio": "c1-attention-economy.m4a",
+  "dur": 71,
+  "tts": true,
+  "transcript": [
+   "We often hear that data is the new oil, but I would argue that the scarcest resource today is not information. It is attention.",
+   "When content is practically unlimited, what becomes valuable is the finite number of hours in a day that a person can devote to it. Companies have understood this, and they compete fiercely for every minute we spend on our screens.",
+   "Consider the design of many popular apps. Features such as endless scrolling and automatic video playback are not accidents. They are engineered to remove natural stopping points, so that leaving requires an active decision rather than a passive one.",
+   "The consequences are subtle. Studies suggest that our capacity for sustained concentration has declined, as we grow accustomed to switching tasks every few seconds. It is not that people have become less intelligent, rather that deep reading and reflection demand a kind of patience we are no longer practising.",
+   "Some technologists now advocate what they call humane design: tools that respect a user’s time, rather than exploit its weaknesses. Whether this can succeed in a market driven by advertising revenue remains, at best, an open question."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What does the speaker consider to be the scarcest resource today?",
+    "why": "Người nói cho rằng thứ khan hiếm nhất là sự chú ý (attention), không phải thông tin.",
+    "options": [
+     "Information",
+     "Attention",
+     "Money"
+    ],
+    "answer": 1,
+    "from": 0,
+    "to": 8.9
+   },
+   {
+    "type": "mcq",
+    "q": "Why does the speaker mention endless scrolling?",
+    "why": "Ông dùng nó làm ví dụ về thiết kế loại bỏ các điểm dừng tự nhiên.",
+    "options": [
+     "It is a recent invention",
+     "It is designed to remove natural stopping points",
+     "It makes apps easier to learn"
+    ],
+    "answer": 1,
+    "from": 20.5,
+    "to": 37.2
+   },
+   {
+    "type": "tf",
+    "q": "The speaker claims that people have become less intelligent.",
+    "why": "Ông nói rõ không phải con người kém thông minh hơn, mà là thiếu kiên nhẫn cho việc đọc sâu.",
+    "answer": false,
+    "from": 35.3,
+    "to": 56.2
+   },
+   {
+    "type": "gap",
+    "q": "Deep reading requires a kind of ___ that we no longer practise.",
+    "why": "Đọc sâu đòi hỏi sự kiên nhẫn (patience).",
+    "answer": [
+     "patience"
+    ],
+    "from": 35.3,
+    "to": 56.2
+   },
+   {
+    "type": "mcq",
+    "q": "What is the speaker’s attitude to humane design?",
+    "why": "Ông cho rằng việc thành công trong thị trường dựa vào quảng cáo vẫn là câu hỏi bỏ ngỏ.",
+    "options": [
+     "Certain that it will succeed",
+     "Doubtful about its chances",
+     "Strongly opposed to it"
+    ],
+    "answer": 1,
+    "from": 54.2,
+    "to": 70.8
+   }
+  ]
+ },
+ {
+  "id": "c1-urban-planning",
+  "level": "C1",
+  "title": "Rethinking the car-free city",
+  "source": "",
+  "audio": "c1-urban-planning.m4a",
+  "dur": 76,
+  "tts": true,
+  "transcript": [
+   "Interviewer: Professor Okafor, several European cities are banning cars from their centres. Is this the future of urban planning?",
+   "Professor Okafor: In part, yes, but I would caution against treating it as a universal remedy. What works in a compact, historic city with excellent public transport may fail elsewhere.",
+   "Interviewer: What are the clearest benefits so far?",
+   "Professor Okafor: Air quality improves almost immediately, and noise levels drop significantly. Perhaps more surprisingly, retailers who initially feared losing customers have often found that people on foot spend more time, and ultimately more money, in the area.",
+   "Interviewer: And the drawbacks?",
+   "Professor Okafor: The principal one is equity. If a ban is introduced without affordable alternatives, it penalises those who live on the outskirts and depend on cars to reach work. Disabled residents, too, can find themselves excluded unless the scheme is carefully designed.",
+   "Interviewer: So how should a city proceed?",
+   "Professor Okafor: Gradually, and in consultation with residents. The most successful projects began with a trial period on one street, evaluated the results honestly, and expanded only when the evidence justified it."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What is Professor Okafor’s view of car-free centres?",
+    "why": "Ông ủng hộ một phần nhưng cảnh báo không nên coi là giải pháp chung cho mọi nơi.",
+    "options": [
+     "They work everywhere",
+     "They are useful but not a universal remedy",
+     "They have no real benefits"
+    ],
+    "answer": 1,
+    "from": 6.7,
+    "to": 20.4
+   },
+   {
+    "type": "mcq",
+    "q": "What has surprised some shop owners?",
+    "why": "Khách đi bộ ở lại lâu hơn và cuối cùng chi nhiều tiền hơn.",
+    "options": [
+     "Fewer customers came",
+     "Pedestrians spent more money",
+     "Delivery costs fell"
+    ],
+    "answer": 1,
+    "from": 21.6,
+    "to": 40.2
+   },
+   {
+    "type": "gap",
+    "q": "The principal drawback is a lack of ___.",
+    "why": "Vấn đề chính là sự công bằng (equity).",
+    "answer": [
+     "equity",
+     "fairness"
+    ],
+    "from": 40.4,
+    "to": 59.9
+   },
+   {
+    "type": "tf",
+    "q": "People who live on the outskirts may be penalised by a ban.",
+    "why": "Họ phụ thuộc vào xe để đi làm nên bị thiệt nếu không có phương án thay thế.",
+    "answer": true,
+    "from": 40.4,
+    "to": 59.9
+   },
+   {
+    "type": "mcq",
+    "q": "How do the most successful projects begin?",
+    "why": "Họ bắt đầu bằng thời gian thử nghiệm trên một con phố.",
+    "options": [
+     "With a nationwide law",
+     "With a trial on one street",
+     "With a vote in parliament"
+    ],
+    "answer": 1,
+    "from": 60.8,
+    "to": 76.2
+   }
+  ]
+ },
+ {
+  "id": "c1-memory-research",
+  "level": "C1",
+  "title": "How memory really works",
+  "source": "",
+  "audio": "c1-memory-research.m4a",
+  "dur": 74,
+  "tts": true,
+  "transcript": [
+   "Many of us picture memory as a kind of recording device, storing events faithfully so that we can replay them later. Decades of research have shown that this picture is misleading.",
+   "In reality, remembering is an act of reconstruction. Each time we recall an event, the brain pieces it together from fragments, and in doing so it can subtly alter the details. This is why two witnesses to the same incident often give conflicting accounts, and both may sincerely believe they are right.",
+   "Psychologists have even shown that false memories can be implanted. In one famous experiment, participants were told about a childhood event that never happened, and within a few interviews a surprising proportion began to recall it in vivid detail.",
+   "None of this means that memory is useless. The system evolved to help us make sense of the present and plan for the future, not to archive the past. Accuracy is sacrificed when flexibility is more valuable.",
+   "For students, the practical lesson is that repetition alone is a poor strategy. Testing yourself, spacing your revision over several days, and explaining ideas in your own words all strengthen the pathways that make recall reliable."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What does the speaker say about the common view of memory?",
+    "why": "Hình dung trí nhớ như máy ghi hình là sai lệch.",
+    "options": [
+     "It is mostly correct",
+     "It is misleading",
+     "It is outdated only in part"
+    ],
+    "answer": 1,
+    "from": 0,
+    "to": 12.4
+   },
+   {
+    "type": "mcq",
+    "q": "Why do witnesses to the same event give different accounts?",
+    "why": "Mỗi lần nhớ lại, não tái dựng và có thể thay đổi chi tiết.",
+    "options": [
+     "They are lying",
+     "Remembering involves reconstruction",
+     "They were standing too far away"
+    ],
+    "answer": 1,
+    "from": 10.5,
+    "to": 31.2
+   },
+   {
+    "type": "gap",
+    "q": "In the experiment, people began to recall an event that never ___.",
+    "why": "Sự kiện chưa bao giờ xảy ra (happened).",
+    "answer": [
+     "happened"
+    ],
+    "from": 29.2,
+    "to": 46.8
+   },
+   {
+    "type": "tf",
+    "q": "The speaker says memory evolved mainly to archive the past accurately.",
+    "why": "Bà nói trí nhớ tiến hoá để hiểu hiện tại và lập kế hoạch tương lai, không phải để lưu trữ quá khứ.",
+    "answer": false,
+    "from": 44.8,
+    "to": 59.7
+   },
+   {
+    "type": "mcq",
+    "q": "Which study method does the speaker NOT recommend?",
+    "why": "Chỉ lặp lại đơn thuần là chiến lược kém.",
+    "options": [
+     "Testing yourself",
+     "Simple repetition",
+     "Spacing out revision"
+    ],
+    "answer": 1,
+    "from": 57.7,
+    "to": 73.7
+   }
+  ]
+ },
+ {
+  "id": "c1-microplastics",
+  "level": "C1",
+  "title": "The problem of microplastics",
+  "source": "",
+  "audio": "c1-microplastics.m4a",
+  "dur": 72,
+  "tts": true,
+  "transcript": [
+   "Presenter: Dr Lin, microplastics have now been found in the deepest oceans and even in human blood. How worried should we be?",
+   "Dr Lin: The honest answer is that we do not yet know the full extent of the harm. What we can say is that these particles, which are smaller than five millimetres, are now essentially everywhere, and they do not break down for hundreds of years.",
+   "Presenter: Where do they come from?",
+   "Dr Lin: A surprising amount comes not from bottles or bags but from synthetic clothing. Every wash releases thousands of tiny fibres, which pass straight through most wastewater treatment plants.",
+   "Presenter: Is there anything individuals can do?",
+   "Dr Lin: Individual choices matter, but they will not be enough. Washing clothes less often and at lower temperatures helps, as does fitting a filter to your washing machine. However, the real change must come from regulation and from manufacturers redesigning their products.",
+   "Presenter: Are you optimistic?",
+   "Dr Lin: Cautiously. Several countries have already banned microbeads from cosmetics, which shows that firm legislation can work quickly when the political will exists."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What does Dr Lin say about the effects of microplastics on health?",
+    "why": "Bà nói chưa biết hết mức độ gây hại.",
+    "options": [
+     "They are definitely harmless",
+     "The full extent of harm is not yet known",
+     "They are only dangerous in oceans"
+    ],
+    "answer": 1,
+    "from": 6.8,
+    "to": 23.3
+   },
+   {
+    "type": "mcq",
+    "q": "What is a surprising source of microplastics?",
+    "why": "Quần áo làm từ sợi tổng hợp thải ra hàng nghìn sợi nhỏ mỗi lần giặt.",
+    "options": [
+     "Plastic bottles",
+     "Synthetic clothing",
+     "Car tyres"
+    ],
+    "answer": 1,
+    "from": 23.8,
+    "to": 38.3
+   },
+   {
+    "type": "gap",
+    "q": "Fibres pass through most wastewater ___ plants.",
+    "why": "Chúng đi xuyên qua các nhà máy xử lý (treatment) nước thải.",
+    "answer": [
+     "treatment"
+    ],
+    "from": 23.8,
+    "to": 38.3
+   },
+   {
+    "type": "tf",
+    "q": "Dr Lin believes that individual action alone will solve the problem.",
+    "why": "Bà nói lựa chọn cá nhân có ích nhưng không đủ.",
+    "answer": false,
+    "from": 39.5,
+    "to": 58.9
+   },
+   {
+    "type": "mcq",
+    "q": "What example does Dr Lin give to justify her cautious optimism?",
+    "why": "Một số nước đã cấm hạt vi nhựa trong mỹ phẩm.",
+    "options": [
+     "A ban on microbeads in cosmetics",
+     "A new type of washing machine",
+     "A fall in plastic production"
+    ],
+    "answer": 0,
+    "from": 59.2,
+    "to": 71.6
+   }
+  ]
+ },
+ {
+  "id": "c1-art-forgery",
+  "level": "C1",
+  "title": "The art of forgery",
+  "source": "",
+  "audio": "c1-art-forgery.m4a",
+  "dur": 78,
+  "tts": true,
+  "transcript": [
+   "Art forgery is as old as the art market itself, but modern technology has made the game considerably more sophisticated, for both forgers and those who try to catch them.",
+   "One of the most notorious cases involved a Dutch painter who, in the nineteen forties, sold fake paintings attributed to a seventeenth-century master. He fooled leading experts because he had studied the original techniques so meticulously, even grinding his own pigments.",
+   "Today, authentication relies on a combination of approaches. Scientists analyse the chemical composition of paint, looking for materials that did not exist at the time the work was supposedly created. A single anachronistic pigment can expose a fraud.",
+   "Yet science alone is not decisive. Provenance, the documented history of a work’s ownership, is equally important, and forgers have been known to fabricate that, too, inserting false records into archives.",
+   "The most unsettling lesson, perhaps, is that experts are often deceived not because the forgery is flawless, but because they want the discovery to be genuine. Enthusiasm, it seems, can be as misleading as ignorance."
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Why did the Dutch painter manage to deceive experts?",
+    "why": "Ông đã nghiên cứu kỹ kỹ thuật gốc, thậm chí tự nghiền màu.",
+    "options": [
+     "He copied paintings exactly",
+     "He studied original techniques very carefully",
+     "He bribed the experts"
+    ],
+    "answer": 1,
+    "from": 10.8,
+    "to": 31.1
+   },
+   {
+    "type": "mcq",
+    "q": "How can a scientist expose a forgery?",
+    "why": "Chỉ cần một loại bột màu không thể tồn tại vào thời đó cũng làm lộ giả mạo.",
+    "options": [
+     "By finding an anachronistic pigment",
+     "By measuring the size of the canvas",
+     "By asking the artist"
+    ],
+    "answer": 0,
+    "from": 29.1,
+    "to": 48.8
+   },
+   {
+    "type": "gap",
+    "q": "The documented history of a work’s ownership is called ___.",
+    "why": "Lịch sử sở hữu được ghi chép là provenance.",
+    "answer": [
+     "provenance"
+    ],
+    "from": 46.9,
+    "to": 63.1
+   },
+   {
+    "type": "tf",
+    "q": "The speaker says provenance can never be faked.",
+    "why": "Bà nói kẻ làm giả cũng từng làm giả cả hồ sơ.",
+    "answer": false,
+    "from": 46.9,
+    "to": 63.1
+   },
+   {
+    "type": "mcq",
+    "q": "What is “the most unsettling lesson”?",
+    "why": "Chuyên gia bị lừa vì họ muốn phát hiện đó là thật.",
+    "options": [
+     "Forgeries are always perfect",
+     "Experts may be fooled by their own enthusiasm",
+     "Science cannot test paint"
+    ],
+    "answer": 1,
+    "from": 61.2,
+    "to": 77.8
    }
   ]
  }

@@ -4,6 +4,8 @@
 const { SEED_WORDS, parseSeed } = require('./vocab-seed');
 const { SEED2 } = require('./vocab-seed2');
 const { SEED3 } = require('./vocab-seed3');
+const { SEED4 } = require('./vocab-seed4');
+const { SEED5 } = require('./vocab-seed5');
 const { applyFixes } = require('./vocab-fixes');
 const { SEED_DIALOGUES, parseScript } = require('./vocab-dialogues');
 const crypto = require('crypto');
@@ -150,6 +152,8 @@ module.exports = function registerWordGame(app, { db, requireAuth, requireRole, 
       db.exec('BEGIN');
       let n = 0;
       for (const w of SEED_WORDS) n += Number(ins.run(w.level, w.topic, w.word, w.pos, w.vi, w.ex, w.exVi, now(), 'word', null, null, null).changes || 0);
+      for (const w of SEED5) n += Number(ins.run(w.level, w.topic, w.word, w.pos, w.vi, w.ex, w.exVi, now(), 'word', null, null, null).changes || 0);
+      for (const w of SEED4) n += Number(ins.run(w.level, w.topic, w.word, w.pos, w.vi, w.ex, w.exVi, now(), 'word', null, null, null).changes || 0);
       for (const w of SEED3) n += Number(ins.run(w.level, w.topic, w.word, w.pos, w.vi, w.ex, w.exVi, now(), 'word', null, null, null).changes || 0);
       for (const w of SEED2) n += Number(ins.run(w.level, w.topic, w.word, w.pos, w.vi, w.ex, w.exVi, now(), w.kind, w.basic || null, w.extra || null, w.exampleBasic || null).changes || 0);
       db.exec('COMMIT');

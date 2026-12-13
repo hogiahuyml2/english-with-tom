@@ -14,14 +14,14 @@ module.exports = function (app, { db, requireAuth, requireRole, now, ai, uploads
 
   let BANK = [];
   try { BANK = JSON.parse(fs.readFileSync(path.join(__dirname, 'listening', 'bank.json'), 'utf8')); } catch (e) { console.error('[listening] không đọc được bank.json:', e.message); }
-  const LEVELS = ['A2', 'B1', 'B2', 'C1'], TEACHER = requireRole('teacher', 'admin');
+  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'], TEACHER = requireRole('teacher', 'admin');
   const J = (s, d) => { try { return JSON.parse(s); } catch (_) { return d; } };
   const bad = (res, msg, code) => res.status(code || 400).json({ error: msg });
   const mine = (u, row) => u.role === 'admin' || row.created_by === u.id;
 
   function lesson(id, user) {
     const b = BANK.find((x) => x.id === id);
-    if (b) return { id: b.id, level: b.level, title: b.title, source: b.source, audio: '/api/listening/audio/' + b.id, dur: b.dur, transcript: b.transcript, questions: b.questions };
+    if (b) return { id: b.id, level: b.level, title: b.title, source: b.source, tts: !!b.tts, audio: '/api/listening/audio/' + b.id, dur: b.dur, transcript: b.transcript, questions: b.questions };
     const m = /^t(\d+)$/.exec(String(id)); if (!m) return null;
     const r = db.prepare('SELECT * FROM listening_lessons WHERE id=?').get(Number(m[1]));
     if (!r || (!r.published && !mine(user, r))) return null;
@@ -43,7 +43,7 @@ module.exports = function (app, { db, requireAuth, requireRole, now, ai, uploads
 
   app.get('/api/listening/lesson/:id', requireAuth, (req, res) => {
     const l = lesson(req.params.id, req.user); if (!l) return bad(res, 'Không tìm thấy bài nghe.', 404);
-    res.json({ id: l.id, level: l.level, title: l.title, source: l.source, audio: l.audio, questions: l.questions.map((q) => ({ type: q.type, q: q.q, options: q.options })) });
+    res.json({ id: l.id, level: l.level, title: l.title, source: l.source, tts: !!l.tts, audio: l.audio, questions: l.questions.map((q) => ({ type: q.type, q: q.q, options: q.options })) });
   });
 
   const clean = (s) => String(s == null ? '' : s).toLowerCase().replace(/(\d),(\d)/g, '$1$2').replace(/[’‘]/g, "'").replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(a|an|the) /, '');

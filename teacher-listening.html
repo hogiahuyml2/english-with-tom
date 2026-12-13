@@ -58,7 +58,7 @@ function qHtml(q, i) {
 }
 function form() {
   root.innerHTML = '<p><a href="#" data-back>‹ Danh sách</a></p><h1>' + (F.id ? 'Sửa bài' : 'Bài nghe mới') + '</h1><div class="tl-card"><label>Tên bài</label><input type="text" data-m="title" value="' + esc(F.title) + '">' +
-    '<label>Trình độ</label><select data-m="level">' + ['A2', 'B1', 'B2', 'C1'].map(function (v) { return '<option' + (F.level === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select>' +
+    '<label>Trình độ</label><select data-m="level">' + ['A1', 'A2', 'B1', 'B2', 'C1'].map(function (v) { return '<option' + (F.level === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select>' +
     '<label>File âm thanh (MP3, M4A, WAV… tối đa 20MB)</label><input type="file" id="file" accept="audio/*">' + (F.audio ? '<audio controls preload="metadata" src="' + esc(F.audio) + '"></audio>' : '') +
     '<label>Lời thoại (mỗi người nói một dòng)</label><textarea rows="9" data-m="transcript">' + esc(F.transcript) + '</textarea>' +
     '<div class="tl-row" style="margin-top:8px"><button class="btn btn-sm" data-ai="transcribe">✨ AI chép lời từ file</button><button class="btn btn-sm" data-ai="suggest">✨ AI gợi ý câu hỏi</button></div><p class="tl-note">AI có thể nghe nhầm hoặc đặt câu chưa chuẩn: thầy/cô đọc lại trước khi đăng.</p></div>' +
