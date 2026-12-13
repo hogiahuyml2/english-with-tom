@@ -35,7 +35,7 @@
 .pp-modal { position: fixed; inset: 0; background: rgba(17,24,39,.55); z-index: 300; display: none; align-items: flex-start; justify-content: center; padding: 20px 12px; overflow: auto; } .pp-modal.on { display: flex; }
 .pp-sheet { background: #fff; border-radius: 16px; width: 100%; max-width: 660px; padding: 14px; } .pp-sheet h3 { margin: 0 0 8px; }
 .pp-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; z-index: 400; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 90vw; } .pp-toast.on { opacity: 1; }
-@media (max-width: 760px) { .pp-row { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pp-row > * { min-width: 0; max-width: 100%; } }
+@media (max-width: 760px) { .pp-row { grid-template-columns: minmax(0, 1fr) !important; gap: 8px; } .pp-sel { max-width: 100%; } .pp-row > * { min-width: 0; max-width: 100%; } }
 </style>
 <style>
 .gg-m { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; } .gg-m:last-child { border-bottom: 0; } .gg-m input { width: 20px; height: 20px; }
